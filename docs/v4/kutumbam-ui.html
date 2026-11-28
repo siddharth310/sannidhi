@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sannidhi · Kuṭumbam (rev 1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#EBDCC3; --surface:#FFF9EF; --ink:#26170F; --muted:#5A4636; --hair:#D9C6A6;
+  --gold:#C9993A; --maroon:#7B1F2B; --deep:#5A1520; --green:#2F6A48; --teal:#2F6E74; --pink:#B8476A;
+  --t-fam:#F5D3DD; --t-shloka:#F8E6B5; --t-sank:#D6E8CF; --t-story:#D9DEF0; --t-cal:#F1E0BE;
+  --serif:'Cormorant Garamond', Georgia, serif; --sans:'Inter', system-ui, sans-serif; --tel:'Noto Sans Telugu', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#CDBB9C;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 8px;font-size:15px}
+.phone{width:390px;height:844px;background:var(--base);border-radius:36px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(38,23,15,.3);border:8px solid #26170F}
+.creeper{position:absolute;inset:0;pointer-events:none;z-index:0}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:50px 16px 110px;display:none;scrollbar-width:none;z-index:1}
+.screen.on{display:block}
+.press{transition:transform .12s ease;cursor:pointer}
+.press:active{transform:scale(.97)}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;text-align:inherit}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 -4px 14px;position:relative;z-index:2}
+.nav{min-height:48px;min-width:48px;max-width:118px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 10px;border-radius:14px;font-size:15px;font-weight:700;color:var(--maroon);background:rgba(255,249,239,.85);display:flex;align-items:center;justify-content:center}
+.ttl{font-family:var(--serif);font-size:24px;font-weight:600;text-align:center;flex:1;line-height:1.05}
+.ttl small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:600;margin-top:2px}
+
+/* card shell */
+.c{position:relative;overflow:hidden;border-radius:20px;background:var(--surface);border:1px solid rgba(38,23,15,.07);box-shadow:0 2px 8px rgba(38,23,15,.06)}
+.c .flo{position:absolute;right:-16px;bottom:-16px;width:64px;height:64px;opacity:.2;pointer-events:none}
+.sec{font-family:var(--serif);font-size:20px;font-weight:600;margin:16px 2px 8px}
+.muted{color:var(--muted);font-size:13px;font-weight:500;line-height:1.3}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 10px;min-height:26px;font-size:12.5px;font-weight:700;background:rgba(255,249,239,.9);border:1px solid var(--hair)}
+.go{min-height:44px;border-radius:14px;background:var(--maroon);color:#FFF6EA;font-weight:700;font-size:14px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:transparent;color:var(--maroon);border:2px solid var(--maroon)}
+
+/* people list */
+.person{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;min-height:88px}
+.av{width:56px;height:56px;flex:none;border-radius:50%;background:rgba(255,249,239,.9);border:1.5px solid var(--hair);overflow:hidden;display:grid;place-items:center}
+.av svg{width:100%;height:100%}
+.person .nm{flex:1;min-width:0}
+.person .nm b{font-family:var(--serif);font-size:21px;font-weight:600;display:block;line-height:1.05}
+.person .nm .next{font-size:13px;font-weight:600;margin-top:4px;line-height:1.3}
+.person .nm .next span{color:var(--muted);font-weight:500}
+.count{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.addp{width:100%;min-height:56px;border-radius:20px;border:2px dashed var(--gold);color:var(--maroon);font-weight:700;font-size:15px;margin-top:6px;background:rgba(255,249,239,.6);text-align:center}
+
+/* person header */
+.hdr{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:12px}
+.hdr .av{width:72px;height:72px}
+.hdr b{font-family:var(--serif);font-size:26px;font-weight:600;display:block;line-height:1.05}
+.hdr small{font-size:13px;color:var(--muted);font-weight:600}
+.rel{display:inline-block;margin-top:6px}
+
+/* occasion cards */
+.occ{padding:14px;margin-bottom:10px;position:relative}
+.occ .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.occ h3{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.05}
+.kind{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dbox{background:rgba(255,249,239,.85);border:1px solid var(--hair);border-radius:14px;padding:8px 10px}
+.dbox small{display:block;font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.dbox b{font-size:14.5px;font-weight:700;display:block;margin-top:2px;line-height:1.25}
+.tithi{font-family:var(--tel);font-size:14px}
+.rem{margin-top:10px;font-size:13px;color:var(--muted);font-weight:600}
+.tint-bday{background:var(--t-fam)} .tint-anniv{background:var(--t-shloka)} .tint-rem{background:var(--t-sank)}
+
+/* occasion detail */
+.wish{font-family:var(--tel);font-size:19px;color:var(--deep);font-weight:500;line-height:1.3;margin:6px 0}
+.btns{display:flex;gap:10px;margin-top:12px}
+.btns button{flex:1;min-height:52px;border-radius:16px;font-weight:700;font-size:15px;text-align:center}
+.b-main{background:var(--maroon);color:#FFF6EA}
+.b-soft{background:var(--surface);color:var(--ink);border:1.5px solid var(--hair)}
+.row2{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-top:1px solid var(--hair);font-size:15px;font-weight:600;min-height:52px}
+.row2 span{color:var(--muted);font-weight:600;font-size:14px}
+
+/* chips + fields in sheets */
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:14px 2px 6px;text-transform:uppercase;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--hair);font-weight:700;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--maroon);color:#FFF6EA;border-color:var(--maroon)}
+.field{width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--hair);background:#FFFDF8;padding:0 14px;font:inherit;font-size:15px;color:var(--ink)}
+.preview{margin-top:14px;padding:14px;background:var(--surface);border:1.5px solid var(--hair);border-radius:18px}
+.preview b{font-family:var(--serif);font-size:20px;font-weight:600;display:block}
+.preview .r{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid var(--hair)}
+.preview .r span{color:var(--muted);font-weight:600}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.35}
+
+/* sheets */
+.scrim{position:absolute;inset:0;background:rgba(38,23,15,.4);display:none;z-index:5}
+.scrim.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;padding:12px 18px 22px;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1);z-index:6;max-height:86%;overflow-y:auto}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--hair);margin:0 auto 10px}
+.sheet h4{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.05}
+.steps{display:flex;gap:6px;margin:10px 0 4px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--hair)}
+.steps i.on{background:var(--gold)}
+.stepno{font-size:12.5px;font-weight:700;color:var(--muted)}
+.stepPane{display:none}
+.stepPane.on{display:block}
+.foot{display:flex;gap:10px;margin-top:16px}
+.foot button{flex:1;min-height:54px;border-radius:18px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cls{width:100%;min-height:54px;border-radius:18px;background:var(--ink);color:var(--base);font-weight:700;font-size:16px;margin-top:10px}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--hair);font-size:15px;font-weight:600}
+.sw{width:50px;height:30px;border-radius:999px;background:var(--hair);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFF9EF;transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--green)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+.hint{font-size:13px;color:var(--muted);line-height:1.35;margin-top:6px}
+
+/* sample preview of the step-2 date box */
+.tithi-box{background:#FFFDF8;border:1.5px dashed var(--gold);border-radius:16px;padding:12px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="lotus" viewBox="0 0 40 40"><path d="M20 4 C24 12 30 14 34 20 C30 26 24 28 20 36 C16 28 10 26 6 20 C10 14 16 12 20 4Z" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="#C9993A"/></symbol>
+    <symbol id="marigold" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="9" r="6"/><circle cx="31" cy="20" r="6"/><circle cx="20" cy="31" r="6"/><circle cx="9" cy="20" r="6"/><circle cx="27" cy="13" r="5"/><circle cx="27" cy="27" r="5"/><circle cx="13" cy="27" r="5"/><circle cx="13" cy="13" r="5"/></g><circle cx="20" cy="20" r="4" fill="#C9993A"/></symbol>
+    <symbol id="leaf" viewBox="0 0 40 40"><path d="M6 34 C10 14 24 6 34 6 C34 18 26 32 6 34Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="phone">
+
+  <!-- creeper muggu background, same as Home -->
+  <svg class="creeper" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-10 60 C60 20 110 110 170 70 S280 20 330 90 S420 160 400 230 C360 300 300 270 250 320 S120 360 90 420 C60 480 140 500 200 470 S330 440 340 520 C350 600 260 630 220 680 S110 760 150 800 S260 860 410 820" fill="none" stroke="#FFF9EF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <path d="M400 40 C330 80 300 140 260 150 S190 210 200 280 S150 330 60 300" fill="none" stroke="#FFF9EF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <g fill="#8FB58A" opacity=".85"><ellipse cx="128" cy="78" rx="16" ry="7" transform="rotate(-30 128 78)"/><ellipse cx="254" cy="60" rx="16" ry="7" transform="rotate(20 254 60)"/><ellipse cx="318" cy="150" rx="16" ry="7" transform="rotate(-20 318 150)"/><ellipse cx="300" cy="270" rx="16" ry="7" transform="rotate(35 300 270)"/><ellipse cx="170" cy="318" rx="16" ry="7" transform="rotate(-15 170 318)"/><ellipse cx="96" cy="430" rx="16" ry="7" transform="rotate(40 96 430)"/><ellipse cx="282" cy="500" rx="16" ry="7" transform="rotate(-35 282 500)"/><ellipse cx="140" cy="640" rx="16" ry="7" transform="rotate(25 140 640)"/><ellipse cx="330" cy="740" rx="16" ry="7" transform="rotate(-25 330 740)"/></g>
+    <g><circle cx="40" cy="120" r="6" fill="#B8476A"/><circle cx="210" cy="40" r="5" fill="#C9993A"/><circle cx="370" cy="110" r="6" fill="#2F6E74"/><circle cx="90" cy="200" r="5" fill="#7B1F2B"/><circle cx="240" cy="200" r="6" fill="#C9993A"/><circle cx="360" cy="330" r="5" fill="#B8476A"/><circle cx="30" cy="380" r="6" fill="#2F6E74"/><circle cx="200" cy="400" r="5" fill="#2F6A48"/><circle cx="250" cy="440" r="6" fill="#7B1F2B"/><circle cx="60" cy="560" r="5" fill="#C9993A"/><circle cx="170" cy="580" r="6" fill="#B8476A"/><circle cx="330" cy="600" r="5" fill="#2F6E74"/><circle cx="120" cy="730" r="6" fill="#C9993A"/><circle cx="260" cy="770" r="5" fill="#2F6A48"/></g>
+    <g fill="none" stroke="#FFF9EF" stroke-width="2.5" opacity=".8"><path d="M170 70 q14 -14 26 0 q-12 14 -26 0z"/><path d="M250 320 q16 -16 30 0 q-14 16 -30 0z"/><path d="M200 470 q-14 14 -26 0 q12 -14 26 0z"/></g>
+  </svg>
+
+  <!-- ========== 1 · PEOPLE LIST ========== -->
+  <section class="screen on" id="people">
+    <div class="top">
+      <button class="nav press" onclick="go('home')">‹ Back</button>
+      <div class="ttl">Kuṭumbam<small>Family days, kept by tithi</small></div>
+      <button class="nav press" aria-label="Home">⌂</button>
+    </div>
+
+    <div id="peopleList"></div>
+
+    <button class="addp press" onclick="openSheet('addPerson')">+ Add someone</button>
+    <p class="note">Saved on this phone only. Birth details stay here.</p>
+  </section>
+
+  <!-- ========== 2 · PERSON ========== -->
+  <section class="screen" id="person">
+    <div class="top">
+      <button class="nav press" onclick="go('people')">‹ Kuṭumbam</button>
+      <div class="ttl" id="pTitle">Amma</div>
+      <button class="nav press" aria-label="Home">⌂</button>
+    </div>
+    <div class="c hdr">
+      <div class="av"><svg viewBox="0 0 56 56" id="pAv"></svg></div>
+      <div>
+        <b id="pName">Amma</b>
+        <small id="pRel"></small>
+        <div><span class="pill rel" id="pTag"></span></div>
+        <button class="pill rel press" style="margin-top:8px;color:var(--maroon)" onclick="openSheet('birth')" id="pBirthBtn">Add birth details ›</button>
+      </div>
+    </div>
+    <div class="sec">Days</div>
+    <div id="pDays"></div>
+    <button class="addp press" onclick="openSheet('addOcc')">+ Add an occasion</button>
+  </section>
+
+  <!-- ========== 3 · OCCASION ========== -->
+  <section class="screen" id="occ">
+    <div class="top">
+      <button class="nav press" id="oBack" onclick="go('person', cur.who)">‹ Back</button>
+      <div class="ttl"><span id="oTitle">Puṭṭinaroju</span><small id="oSub"></small></div>
+      <button class="nav press" aria-label="Home">⌂</button>
+    </div>
+    <div id="oBody"></div>
+  </section>
+
+  <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+
+  <!-- ========== SHEET · ADD SOMEONE (one decision per step) ========== -->
+  <div class="sheet" id="sh-addPerson">
+    <div class="grab"></div>
+    <h4>Add someone</h4>
+    <div class="steps"><i class="on"></i><i class="on"></i></div>
+    <div class="stepno">Step 1 of 2 · Who are they?</div>
+
+    <div class="stepPane on" id="ap1">
+      <div class="lbl">Relationship</div>
+      <div class="chips" data-single>
+        <button class="chip press" aria-pressed="false">Amma</button>
+        <button class="chip press" aria-pressed="false">Nanna</button>
+        <button class="chip press" aria-pressed="false">Wife</button>
+        <button class="chip press" aria-pressed="false">Husband</button>
+        <button class="chip press" aria-pressed="false">Son</button>
+        <button class="chip press" aria-pressed="false">Daughter</button>
+        <button class="chip press" aria-pressed="false">Grandmother</button>
+        <button class="chip press" aria-pressed="false">Grandfather</button>
+        <button class="chip press" aria-pressed="false">Brother</button>
+        <button class="chip press" aria-pressed="false">Sister</button>
+        <button class="chip press" aria-pressed="false">Other</button>
+      </div>
+      <div class="lbl">Name (optional)</div>
+      <input class="field" placeholder="Leave empty to show just the relation">
+      <div class="foot"><button class="b-soft press" onclick="closeSheet()">Cancel</button><button class="b-main press" onclick="stepP(2)">Next</button></div>
+    </div>
+
+    <div class="stepPane" id="ap2">
+      <div class="lbl">Age</div>
+      <div class="chips" data-single>
+        <button class="chip press" aria-pressed="false">Child</button>
+        <button class="chip press" aria-pressed="true">Adult</button>
+        <button class="chip press" aria-pressed="false">Elder</button>
+      </div>
+      <p class="hint">Sets the character on the card. You can change it later.</p>
+      <div class="foot"><button class="b-soft press" onclick="stepP(1)">Back</button><button class="b-main press" onclick="saveFromSheet('Person saved')">Save</button></div>
+    </div>
+  </div>
+
+  <!-- ========== SHEET · ADD OCCASION (three small steps) ========== -->
+  <div class="sheet" id="sh-addOcc">
+    <div class="grab"></div>
+    <h4>Add an occasion</h4>
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="stepno" id="oStepNo">Step 1 of 3 · What is it?</div>
+
+    <div class="stepPane on" id="op1">
+      <div class="chips" data-single>
+        <button class="chip press" aria-pressed="true">Birthday</button>
+        <button class="chip press" aria-pressed="false">Wedding anniversary</button>
+        <button class="chip press" aria-pressed="false">Remembrance day</button>
+        <button class="chip press" aria-pressed="false">Other</button>
+      </div>
+      <div class="foot"><button class="b-soft press" onclick="closeSheet()">Cancel</button><button class="b-main press" onclick="oStep(2)">Next</button></div>
+    </div>
+
+    <div class="stepPane" id="op2">
+      <div class="lbl">Date</div>
+      <input class="field" type="date" aria-label="Date">
+      <div class="lbl">Time (optional)</div>
+      <input class="field" type="time" aria-label="Time">
+      <div class="tithi-box">
+        <div class="kind">Tithi</div>
+        <b class="tithi" style="font-size:17px;display:block;margin-top:3px">Kārtika śukla saptamī</b>
+        <p class="hint">Worked out from the date and time. Shown with the English date below.</p>
+      </div>
+      <div class="foot"><button class="b-soft press" onclick="oStep(1)">Back</button><button class="b-main press" onclick="oStep(3)">Next</button></div>
+    </div>
+
+    <div class="stepPane" id="op3">
+      <div class="lbl">Remind me</div>
+      <div class="chips" data-multi>
+        <button class="chip press" aria-pressed="false">A week before</button>
+        <button class="chip press" aria-pressed="false">The day before</button>
+        <button class="chip press" aria-pressed="true">3 days before</button>
+        <button class="chip press" aria-pressed="true">On the day</button>
+      </div>
+      <div class="preview">
+        <b>Puṭṭinaroju · Amma</b>
+        <div class="r"><span>Tithi</span>Kārtika śukla saptamī</div>
+        <div class="r"><span>English date</span>Wed 25 Nov</div>
+        <div class="r"><span>Reminder</span>3 days before and on the day</div>
+      </div>
+      <div class="foot"><button class="b-soft press" onclick="oStep(2)">Back</button><button class="b-main press" onclick="saveFromSheet('Occasion saved')">Save</button></div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sh-birth">
+    <div class="grab"></div>
+    <h4>Birth details</h4>
+    <p class="hint">Used only to work out the star and tithi. Stays on this phone.</p>
+    <div class="lbl">Date of birth</div>
+    <div class="dates" style="grid-template-columns:1.2fr 1fr 0.8fr;gap:8px">
+      <select class="field" id="bY" aria-label="Year"></select>
+      <select class="field" id="bM" aria-label="Month"></select>
+      <select class="field" id="bD" aria-label="Day"></select>
+    </div>
+    <div class="lbl">Time of birth</div>
+    <div class="dates" style="grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <select class="field" aria-label="Hour"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <select class="field" aria-label="Minute"><option>00</option><option selected>40</option><option>15</option><option>30</option><option>45</option></select>
+      <select class="field" aria-label="AM or PM"><option>AM</option><option>PM</option></select>
+    </div>
+    <label class="tog" style="border:0"><span>I don't know the time</span><button class="sw" aria-checked="false" onclick="tgl(this)"></button></label>
+    <div class="lbl">Place of birth</div>
+    <input class="field" value="Guntur, Andhra Pradesh" aria-label="Place">
+    <div class="tithi-box">
+      <div class="kind">Star and tithi</div>
+      <p class="hint">Star, pāda, rāśi and tithi are worked out from the panchāṅgam engine for this exact date, time and place.</p>
+    </div>
+    <div class="foot"><button class="b-soft press" onclick="closeSheet()">Cancel</button><button class="b-main press" onclick="saveBirth()">Save</button></div>
+  </div>
+
+  <div class="sheet" id="sh-toast" style="max-height:30%">
+    <div class="grab"></div>
+    <h4 id="toastMsg">Saved</h4>
+    <button class="cls press" onclick="closeSheet()">Done</button>
+  </div>
+</div>
+
+<script>
+/* ---- story-style characters by age and relation (no emoji) ---- */
+const SKIN='#E8B98A', INK='#26170F';
+const CH = {
+  'elder-f': {hair:'#BFB6AA', body:'#7B1F2B', extra:'bun glasses bindi'},
+  'elder-m': {hair:'#BFB6AA', body:'#2F6E74', extra:'glasses'},
+  'adult-f': {hair:'#2A1A12', body:'#B8476A', extra:'bun bindi'},
+  'adult-m': {hair:'#2A1A12', body:'#2F6E74', extra:''},
+  'child':   {hair:'#2A1A12', body:'#C9993A', extra:'small'}
+};
+function drawChar(kind){
+  const c=CH[kind]; const small=kind==='child';
+  const s = small?0.78:1;
+  const cx=28, hy=(small?24:21)*1, r=(small?11:12)*s;
+  let g='';
+  // body / saree or kurta
+  const by=hy+r*1.2;
+  g+=`<path d="M${cx-r*1.5} ${56} Q${cx-r*1.4} ${by+r*1.6} ${cx} ${by+r*1.1} Q${cx+r*1.4} ${by+r*1.6} ${cx+r*1.5} ${56}Z" fill="${c.body}" stroke="${INK}" stroke-width="1.4"/>`;
+  g+=`<rect x="${cx-r*.25}" y="${hy+r*.8}" width="${r*.5}" height="${r*.5}" fill="${SKIN}"/>`;
+  // head
+  g+=`<circle cx="${cx}" cy="${hy}" r="${r}" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>`;
+  // hair
+  if(c.extra.includes('bun')){
+    g+=`<path d="M${cx-r} ${hy-r*.1} Q${cx} ${hy-r*1.45} ${cx+r} ${hy-r*.1} Q${cx+r*.6} ${hy-r*.8} ${cx} ${hy-r*.85} Q${cx-r*.6} ${hy-r*.8} ${cx-r} ${hy-r*.1}Z" fill="${c.hair}" stroke="${INK}" stroke-width="1.1"/>`;
+    g+=`<circle cx="${cx}" cy="${hy-r*1.3}" r="${r*.4}" fill="${c.hair}" stroke="${INK}" stroke-width="1.1"/>`;
+  } else if(kind==='child'){
+    g+=`<path d="M${cx-r} ${hy} Q${cx-r*.9} ${hy-r*1.2} ${cx} ${hy-r*1.1} Q${cx+r*.9} ${hy-r*1.2} ${cx+r} ${hy}Z" fill="${c.hair}" stroke="${INK}" stroke-width="1.1"/>`;
+    g+=`<circle cx="${cx-r*1.05}" cy="${hy-r*.2}" r="${r*.32}" fill="${c.hair}"/><circle cx="${cx+r*1.05}" cy="${hy-r*.2}" r="${r*.32}" fill="${c.hair}"/>`;
+  } else {
+    g+=`<path d="M${cx-r*1.05} ${hy+r*.15} Q${cx-r*1.1} ${hy-r*1.15} ${cx} ${hy-r*1.1} Q${cx+r*1.1} ${hy-r*1.15} ${cx+r*1.05} ${hy+r*.15} Q${cx+r*.6} ${hy-r*.5} ${cx} ${hy-r*.55} Q${cx-r*.6} ${hy-r*.5} ${cx-r*1.05} ${hy+r*.15}Z" fill="${c.hair}" stroke="${INK}" stroke-width="1.1"/>`;
+  }
+  // face
+  g+=`<circle cx="${cx-r*.32}" cy="${hy+r*.05}" r="1.6" fill="${INK}"/><circle cx="${cx+r*.32}" cy="${hy+r*.05}" r="1.6" fill="${INK}"/>`;
+  g+=`<path d="M${cx-r*.3} ${hy+r*.45} q${r*.3} ${r*.3} ${r*.6} 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+  if(c.extra.includes('glasses')) g+=`<circle cx="${cx-r*.32}" cy="${hy+r*.05}" r="${r*.3}" fill="none" stroke="${INK}" stroke-width="1.2"/><circle cx="${cx+r*.32}" cy="${hy+r*.05}" r="${r*.3}" fill="none" stroke="${INK}" stroke-width="1.2"/>`;
+  if(c.extra.includes('bindi')) g+=`<circle cx="${cx}" cy="${hy-r*.42}" r="${r*.1}" fill="#B8243A"/>`;
+  return `<g>${g}</g>`;
+}
+function fillChars(){
+  document.querySelectorAll('[data-char]').forEach(el=>{
+    el.setAttribute('viewBox','0 0 56 56');
+    el.innerHTML=drawChar(el.dataset.char);
+  });
+}
+fillChars();
+
+/* ---- data (sample values; tithi and star come from the panchāṅgam engine) ---- */
+const PEOPLE=[
+ {id:'me',   name:'Me',     rel:'You',      age:'adult-m', birth:'Birth details not added', tag:'Add birth details to see star'},
+ {id:'amma', name:'Amma',   rel:'Mother',   age:'elder-f', birth:'17 Nov 1962, 6:40 am, Guntur', tag:'Star Puṣya · pāda 2 · Karkaṭa rāśi'},
+ {id:'nanna',name:'Nanna',  rel:'Father',   age:'elder-m', birth:'Birth details not added', tag:'Tithi kept, no star'},
+ {id:'sana', name:'Sana',   rel:'Wife',     age:'adult-f', birth:'Birth details not added', tag:'Add birth details to see star'},
+ {id:'chinnu',name:'Chinnu',rel:'Daughter', age:'child',   birth:'Birth details not added', tag:'Add birth details to see star'}
+];
+const DAYS={
+ me:[
+  {id:'me-b',  kind:'Birthday',  title:'Puṭṭinaroju', tithi:'Mārgaśira śukla caturthī', eng:'Thu 4 Dec', rem:'3 days before and on the day', tint:'bday', chip:'Tithi'}
+ ],
+ amma:[
+  {id:'amma-b',kind:'Birthday',  title:'Puṭṭinaroju', tithi:'Kṛṣṇa Ṣaṣṭhī (birth tithi)', eng:'Next date from engine', rem:'3 days before and on the day', tint:'bday', chip:'Tithi', wish:true, star:'Puṣya · pāda 2', rashi:'Karkaṭa'},
+  {id:'amma-a',kind:'Wedding anniversary', title:'Vivāha dinam', tithi:'Mārgaśira śukla dvitīyā', eng:'Sat 12 Dec', rem:'On the day', tint:'anniv', chip:'Date', note:'For Appa and Amma'}
+ ],
+ nanna:[
+  {id:'nanna-r',kind:'Remembrance day', title:'Smaraṇa dinam', tithi:'Āśvayuja bahuḷa daśamī', eng:'Mon 7 Dec', rem:'3 days before and on the day', tint:'rem', chip:'Tithi'}
+ ],
+ sana:[
+  {id:'sana-b',kind:'Birthday', title:'Puṭṭinaroju', tithi:'Mārgaśira śukla navamī', eng:'Tue 2 Dec', rem:'3 days before and on the day', tint:'bday', chip:'Tithi'}
+ ],
+ chinnu:[
+  {id:'chinnu-b',kind:'Birthday', title:'Puṭṭinaroju', tithi:'Mārgaśira kṛṣṇa caturthī', eng:'Fri 18 Dec', rem:'3 days before and on the day', tint:'bday', chip:'Tithi'}
+ ]
+};
+const TINT={bday:'tint-bday',anniv:'tint-anniv',rem:'tint-rem'};
+let cur={who:null, occ:null};
+
+function nextOf(id){
+  const d=DAYS[id]||[]; return d.length? d[0] : null;
+}
+function renderPeople(){
+  document.getElementById('peopleList').innerHTML = PEOPLE.map(p=>{
+    const n=nextOf(p.id); const count=(DAYS[p.id]||[]).length;
+    const label = p.id==='me' ? 'Me' : p.name;
+    return `<div class="c person press" onclick="go('person','${p.id}')">
+      <div class="av"><svg viewBox="0 0 56 56">${drawChar(p.age)}</svg></div>
+      <div class="nm"><b>${label}</b>
+        <div class="next">${n? n.title.replace('Puṭṭinaroju', n.kind==='Birthday'?'Puṭṭinaroju':n.kind) : 'No days yet'} ${n?'<span>· '+n.eng+'</span>':''}</div>
+      </div>
+      <span class="count">${count} ${count===1?'day':'days'}</span>
+    </div>`;
+  }).join('');
+}
+function renderPerson(id){
+  const p=PEOPLE.find(x=>x.id===id); cur.who=id;
+  document.getElementById('pTitle').textContent=p.name;
+  document.getElementById('pName').textContent=p.name;
+  document.getElementById('pRel').textContent=p.rel + ' · ' + p.birth;
+  document.getElementById('pTag').textContent=p.tag;
+  document.getElementById('pAv').innerHTML=drawChar(p.age);
+  const days=DAYS[id]||[];
+  document.getElementById('pDays').innerHTML = days.length ? days.map(d=>`
+    <article class="c occ ${TINT[d.tint]} press" onclick="go('occ','${d.id}')">
+      <div class="top2">
+        <div><div class="kind">${d.kind}</div><h3>${d.title}</h3></div>
+        <span class="pill">${d.chip}</span>
+      </div>
+      <div class="dates">
+        ${d.chip==='Tithi'
+          ? `<div class="dbox"><small>Tithi</small><b class="tithi">${d.tithi}</b></div><div class="dbox"><small>English date</small><b>${d.eng}</b></div>`
+          : `<div class="dbox"><small>English date</small><b>${d.eng}</b></div><div class="dbox"><small>Tithi</small><b class="tithi">${d.tithi}</b></div>`}
+      </div>
+      <div class="rem">Reminds ${d.rem}</div>
+    </article>`).join('')
+    : '<p class="note">No days yet. Add the first one below.</p>';
+}
+function renderOcc(id){
+  const p=PEOPLE.find(x=>x.id===cur.who);
+  const d=(DAYS[cur.who]||[]).find(x=>x.id===id); cur.occ=id;
+  document.getElementById('oBack').textContent='‹ '+p.name;
+  document.getElementById('oTitle').textContent=d.title;
+  document.getElementById('oSub').textContent=d.eng;
+  const wish = d.wish ? `<div class="wish">పుట్టినరోజు శుభాకాంక్షలు</div><p class="muted">Native wish in Telugu. Never “Happy birthday”.</p>` : '';
+  const star = d.star ? `<div class="dbox"><small>Star</small><b>${d.star}</b></div><div class="dbox"><small>Rāśi</small><b>${d.rashi}</b></div>` : `<div class="dbox"><small>Star</small><b>Add birth details</b></div>`;
+  const acts = d.wish ? `<div class="btns"><button class="b-soft press">Ideas for the day</button><button class="b-main press">Send wish</button></div>` : '';
+  document.getElementById('oBody').innerHTML = `
+    <div class="c occ ${TINT[d.tint]}">
+      <div class="kind">${d.kind} · ${p.name}</div>
+      ${wish}
+      <div class="dates">
+        <div class="dbox"><small>Tithi</small><b class="tithi">${d.tithi}</b></div>
+        <div class="dbox"><small>English date</small><b>${d.eng}</b></div>
+        ${star}
+      </div>
+      ${acts}
+    </div>
+    <div class="sec">Reminder</div>
+    <div class="c" style="padding:4px 14px">
+      <div class="tog"><span>The day before</span><button class="sw" aria-checked="false" onclick="tgl(this)"></button></div>
+      <div class="tog"><span>3 days before</span><button class="sw" aria-checked="${d.rem.includes('3 days')}" onclick="tgl(this)"></button></div>
+      <div class="tog"><span>On the day</span><button class="sw" aria-checked="true" onclick="tgl(this)"></button></div>
+    </div>
+    <p class="note">Reminders come at 7:00 am on the chosen day.</p>`;
+}
+function go(id, who){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+  document.getElementById(id).scrollTop=0;
+  if(id==='people') renderPeople();
+  if(id==='person') renderPerson(who);
+  if(id==='occ') renderOcc(who);
+}
+fillChars();
+renderPeople();
+
+function tgl(b){ b.setAttribute('aria-checked', b.getAttribute('aria-checked')!=='true'); }
+
+/* ---- single/multi chip groups ---- */
+document.addEventListener('click', e=>{
+  const chip=e.target.closest('.chip'); if(!chip) return;
+  const group=chip.parentNode;
+  if(group.hasAttribute('data-single')){
+    group.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===chip));
+  } else {
+    chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed')!=='true');
+  }
+});
+
+/* ---- birth details: back-dated pickers (1900 onward) ---- */
+(function(){
+  const y=document.getElementById('bY'), m=document.getElementById('bM'), d=document.getElementById('bD');
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  for(let i=2026;i>=1900;i--) y.add(new Option(i,i,i===1962,i===1962));
+  months.forEach((n,i)=>m.add(new Option(n,i+1,i===10,i===10)));
+  for(let i=1;i<=31;i++) d.add(new Option(i,i,i===17,i===17));
+})();
+function saveBirth(){
+  const p=PEOPLE.find(x=>x.id===cur.who);
+  if(p){
+    // Only Amma's star is known so far (engine, pending TTD check). Others stay honest until the engine runs.
+    p.tag = p.id==='amma' ? 'Star Puṣya · pāda 2 · Karkaṭa rāśi' : 'Star pending engine check';
+    p.birth = 'Birth details saved';
+    document.getElementById('pTag').textContent=p.tag;
+    document.getElementById('pRel').textContent=p.rel+' · '+p.birth;
+    document.getElementById('pBirthBtn').textContent='Edit birth details ›';
+  }
+  saveFromSheet('Birth details saved');
+}
+
+/* ---- sheets ---- */
+function openSheet(k){
+  document.getElementById('scrim').classList.add('on');
+  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sh-'+k).classList.add('on');
+  if(k==='addPerson'){ stepP(1); }
+  if(k==='addOcc'){ oStep(1); }
+}
+function closeSheet(){
+  document.getElementById('scrim').classList.remove('on');
+  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));
+}
+function stepP(n){
+  document.getElementById('ap1').classList.toggle('on', n===1);
+  document.getElementById('ap2').classList.toggle('on', n===2);
+  document.querySelectorAll('#sh-addPerson .steps i').forEach((i,idx)=>i.classList.toggle('on', idx<n));
+  document.querySelector('#sh-addPerson .stepno').textContent = 'Step '+n+' of 2 · '+(n===1?'Who are they?':'How old?');
+}
+function oStep(n){
+  ['op1','op2','op3'].forEach((id,idx)=>document.getElementById(id).classList.toggle('on', idx===n-1));
+  document.querySelectorAll('#sh-addOcc .steps i').forEach((i,idx)=>i.classList.toggle('on', idx<n));
+  const names=['What is it?','Date and time','Reminders'];
+  document.getElementById('oStepNo').textContent='Step '+n+' of 3 · '+names[n-1];
+}
+function saveFromSheet(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sh-toast').classList.add('on');
+  document.getElementById('scrim').classList.add('on');
+}
+</script>
+</body>
+</html>

@@ -74,6 +74,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.sannidhi.BuildConfig
@@ -81,6 +82,7 @@ import app.sannidhi.R
 import app.sannidhi.content.Beat
 import app.sannidhi.content.ContentRepository
 import app.sannidhi.content.Deity
+import app.sannidhi.content.GodProfile
 import app.sannidhi.content.Lang
 import app.sannidhi.content.Status
 import app.sannidhi.content.Story
@@ -89,6 +91,7 @@ import app.sannidhi.settings.AppSettings
 import app.sannidhi.settings.AppSettingsStore
 import app.sannidhi.ui.common.ImageOrFallback
 import app.sannidhi.ui.common.ModuleKind
+import app.sannidhi.ui.calendar.panchangamDate
 import app.sannidhi.ui.common.TopBar
 import app.sannidhi.ui.puja.GodCard
 import app.sannidhi.ui.puja.deityScriptName
@@ -104,12 +107,21 @@ import app.sannidhi.ui.theme.Maroon
 import app.sannidhi.ui.theme.NotoSerifDevanagariFamily
 import app.sannidhi.ui.theme.NotoSerifTeluguFamily
 import app.sannidhi.ui.theme.TintStories
+import app.sannidhi.ui.v4.SceneBackdrop
+import app.sannidhi.ui.v4.SoftTholu
+import app.sannidhi.ui.v4.colorOf
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import androidx.media3.common.MediaItem
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.launch
 
 @Composable
@@ -123,7 +135,9 @@ fun StoriesHomeScreen(
     onKatha: (List<String>, Int, Int) -> Unit,
 ) {
     var deities by remember { mutableStateOf<List<Deity>>(emptyList()) }
+    var gods by remember { mutableStateOf<List<app.sannidhi.content.GodProfile>>(emptyList()) }
     var stories by remember { mutableStateOf<List<StorySummary>>(emptyList()) }
+    var filmGods by remember { mutableStateOf<Set<String>>(emptySet()) }
     var katha by remember { mutableStateOf<List<StorySummary>>(emptyList()) }
     var query by remember { mutableStateOf("") }
     val place by store.kathaPlace().collectAsState(initial = null)
@@ -132,8 +146,12 @@ fun StoriesHomeScreen(
         val all = repository.deities().sortedBy { it.order }
         val index = repository.storyIndex().filter { it.status != Status.retired }
         stories = index
-        deities = all.filter { deity -> index.any { it.deity == deity.id } }
-        val day = repository.day(settings.cityId, settings.today())
+        filmGods = repository.films().map { it.god }.toSet()
+        val profiles = repository.gods().filter { god -> god.id in filmGods || index.any { it.deity == god.id } }
+        gods = profiles
+        val covered = profiles.map { it.id }.toSet()
+        deities = all.filter { deity -> deity.id !in covered && index.any { it.deity == deity.id } }
+        val day = repository.day(settings.cityId, panchangamDate(settings.debugToday))
         val todayIds = day?.observances.orEmpty()
         val linkedPuja = todayIds.firstNotNullOfOrNull { obsId ->
             val links = repository.observance(obsId)?.links?.get("pujas").orEmpty()
@@ -145,11 +163,14 @@ fun StoriesHomeScreen(
             else -> index.filter { it.pujaKatha != null && it.deity in deityIds }.sortedBy { it.order }
         }
     }
-    val gods = deities.filter { deity ->
+    val shownGods = gods.filter { god ->
+        query.isBlank() || listOf(god.names.en, god.names.te, god.names.hi, god.names.iast).any { it.contains(query, ignoreCase = true) }
+    }
+    val otherGods = deities.filter { deity ->
         query.isBlank() || matchesQuery(query, searchParts(deity)) ||
             stories.any { it.deity == deity.id && matchesQuery(query, storyParts(it)) }
     }
-    val showSearch = deities.size > 8 || (BuildConfig.DEBUG && settings.debugStorySearch)
+    val showSearch = gods.size + deities.size > 8 || (BuildConfig.DEBUG && settings.debugStorySearch)
     Column(Modifier.fillMaxSize().background(Ivory)) {
         TopBar(stringResource(R.string.module_stories), onBack, onHome)
         LazyVerticalGrid(
@@ -179,7 +200,13 @@ fun StoriesHomeScreen(
                     )
                 }
             }
-            items(gods, key = { it.id }) { deity ->
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Text(stringResource(R.string.stories_ages), color = InkSoft, style = MaterialTheme.typography.bodyLarge)
+            }
+            items(shownGods, key = { it.id }) { god ->
+                app.sannidhi.ui.v4.V4GodCard(god, settings) { onDeity(god.id) }
+            }
+            items(otherGods, key = { it.id }) { deity ->
                 val count = stories.count { it.deity == deity.id }
                 val name = deityScriptName(deity, lang)
                 val meta = stringResource(if (count == 1) R.string.stories_count_one else R.string.stories_count, count)
@@ -204,13 +231,19 @@ fun DeityStoriesScreen(
 ) {
     var title by remember { mutableStateOf("") }
     var stories by remember { mutableStateOf<List<StorySummary>>(emptyList()) }
+    var films by remember { mutableStateOf<List<app.sannidhi.content.StoryFilm>>(emptyList()) }
     var symbolId by remember { mutableStateOf<String?>(null) }
+    var god by remember { mutableStateOf<GodProfile?>(null) }
     val lang = settings.language()
     LaunchedEffect(deityId, settings.lang) {
         val deity = repository.deity(deityId)
         title = deity?.let { deityScriptName(it, lang) } ?: deityId
         symbolId = deity?.symbols?.firstOrNull()?.image
-        stories = repository.storiesFor(deityId).filter { it.status != Status.retired }.sortedBy { it.order }
+        god = repository.god(deityId)
+        val written = repository.storiesFor(deityId).filter { it.status != Status.retired }.sortedBy { it.order }
+        stories = written
+        val shown = written.map { it.id }.toSet()
+        films = repository.films().filter { it.god == deityId && it.id !in shown }.sortedBy { it.order }
     }
     Column(Modifier.fillMaxSize().background(Ivory)) {
         TopBar(title, onBack, onHome)
@@ -218,8 +251,22 @@ fun DeityStoriesScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            items(films, key = { it.id }) { film ->
+                StoryCard(
+                    StorySummary(
+                        id = film.id,
+                        deity = film.god,
+                        order = film.order,
+                        title = film.title,
+                        ages = "4-12",
+                        status = app.sannidhi.content.Status.published,
+                        beats = 0,
+                    ),
+                    lang, symbolId, repository, kicker = null, god = god,
+                ) { onStory(film.id) }
+            }
             items(stories, key = { it.id }) { story ->
-                StoryCard(story, lang, symbolId, repository, kicker = null) { onStory(story.id) }
+                StoryCard(story, lang, symbolId, repository, kicker = null, god = god) { onStory(story.id) }
             }
         }
     }
@@ -249,10 +296,16 @@ fun StoryPlayerScreen(
     var pujaId by remember { mutableStateOf<String?>(null) }
     var started by remember(currentId) { mutableStateOf(series.isNotEmpty()) }
     var langCode by remember(storyId) { mutableStateOf(settings.lang) }
+    var film by remember(currentId, langCode) { mutableStateOf<String?>(null) }
+    var looked by remember(currentId, langCode) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(currentId, langCode) {
+        looked = false
         val loaded = repository.story(currentId)
         story = loaded
+        film = repository.storyVideoUrl(currentId, langCode)
+            ?: repository.storyVideoAsset(currentId, langCode)
+        looked = true
         if (loaded != null) {
             val deity = repository.deity(loaded.deity)
             symbolId = deity?.symbols?.firstOrNull()?.image
@@ -269,10 +322,10 @@ fun StoryPlayerScreen(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
-                "‹",
+                "×  ${stringResource(R.string.close)}",
                 color = Maroon,
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.size(56.dp).clickable(onClick = onBack).padding(12.dp),
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.heightIn(min = 56.dp).clickable(onClick = onBack).padding(horizontal = 8.dp, vertical = 16.dp),
             )
             LangChip("te", stringResource(R.string.lang_te_short), langCode) { langCode = it }
             LangChip("hi", stringResource(R.string.lang_hi_short), langCode) { langCode = it }
@@ -294,7 +347,11 @@ fun StoryPlayerScreen(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             )
         }
-        if (telling != null && !started) {
+        if (!looked) {
+            Box(Modifier.fillMaxWidth())
+        } else if (film != null) {
+            StoryFilm(film!!)
+        } else if (telling != null && !started) {
             CoverPage(
                 story = telling,
                 lang = langOf(langCode),
@@ -340,8 +397,38 @@ fun StoryPlayerScreen(
                 },
             )
             }
+        } else {
+            Text(
+                stringResource(R.string.film_not_ready),
+                color = InkSoft,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(16.dp),
+            )
         }
     }
+}
+
+@Composable
+private fun StoryFilm(source: String) {
+    val context = LocalContext.current
+    val uri = if (source.startsWith("https://")) source else "asset:///$source"
+    val player = remember(uri) {
+        val http = androidx.media3.datasource.DefaultHttpDataSource.Factory().setUserAgent("Sannidhi")
+        ExoPlayer.Builder(context)
+            .setMediaSourceFactory(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(context).setDataSourceFactory(http))
+            .build()
+            .apply {
+                setMediaItem(MediaItem.fromUri(uri))
+                prepare()
+                playWhenReady = true
+            }
+    }
+    DisposableEffect(player) { onDispose { player.release() } }
+    AndroidView(
+        factory = { viewContext -> PlayerView(viewContext) },
+        update = { view -> view.player = player },
+        modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f),
+    )
 }
 
 @Composable
@@ -450,6 +537,20 @@ private fun BeatPlayer(
     }
     LaunchedEffect(story.id) {
         audio.prepareBed(story.musicFile, story.musicLowFile)
+    }
+    LaunchedEffect(pager.currentPage) { onBeat(pager.currentPage) }
+    LaunchedEffect(pager.currentPage, readToMe, stayed, story.id) {
+        if (!katha || lastPart || stayed || !readToMe || pager.currentPage != beats.lastIndex) {
+            secondsLeft = 0
+            return@LaunchedEffect
+        }
+        for (left in 3 downTo 1) {
+            secondsLeft = left
+            delay(1000)
+            if (stayed || pager.currentPage != beats.lastIndex) return@LaunchedEffect
+        }
+        secondsLeft = 0
+        onAdvance()
     }
     LaunchedEffect(pager.currentPage) { onBeat(pager.currentPage) }
     LaunchedEffect(pager.currentPage, readToMe, stayed, story.id) {
@@ -844,8 +945,10 @@ private fun StoryCard(
     symbolId: String?,
     repository: ContentRepository,
     kicker: String?,
+    god: GodProfile? = null,
     onClick: () -> Unit,
 ) {
+    val profile = god
     Column(
         Modifier
             .fillMaxWidth()
@@ -853,21 +956,51 @@ private fun StoryCard(
             .background(TintStories)
             .clickable(onClick = onClick),
     ) {
-        ImageOrFallback(
-            imageId = story.cover,
-            fallbackSymbolId = symbolId,
-            tint = TintStories,
-            repository = repository,
-            modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
-            corner = 0.dp,
-            module = ModuleKind.Stories,
-        )
+        Box(Modifier.fillMaxWidth().aspectRatio(4f / 3f)) {
+            if (profile != null && profile.art.isNotBlank()) {
+                SceneBackdrop(
+                    profile.scene,
+                    colorOf(profile.tint.getOrNull(0), TintStories),
+                    colorOf(profile.tint.getOrNull(1), Ivory),
+                    Modifier.matchParentSize(),
+                )
+                if (story.cover == null) {
+                    SoftTholu(
+                        "content/${profile.art}",
+                        Modifier.fillMaxHeight().fillMaxWidth(0.7f).align(Alignment.BottomCenter),
+                        phaseOffset = (profile.order % 8) / 8f,
+                    )
+                    if ("mushika" in profile.companions) {
+                        SoftTholu(
+                            "content/art/gods/mushika.svg",
+                            Modifier.align(Alignment.BottomStart).padding(start = 16.dp).width(72.dp).fillMaxHeight(0.18f),
+                            phaseOffset = 0.4f,
+                            mouse = true,
+                        )
+                    }
+                }
+            }
+            if (story.cover != null || profile == null) {
+                ImageOrFallback(
+                    imageId = story.cover,
+                    fallbackSymbolId = symbolId,
+                    tint = if (profile != null) Color.Transparent else TintStories,
+                    repository = repository,
+                    modifier = Modifier.fillMaxSize(),
+                    corner = 0.dp,
+                    module = ModuleKind.Stories,
+                )
+            }
+        }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (!kicker.isNullOrBlank()) {
                 Text(kicker, color = Maroon, style = MaterialTheme.typography.labelLarge)
             }
             Text(story.title?.pick(lang).orEmpty(), color = Ink, style = MaterialTheme.typography.headlineMedium)
             Text(storyMeta(story.minutes), color = InkSoft, style = MaterialTheme.typography.bodyLarge)
+            if (lang.name in story.narrationLangs) {
+                Text(stringResource(R.string.read_to_me), color = Maroon, style = MaterialTheme.typography.labelLarge)
+            }
             if (lang.name in story.narrationLangs) {
                 Text(stringResource(R.string.read_to_me), color = Maroon, style = MaterialTheme.typography.labelLarge)
             }

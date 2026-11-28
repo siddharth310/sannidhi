@@ -103,7 +103,11 @@ private data class TodayUi(
     val tone: String?,
     val chips: List<Pair<Int, String>>,
     val goodLines: List<String> = emptyList(),
+    val clock: DayClock? = null,
+    val tomorrowGood: List<GoodWindow> = emptyList(),
+    val now: java.time.LocalDateTime? = null,
     val askCity: Boolean = false,
+    val yearComing: Boolean = false,
 )
 
 private sealed interface ObsLink {
@@ -124,27 +128,21 @@ fun CalendarHomeScreen(
     onHome: () -> Unit,
     onObservance: (String) -> Unit,
     onFindNakshatra: () -> Unit,
+    onGoodDay: () -> Unit = {},
+    onFamily: () -> Unit = {},
 ) {
     val lang = settings.language()
     val script = mantraScript(settings)
     val scope = rememberCoroutineScope()
     var dayTick by remember { mutableIntStateOf(0) }
     LaunchedEffect(settings.debugToday) {
-        if (settings.debugToday != null) return@LaunchedEffect
+        if (!settings.debugToday.isNullOrBlank()) return@LaunchedEffect
         while (true) {
-            val zone = java.time.ZoneId.systemDefault()
-            val now = java.time.ZonedDateTime.now(zone)
-            val nextMidnight = now.toLocalDate().plusDays(1).atStartOfDay(zone)
-            val wait = java.time.Duration.between(now, nextMidnight).toMillis().coerceAtLeast(1_000L)
-            kotlinx.coroutines.delay(wait)
+            kotlinx.coroutines.delay(untilIndiaMidnight().toMillis())
             dayTick += 1
         }
     }
-    val today = if (settings.debugToday == null) {
-        java.time.LocalDate.now().plusDays(if (dayTick < 0) 1 else 0)
-    } else {
-        settings.today()
-    }
+    val today = remember(settings.debugToday, dayTick) { panchangamDate(settings.debugToday) }
     val earlyLabel = stringResource(R.string.early_sadhana)
     val beginLabel = stringResource(R.string.good_to_begin)
     val todayLabel = stringResource(R.string.good_time_today)
@@ -161,6 +159,7 @@ fun CalendarHomeScreen(
     var todayUi by remember { mutableStateOf<TodayUi?>(null) }
     var monthDays by remember { mutableStateOf<List<CalendarDay>>(emptyList()) }
     var observanceTitles by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var festivalTints by remember { mutableStateOf<Map<String, androidx.compose.ui.graphics.Color>>(emptyMap()) }
 
     LaunchedEffect(settings.cityId) {
         range = carriedRange(repository)
@@ -168,52 +167,65 @@ fun CalendarHomeScreen(
     LaunchedEffect(settings.cityId, today, settings.lang, settings.textView, settings.rashi, browsing, dayTick) {
         val loadedMaster = repository.master()
         master = loadedMaster
-        val day = repository.day(settings.cityId, today)
+        val shown = shownDay(repository, settings.cityId, today)
+        val day = shown.day
         val year = repository.calendarYear(settings.cityId, today)
-        val now = java.time.LocalDateTime.of(today, java.time.LocalTime.now())
+        val now = indiaNow(today)
         val labels = mapOf(
             GoodKind.Early to earlyLabel,
             GoodKind.Begin to beginLabel,
             GoodKind.Today to todayLabel,
             GoodKind.Lamp to lampLabel,
         )
-        val goodLines = if (settings.cityId.isBlank()) {
+        val touching = if (settings.cityId.isBlank() || shown.substituted || day == null) {
             emptyList()
         } else {
-            goodTimes(daysTouching(repository, settings.cityId, today), today).map { window ->
-                goodPhrase(window, now, lang, labels.getValue(window.kind), tillPattern, rangePattern)
-            }
+            daysTouching(repository, settings.cityId, today)
+        }
+        val varjyam = repository.varjyamOffsets()
+        val clock = dayClock(touching, today, varjyam)
+        val tomorrowGood = dayClock(touching, today.plusDays(1), varjyam)?.good.orEmpty()
+        val goodLines = clock?.good.orEmpty().map { window ->
+            goodPhrase(window, now, lang, labels.getValue(window.kind), tillPattern, rangePattern)
         }
         val which = browsing ?: settings.rashi
         val note = if (which != null && day != null) repository.rashiNote(which, day, lang) else null
         val rashiId = which?.let { n -> loadedMaster.rashis.firstOrNull { it.n == n }?.id }
         val profile = rashiId?.let { repository.rashi().profiles[it]?.pick(lang) }?.takeIf { it.isNotBlank() }
         val sam = year?.let { samvatsaraName(loadedMaster, it.samvatsara.n) }
+        val labelDate = day?.date?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: today
         todayUi = TodayUi(
             day = day,
-            dateLabel = civilDate(today, lang),
+            dateLabel = civilDate(labelDate, lang),
             samvatsara = sam?.let { sacredName(it, script, lang) },
-            masa = day?.let { masaName(loadedMaster, it, script, lang) },
-            tithi = day?.let { tithiName(loadedMaster, it, script, lang) },
-            tithiTill = clock12(day?.tithiEnds, lang),
-            nakshatra = day?.let { nakshatraName(loadedMaster, it, script, lang) },
-            nakshatraTill = clock12(day?.nakshatraEnds, lang),
-            sunrise = day?.sunrise,
-            sunset = day?.sunset,
+            masa = day?.let { masaName(loadedMaster, it, script, lang) }?.takeIf { it.isNotBlank() },
+            tithi = day?.let { tithiName(loadedMaster, it, script, lang) }?.takeIf { it.isNotBlank() },
+            tithiTill = showClock(day?.tithiEnds, lang),
+            nakshatra = day?.let { nakshatraName(loadedMaster, it, script, lang) }?.takeIf { it.isNotBlank() },
+            nakshatraTill = showClock(day?.nakshatraEnds, lang),
+            sunrise = day?.let { showClock(it.sunrise, lang, labelDate) },
+            sunset = day?.let { showClock(it.sunset, lang, labelDate) },
             rashiLabel = which?.let { rashiName(loadedMaster, it, script, lang) },
             profile = profile,
             note = note?.text,
             tone = note?.tone,
             chips = loadedMaster.rashis.sortedBy { it.n }.map { it.n to rashiName(loadedMaster, it.n, script, lang) },
             goodLines = goodLines,
+            clock = clock,
+            tomorrowGood = tomorrowGood,
+            now = now,
             askCity = settings.cityId.isBlank(),
+            yearComing = settings.cityId.isNotBlank() && (shown.substituted || day == null),
         )
     }
     LaunchedEffect(settings.cityId, month, beyond) {
         monthDays = if (beyond) emptyList() else daysInMonth(repository, settings.cityId, month)
     }
     LaunchedEffect(settings.lang) {
-        observanceTitles = repository.observances().associate { it.id to (it.title?.pick(lang) ?: it.id) }
+        val named = repository.observances().associate { it.id to (it.title?.pick(lang) ?: it.id) }
+        val festivals = repository.festivals()
+        observanceTitles = named + festivals.associate { it.id to it.title.ui(lang) }
+        festivalTints = festivals.associate { it.id to app.sannidhi.ui.v4.colorOf(it.tint.firstOrNull(), Maroon) }
     }
 
     Column(Modifier.fillMaxSize().background(Ivory)) {
@@ -224,6 +236,7 @@ fun CalendarHomeScreen(
         ) {
             TodayCard(
                 ui = todayUi,
+                lang = lang,
                 script = script,
                 saved = settings.rashi,
                 browsing = browsing,
@@ -234,6 +247,18 @@ fun CalendarHomeScreen(
                     scope.launch { store.setRashi(chosen) }
                     browsing = null
                 },
+            )
+            Text(
+                stringResource(R.string.cal_find_good),
+                color = Maroon,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = onGoodDay).padding(vertical = 12.dp),
+            )
+            Text(
+                stringResource(R.string.cal_my_family),
+                color = Maroon,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = onFamily).padding(vertical = 12.dp),
             )
             MonthBlock(
                 month = month,
@@ -271,7 +296,13 @@ fun CalendarHomeScreen(
                     }
                 },
                 birthNakshatra = master?.nakshatras?.firstOrNull { it.id == settings.nakshatra }?.n,
+                festivalTints = festivalTints,
                 onDay = { bubble = it },
+                waiting = when {
+                    settings.cityId.isBlank() -> stringResource(R.string.calendar_needs_city)
+                    monthDays.isEmpty() -> stringResource(R.string.calendar_year_coming)
+                    else -> null
+                },
             )
             if (!beyond && settings.nakshatra.isBlank() && !settings.findNakshatraDismissed) {
                 Text(
@@ -308,6 +339,7 @@ fun CalendarHomeScreen(
 @Composable
 private fun TodayCard(
     ui: TodayUi?,
+    lang: Lang,
     script: MantraScript,
     saved: Int?,
     browsing: Int?,
@@ -343,8 +375,13 @@ private fun TodayCard(
         if (panel.askCity) {
             Text(stringResource(R.string.pick_city_good_times), color = Ink, style = MaterialTheme.typography.bodyLarge)
         }
-        panel.goodLines.forEach { line ->
-            Text(line, color = Peacock, style = MaterialTheme.typography.bodyLarge)
+        if (panel.yearComing) {
+            Text(stringResource(R.string.calendar_year_coming), color = Ink, style = MaterialTheme.typography.bodyLarge)
+        }
+        val clock = panel.clock
+        val moment = panel.now
+        if (clock != null && moment != null) {
+            TodayTimesPanel(clock, panel.tomorrowGood, moment, lang)
         }
         Box(Modifier.fillMaxWidth().padding(vertical = 8.dp).height(1.dp).background(Gold))
         Text(stringResource(R.string.today_for_you), color = Ink, style = MaterialTheme.typography.headlineMedium)
@@ -396,8 +433,10 @@ private fun MonthBlock(
     days: List<CalendarDay>,
     today: LocalDate,
     birthNakshatra: Int?,
+    festivalTints: Map<String, androidx.compose.ui.graphics.Color> = emptyMap(),
     onStep: (Boolean) -> Unit,
     onDay: (CalendarDay) -> Unit,
+    waiting: String? = null,
 ) {
     var drag by remember { mutableFloatStateOf(0f) }
     val threshold = with(LocalDensity.current) { 72.dp.toPx() }
@@ -430,8 +469,10 @@ private fun MonthBlock(
         }
         if (beyond) {
             Text(stringResource(R.string.ugadi_update), color = Ink, style = MaterialTheme.typography.bodyLarge)
+        } else if (waiting != null) {
+            Text(waiting, color = Ink, style = MaterialTheme.typography.bodyLarge)
         } else {
-            MonthGrid(month, lang, days, today, birthNakshatra, onDay)
+            MonthGrid(month, lang, days, today, birthNakshatra, festivalTints, onDay)
         }
     }
 }
@@ -453,6 +494,7 @@ private fun MonthGrid(
     days: List<CalendarDay>,
     today: LocalDate,
     birthNakshatra: Int?,
+    festivalTints: Map<String, androidx.compose.ui.graphics.Color>,
     onDay: (CalendarDay) -> Unit,
 ) {
     val start = weekStart(lang)
@@ -485,7 +527,8 @@ private fun MonthGrid(
                         val date = month.atDay(number)
                         val day = byDate[date.toString()]
                         val good = day != null && birthNakshatra != null && goodForNakshatra(day.nakshatra, birthNakshatra)
-                        DayCell(number, day, date == today, good, Modifier.weight(1f)) {
+                        val tint = day?.observances?.firstNotNullOfOrNull { festivalTints[it] }
+                        DayCell(number, day, date == today, good, tint, Modifier.weight(1f)) {
                             if (day != null) onDay(day)
                         }
                     }
@@ -501,6 +544,7 @@ private fun DayCell(
     day: CalendarDay?,
     today: Boolean,
     good: Boolean,
+    festivalTint: androidx.compose.ui.graphics.Color?,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
@@ -523,7 +567,7 @@ private fun DayCell(
             MoonGlyph(pct = day.moonPct, waxing = day.isShukla, modifier = Modifier.size(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 day.observances.take(2).forEach { _ ->
-                    Box(Modifier.padding(top = 2.dp).size(6.dp).clip(CircleShape).background(Maroon))
+                    Box(Modifier.padding(top = 2.dp).size(6.dp).clip(CircleShape).background(festivalTint ?: Maroon))
                 }
                 if (good) {
                     Box(Modifier.padding(top = 2.dp).size(6.dp).clip(CircleShape).background(Leaf))
@@ -551,12 +595,13 @@ private fun DayBubble(
         SacredLine(masaName(master, day, script, lang), script, size = 22)
         val nextNumber = if (day.tithi >= 30) 1 else day.tithi + 1
         val nextName = tithiName(master, day.copy(tithi = nextNumber), script, lang)
-        NameAndTill(tithiName(master, day, script, lang), clock12(day.tithiEnds, lang), script, nextName)
-        NameAndTill(nakshatraName(master, day, script, lang), clock12(day.nakshatraEnds, lang), script)
+        val civil = runCatching { LocalDate.parse(day.date) }.getOrNull()
+        NameAndTill(tithiName(master, day, script, lang), showClock(day.tithiEnds, lang), script, nextName)
+        NameAndTill(nakshatraName(master, day, script, lang), showClock(day.nakshatraEnds, lang), script)
         Text(stringResource(R.string.moon_percent, day.moonPct), color = Ink, style = MaterialTheme.typography.bodyLarge)
         val sun = listOfNotNull(
-            day.sunrise.let { stringResource(R.string.sunrise_label, it) },
-            day.sunset.let { stringResource(R.string.sunset_label, it) },
+            showClock(day.sunrise, lang, civil)?.let { stringResource(R.string.sunrise_label, it) },
+            showClock(day.sunset, lang, civil)?.let { stringResource(R.string.sunset_label, it) },
         ).joinToString(" · ")
         Text(sun, color = Ink, style = MaterialTheme.typography.bodyLarge)
         if (goodForYou) {
@@ -602,7 +647,7 @@ fun ObservanceScreen(
     var katha by remember { mutableStateOf<List<app.sannidhi.content.StorySummary>>(emptyList()) }
     val kathaPlace by store.kathaPlace().collectAsState(initial = null)
 
-    LaunchedEffect(obsId, settings.cityId, settings.lang, settings.textView, settings.today()) {
+    LaunchedEffect(obsId, settings.cityId, settings.lang, settings.textView, settings.debugToday) {
         val obs = repository.observance(obsId)
         if (obs == null) {
             title = obsId
@@ -613,7 +658,7 @@ fun ObservanceScreen(
         image = obs.image
         symbol = obs.deity?.let { repository.deity(it)?.symbols?.firstOrNull()?.image }
         draft = obs.status == Status.draft
-        val day = nextObservanceDay(repository, settings.cityId, settings.today(), obsId)
+        val day = nextObservanceDay(repository, settings.cityId, panchangamDate(settings.debugToday), obsId)
         val names = repository.master()
         whenDate = day?.let { civilDate(LocalDate.parse(it.date), prose) }
         whenTithi = day?.let { tithiName(names, it, script, prose) }

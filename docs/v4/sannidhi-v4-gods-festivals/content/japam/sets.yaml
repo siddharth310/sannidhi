@@ -1,0 +1,429 @@
+# Sannidhi — japam / sankalpam sets (v4, 15 Nov 2026)
+# What a devotee can choose under "What to chant" (Sankalpam S2/S4) and what plays in the player.
+#
+# kind:   mantra (counted in repetitions) · namavali (108/1000 names) · stotram · sahasranamam
+# unit:   count   → each repetition = 1, goals in 108s (108, 1,008, 1,00,008)
+#         reading → one full reading = 1 (sahasranāmam, stotram, cālīsā)
+# text:   ready       → text below is final for v1 (short, widely printed mantras), still purohit-reviewed
+#         imported    → already in content/texts/ (Gaṇeśa aṣṭottaram)
+#         to-import   → import from the named printed source into content/texts/<id>.yaml; never typed by hand
+#         text-only   → Vedic (svara-bound): show text, no Listen button in v1
+# voice:  chant_male · chant_female (see content/audio/voice-list.md)
+# review: every sacred text passes the purohit review sheet before audio is made (treated as passed for now; re-check later)
+
+sets:
+  # ---------------- Gaṇeśa
+  - id: ganesha.mula
+    god: ganesha
+    title: { en: "Ganesha mula mantra", te: "గణపతి మూల మంత్రం" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ गं गणपतये नमः"
+    voice: chant_male
+  - id: ganesha.ashtottara
+    god: ganesha
+    title: { en: "Ganesha Ashtottara Shatanamavali", te: "గణేశ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: imported
+    source: "content/texts/ganesha.ashtottara.yaml (review sheet: ganesha-ashtottara-review.md)"
+    voice: chant_male
+  - id: ganesha.sankatanashana
+    god: ganesha
+    title: { en: "Sankatanashana Ganesha Stotram", te: "సంకటనాశన గణేశ స్తోత్రం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Nārada Purāṇa (praṇamya śirasā devam…), 8 ślokas; any standard Telugu/Devanagari stotra book"
+    voice: chant_male
+
+  # ---------------- Śiva
+  - id: shiva.panchakshari
+    god: shiva
+    title: { en: "Om Namah Shivaya", te: "ఓం నమః శివాయ" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ नमः शिवाय"
+    voice: chant_male
+  - id: shiva.ashtottara
+    god: shiva
+    title: { en: "Shiva Ashtottara Shatanamavali", te: "శివ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Śivāṣṭottara śatanāmāvaḷi (as printed in TTD / Gita Press nitya-pūjā books)"
+    voice: chant_male
+  - id: shiva.lingashtakam
+    god: shiva
+    title: { en: "Lingashtakam", te: "లింగాష్టకం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Liṅgāṣṭakam (brahma murāri surārcita liṅgam…), 8 ślokas + phalaśruti"
+    voice: chant_male
+  - id: shiva.panchakshara-stotram
+    god: shiva
+    title: { en: "Shiva Panchakshara Stotram", te: "శివ పంచాక్షర స్తోత్రం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Ādi Śaṅkara (nāgendrahārāya trilocanāya…), 5 ślokas + phalaśruti"
+    voice: chant_male
+  - id: shiva.rudram
+    god: shiva
+    title: { en: "Sri Rudram (Namakam, Chamakam)", te: "శ్రీ రుద్రం (నమకం, చమకం)" }
+    kind: stotram
+    unit: reading
+    text: text-only
+    source: "Taittirīya Saṃhitā 4.5 and 4.7 — Vedic, svara-bound; text only in v1"
+    voice: null
+
+  # ---------------- Pārvatī
+  - id: parvati.mula
+    god: parvati
+    title: { en: "Om Parvatyai Namah", te: "ఓం పార్వత్యై నమః" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ पार्वत्यै नमः"
+    voice: chant_female
+  - id: parvati.ashtottara
+    god: parvati
+    title: { en: "Gauri Ashtottara Shatanamavali", te: "గౌరీ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Gaurī aṣṭottara śatanāmāvaḷi as used in Maṅgala Gaurī vratam books (Telugu vratakalpam)"
+    voice: chant_female
+  - id: parvati.lalita-sahasranamam
+    god: parvati
+    title: { en: "Lalita Sahasranamam", te: "లలితా సహస్రనామం" }
+    kind: sahasranamam
+    unit: reading
+    text: to-import
+    source: "Brahmāṇḍa Purāṇa, Lalitopākhyāna — standard stotra form with dhyānam and phalaśruti"
+    voice: chant_female
+    note: "The most-chanted group text among women's sankalpam groups; one full reading = 1."
+  - id: parvati.annapurna-stotram
+    god: parvati
+    title: { en: "Annapurna Stotram", te: "అన్నపూర్ణా స్తోత్రం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Ādi Śaṅkara (nityānandakarī varābhayakarī…)"
+    voice: chant_female
+
+  # ---------------- Subrahmaṇya
+  - id: subrahmanya.shadakshari
+    god: subrahmanya
+    title: { en: "Om Sharavanabhava", te: "ఓం శరవణభవ" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ शरवणभव"
+    voice: chant_male
+  - id: subrahmanya.ashtottara
+    god: subrahmanya
+    title: { en: "Subrahmanya Ashtottara Shatanamavali", te: "సుబ్రహ్మణ్య అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Subrahmaṇya aṣṭottaram (TTD / Telugu nitya-pūjā books)"
+    voice: chant_male
+  - id: subrahmanya.bhujangam
+    god: subrahmanya
+    title: { en: "Subrahmanya Bhujangam", te: "సుబ్రహ్మణ్య భుజంగం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Ādi Śaṅkara, 33 ślokas"
+    voice: chant_male
+
+  # ---------------- Veṅkaṭeśvara / Viṣṇu
+  - id: venkateswara.mula
+    god: venkateswara
+    title: { en: "Om Namo Venkatesaya", te: "ఓం నమో వేంకటేశాయ" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ नमो वेङ्कटेशाय"
+    voice: chant_male
+  - id: venkateswara.govinda-namalu
+    god: venkateswara
+    title: { en: "Govinda Namalu", te: "గోవింద నామాలు" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Śrīnivāsa Govinda nāmālu (Telugu bhajana form, as sung at Tirumala)"
+    voice: chant_male
+    note: "Telugu bhajana, not Sanskrit: voice in te-IN as written."
+  - id: venkateswara.ashtottara
+    god: venkateswara
+    title: { en: "Venkateswara Ashtottara Shatanamavali", te: "వేంకటేశ్వర అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "TTD edition"
+    voice: chant_male
+  - id: vishnu.sahasranamam
+    god: venkateswara
+    title: { en: "Vishnu Sahasranamam", te: "విష్ణు సహస్రనామం" }
+    kind: sahasranamam
+    unit: reading
+    text: to-import
+    source: "Mahābhārata, Anuśāsana Parva — stotra form with pūrva- and uttara-bhāga"
+    voice: chant_male
+  - id: vishnu.purusha-suktam
+    god: venkateswara
+    title: { en: "Purusha Suktam", te: "పురుష సూక్తం" }
+    kind: stotram
+    unit: reading
+    text: text-only
+    source: "Ṛgveda 10.90 / Taittirīya Āraṇyaka — Vedic; text only in v1"
+    voice: null
+
+  # ---------------- Satyanārāyaṇa
+  - id: satyanarayana.mula
+    god: satyanarayana
+    title: { en: "Om Sri Satyanarayanaya Namah", te: "ఓం శ్రీ సత్యనారాయణాయ నమః" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ श्री सत्यनारायणाय नमः"
+    voice: chant_male
+  - id: satyanarayana.ashtottara
+    god: satyanarayana
+    title: { en: "Satyanarayana Ashtottara Shatanamavali", te: "సత్యనారాయణ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Telugu Satyanārāyaṇa vratakalpam"
+    voice: chant_male
+
+  # ---------------- Lakṣmī
+  - id: lakshmi.mula
+    god: lakshmi
+    title: { en: "Om Sri Mahalakshmyai Namah", te: "ఓం శ్రీ మహాలక్ష్మ్యై నమః" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ श्री महालक्ष्म्यै नमः"
+    voice: chant_female
+  - id: lakshmi.ashtottara
+    god: lakshmi
+    title: { en: "Lakshmi Ashtottara Shatanamavali", te: "లక్ష్మీ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Lakṣmī aṣṭottaram (Varalakṣmī vratakalpam)"
+    voice: chant_female
+  - id: lakshmi.mahalakshmi-ashtakam
+    god: lakshmi
+    title: { en: "Mahalakshmi Ashtakam", te: "మహాలక్ష్మీ అష్టకం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Padma Purāṇa, Indra-kṛta (namaste'stu mahāmāye…), 8 ślokas + phalaśruti"
+    voice: chant_female
+  - id: lakshmi.kanakadhara
+    god: lakshmi
+    title: { en: "Kanakadhara Stotram", te: "కనకధారా స్తోత్రం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Ādi Śaṅkara (aṅgaṃ hareḥ pulakabhūṣaṇam āśrayantī…)"
+    voice: chant_female
+  - id: lakshmi.sri-suktam
+    god: lakshmi
+    title: { en: "Sri Suktam", te: "శ్రీ సూక్తం" }
+    kind: stotram
+    unit: reading
+    text: text-only
+    source: "Ṛgveda khila — Vedic; text only in v1"
+    voice: null
+
+  # ---------------- Krishna
+  - id: krishna.dvadashakshari
+    god: krishna
+    title: { en: "Om Namo Bhagavate Vasudevaya", te: "ఓం నమో భగవతే వాసుదేవాయ" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ नमो भगवते वासुदेवाय"
+    voice: chant_male
+  - id: krishna.mahamantra
+    god: krishna
+    title: { en: "Hare Rama Hare Krishna", te: "హరే రామ హరే కృష్ణ" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "हरे राम हरे राम राम राम हरे हरे । हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे ॥"
+    voice: chant_male
+  - id: krishna.ashtottara
+    god: krishna
+    title: { en: "Krishna Ashtottara Shatanamavali", te: "కృష్ణ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Śrī Kṛṣṇāṣṭottaram"
+    voice: chant_male
+  - id: krishna.krishnashtakam
+    god: krishna
+    title: { en: "Krishnashtakam", te: "కృష్ణాష్టకం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Ādi Śaṅkara (vasudeva sutaṃ devaṃ…), 8 ślokas"
+    voice: chant_male
+
+  # ---------------- Rāma
+  - id: rama.taraka
+    god: rama
+    title: { en: "Sri Rama Jaya Rama", te: "శ్రీరామ జయ రామ" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "श्रीराम जय राम जय जय राम"
+    voice: chant_male
+  - id: rama.ashtottara
+    god: rama
+    title: { en: "Rama Ashtottara Shatanamavali", te: "రామ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Śrī Rāmāṣṭottaram"
+    voice: chant_male
+  - id: rama.raksha-stotram
+    god: rama
+    title: { en: "Rama Raksha Stotram", te: "రామ రక్షా స్తోత్రం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Budha Kauśika ṛṣi — standard stotra book"
+    voice: chant_male
+
+  # ---------------- Hanumān
+  - id: hanuman.mula
+    god: hanuman
+    title: { en: "Om Sri Hanumate Namah", te: "ఓం శ్రీ హనుమతే నమః" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ श्री हनुमते नमः"
+    voice: chant_male
+  - id: hanuman.chalisa
+    god: hanuman
+    title: { en: "Hanuman Chalisa", te: "హనుమాన్ చాలీసా" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Gosvāmī Tulasīdās (Awadhi), 2 dohās + 40 caupāīs + closing dohā; public domain"
+    voice: chant_male
+    note: "Awadhi, not Sanskrit: voice in hi-IN from Devanagari."
+  - id: hanuman.anjaneya-dandakam
+    god: hanuman
+    title: { en: "Anjaneya Dandakam", te: "ఆంజనేయ దండకం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Telugu daṇḍakam (śrī āñjaneyaṃ prasannāñjaneyaṃ…) — voice in te-IN"
+    voice: chant_male
+  - id: hanuman.ashtottara
+    god: hanuman
+    title: { en: "Hanuman Ashtottara Shatanamavali", te: "హనుమాన్ అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Āñjaneya aṣṭottaram"
+    voice: chant_male
+
+  # ---------------- Durgā
+  - id: durga.mula
+    god: durga
+    title: { en: "Om Sri Durgayai Namah", te: "ఓం శ్రీ దుర్గాయై నమః" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ श्री दुर्गायै नमः"
+    voice: chant_female
+  - id: durga.ashtottara
+    god: durga
+    title: { en: "Durga Ashtottara Shatanamavali", te: "దుర్గా అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Durgā aṣṭottaram"
+    voice: chant_female
+  - id: durga.mahishasuramardini
+    god: durga
+    title: { en: "Mahishasura Mardini Stotram", te: "మహిషాసుర మర్దిని స్తోత్రం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Ayi giri nandini…, 21 ślokas (attributed to Ādi Śaṅkara)"
+    voice: chant_female
+  - id: durga.sarva-mangala
+    god: durga
+    title: { en: "Sarva Mangala Mangalye", te: "సర్వ మంగళ మాంగల్యే" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥"
+    voice: chant_female
+    note: "Devī Māhātmya 11.10 (Purāṇic, not Vedic)."
+
+  # ---------------- Sūrya
+  - id: surya.mula
+    god: surya
+    title: { en: "Om Suryaya Namah", te: "ఓం సూర్యాయ నమః" }
+    kind: mantra
+    unit: count
+    text: ready
+    sa: "ॐ सूर्याय नमः"
+    voice: chant_male
+  - id: surya.dvadasha-namani
+    god: surya
+    title: { en: "Twelve names of Surya", te: "ద్వాదశ సూర్య నామాలు" }
+    kind: namavali
+    unit: reading
+    text: ready
+    sa: "ॐ मित्राय नमः । ॐ रवये नमः । ॐ सूर्याय नमः । ॐ भानवे नमः । ॐ खगाय नमः । ॐ पूष्णे नमः । ॐ हिरण्यगर्भाय नमः । ॐ मरीचये नमः । ॐ आदित्याय नमः । ॐ सवित्रे नमः । ॐ अर्काय नमः । ॐ भास्कराय नमः ॥"
+    voice: chant_male
+  - id: surya.aditya-hridayam
+    god: surya
+    title: { en: "Aditya Hridayam", te: "ఆదిత్య హృదయం" }
+    kind: stotram
+    unit: reading
+    text: to-import
+    source: "Vālmīki Rāmāyaṇa, Yuddha Kāṇḍa (Agastya to Rāma), 31 ślokas"
+    voice: chant_male
+
+  # ---------------- Ayyappa
+  - id: ayyappa.sharanam
+    god: ayyappa
+    title: { en: "Swamiye Sharanam Ayyappa", te: "స్వామియే శరణం అయ్యప్ప" }
+    kind: mantra
+    unit: count
+    text: ready
+    te: "స్వామియే శరణం అయ్యప్ప"
+    sa: "स्वामिये शरणम् अय्यप्पा"
+    voice: chant_male
+    note: "Malayalam-Tamil call, said the same way in every language; voice in te-IN from the Telugu line."
+  - id: ayyappa.ashtottara
+    god: ayyappa
+    title: { en: "Ayyappa Ashtottara Shatanamavali", te: "అయ్యప్ప అష్టోత్తర శతనామావళి" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "Standard Ayyappa / Dharmaśāstā aṣṭottaram"
+    voice: chant_male
+  - id: ayyappa.sharana-ghosham
+    god: ayyappa
+    title: { en: "Sharana Ghosham", te: "శరణ ఘోష" }
+    kind: namavali
+    unit: reading
+    text: to-import
+    source: "The 108 śaraṇams as called during maṇḍala bhajans"
+    voice: chant_male

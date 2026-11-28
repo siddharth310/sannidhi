@@ -1,0 +1,148 @@
+<!-- Source: app/src/main/java/app/sannidhi/ui/calendar/CalendarScreens.kt. Design width is not defined on the activity. This page uses the HomeCreeper coordinate width, 390. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar · Sannidhi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-kutumbamui-base: #EBDCC3;
+  --color-kutumbamui-surface: #FFF9EF;
+  --color-kutumbamui-ink: #26170F;
+  --color-kutumbamui-muted: #5A4636;
+  --color-kutumbamui-hair: #D9C6A6;
+  --color-kutumbamui-gold: #C9993A;
+  --color-kutumbamui-maroon: #7B1F2B;
+  --color-kutumbamui-green: #2F6A48;
+  --color-kutumbamui-cream: #FFF6EA;
+  --color-kutumbamui-tintfam: #F5D3DD;
+  --color-kutumbamui-tintshloka: #F8E6B5;
+  --color-kutumbamui-tintsank: #D6E8CF;
+  --color-kutumbamui-skin: #E8B98A;
+  --color-homeboard-base: #EBDCC3;
+  --color-homeboard-surface: #FFF9EF;
+  --color-homeboard-ink: #26170F;
+  --color-homeboard-muted: #5A4636;
+  --color-homeboard-hair: #D9C6A6;
+  --color-homeboard-gold: #C9993A;
+  --color-homeboard-maroon: #7B1F2B;
+  --color-homeboard-deep: #5A1520;
+  --color-homeboard-green: #2F6A48;
+  --color-homeboard-cream: #FFF6EA;
+  --color-homeboard-sage: #8FB58A;
+  --color-homeboard-pink: #B8476A;
+  --color-homeboard-teal: #2F6E74;
+  --color-homeboard-tintpuja: #F6D9CF;
+  --color-homeboard-tintcal: #F1E0BE;
+  --color-homeboard-tintsank: #D6E8CF;
+  --color-homeboard-tintstory: #D9DEF0;
+  --color-homeboard-tintfam: #F5D3DD;
+  --color-homeboard-tintshloka: #F8E6B5;
+  --color-homeboard-tintfind: #E4E9EF;
+  --color-homeboard-flame: #FFD27A;
+  --color-homeboard-bowl: #E3B25A;
+  --color-homeboard-screenedge: #8A5A12;
+  --color-homeboard-puppet: #3B2415;
+  --color-homeboard-familyink: #4A2330;
+  --color-homeboard-track: #E6D3AE;
+  --color-homeboard-good: #5E9A6B;
+  --color-homeboard-cell: #E6DCCB;
+  --color-homeboard-findink: #4A5E74;
+  --color-maroon: #7A1F2B;
+  --color-maroondeep: #5E1620;
+  --color-gold: #C79A3E;
+  --color-ivory: #FBF4E9;
+  --color-surface: #FFFDF8;
+  --color-onmaroonlabel: #F3D9A4;
+  --color-ink: #2B1A1C;
+  --color-inksoft: #6B5559;
+  --color-peacock: #1B3A4B;
+  --color-kamala: #C46B3A;
+  --color-tintkamala: #F6E4D4;
+  --color-leaf: #3E6A33;
+  --color-leafdark: #2F4F27;
+  --color-leafborder: #B7CDA8;
+  --color-tintpuja: #F3E1DF;
+  --color-tintcalendar: #EFE6D8;
+  --color-tintsankalpam: #E3EEDB;
+  --color-tintstories: #DCE7EE;
+  --color-tintshloka: #FBEFD0;
+  --color-quiet: #F2EDE4;
+  --color-quietribbon: #E9E2D6;
+  --color-skytop: #F0C9B4;
+  --color-skybottom: #F8E2C6;
+  --color-hill1: #E7C2A6;
+  --color-hill2: #D9A58E;
+  --color-hill3: #B97A72;
+  --color-hill4: #8E2430;
+  --color-nightbackground: #1A1214;
+  --color-nightsurface: #2A1D20;
+  --color-nighttext: #F3E6D8;
+  --type-display-size: 32px;
+  --type-display-leading: 38px;
+  --type-title-size: 22px;
+  --type-title-leading: 28px;
+  --type-body-size: 18px;
+  --type-body-leading: 26px;
+  --type-body-min-size: 16px;
+  --type-body-min-leading: 24px;
+  --type-label-size: 15px;
+  --type-label-leading: 20px;
+  --type-sacred-size: 24px;
+  --type-sacred-leading: 1.4px;
+  --type-shown-name-size: 22px;
+  --type-shown-name-leading: 1.4px;
+  --shape-pill: 999px;
+  --shape-16: 16px;
+  --shape-20: 20px;
+  --shape-22: 22px;
+  --shape-24: 24px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9d0c4; color: var(--color-ink); font-family: Inter, sans-serif; font-size: 18px; line-height: 26px; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: 390px; margin: 16px auto 40px; }
+.phone { width: 390px; min-height: 844px; background: var(--color-ivory); position: relative; overflow: hidden; }
+.top { display: flex; align-items: center; min-height: 64px; padding: 4px 8px; gap: 8px; }
+.top .back, .top .home { color: var(--color-maroon); font-weight: 500; font-size: 15px; line-height: 20px; min-height: 56px; display: flex; align-items: center; padding: 0 8px; }
+.top .ttl { flex: 1; text-align: center; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 22px; line-height: 28px; }
+.pad { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: var(--shape-16); padding: 16px; border: 0; font: inherit; cursor: pointer; width: 100%; }
+.btn-fill { background: var(--color-maroon); color: var(--color-ivory); font-family: "Cormorant Garamond", serif; font-size: 22px; }
+.btn-soft { background: var(--color-tintpuja); color: var(--color-ink); text-align: left; justify-content: flex-start; }
+.note { color: var(--color-inksoft); font-size: 18px; line-height: 26px; }
+.h { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 22px; line-height: 28px; margin: 0; }
+.card { border-radius: var(--shape-24); padding: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-size:13px;color:#5c5348;margin:0 0 8px"><a href="index.html">All screens</a> · Calendar</p>
+<div class="phone">
+<div class="top">
+  <a class="back" href="home.html">← Back</a>
+  <div class="ttl">Calendar</div>
+  <a class="home" href="home.html">Home</a>
+</div><div class="pad">
+<p class="note">Today card, month grid and observance rows. Day names and tithi come from content and the panchāṅgam, not from a fixed string.</p>
+<a class="btn btn-soft" href="observance.html">Today</a>
+<a class="btn btn-soft" href="good-day.html">Why this day</a>
+<a class="btn btn-soft" href="find-nakshatra.html">Find my nakṣatra</a>
+<a class="btn btn-soft" href="kutumbam.html">My family</a>
+</div>
+</div>
+</div>
+</body>
+</html>

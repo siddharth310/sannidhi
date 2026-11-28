@@ -27,6 +27,8 @@ from indic_transliteration import sanscript
 
 sys.path.insert(0, os.path.dirname(__file__))
 import panchanga as P  # noqa: E402
+import household_content  # noqa: E402
+import v4_content  # noqa: E402
 from mdparse import LANGS, ContentError, parse, slug_title  # noqa: E402
 from touch_box import touch_box  # noqa: E402
 
@@ -1074,8 +1076,69 @@ def prune_for_release(data):
 
 # ---------------------------------------------------------------- calendar
 
+def load_ttd_rows():
+    """Tirupati day sheet from the TTD book, in date order. Empty when the sheet is absent."""
+    path = os.path.join(C, "calendar", "ttd-parabhava-2026-27.csv")
+    if not os.path.isfile(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def book_end(rows, index, number_key, ends_key):
+    """Clock time from the book. 60-00 walks forward while the same tithi or star continues."""
+    raw = rows[index][ends_key]
+    if raw and not raw.startswith("after"):
+        return raw.replace(" ", "T")[:16]
+    number = rows[index][number_key]
+    j = index
+    while j + 1 < len(rows) and rows[j + 1][number_key] == number:
+        j += 1
+        nxt = rows[j][ends_key]
+        if nxt and not nxt.startswith("after"):
+            return nxt.replace(" ", "T")[:16]
+    if index + 1 < len(rows):
+        return f"{rows[index + 1]['date']}T{rows[index + 1]['sunrise'][:5]}"
+    return None
+
+
+def second_nakshatra(raw, names):
+    """'Mṛgaśira until 2026-12-24 06:20' → number and clock. Empty when the day has no second star."""
+    text = (raw or "").strip()
+    if " until " not in text:
+        return None, None
+    name, when = text.split(" until ", 1)
+    number = names.get(name.strip())
+    if number is None:
+        return None, None
+    return number, when.strip().replace(" ", "T")[:16]
+
+
+def write_varjyam(out_dir):
+    path = os.path.join(C, "calendar", "varjyam-offsets.csv")
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            item = {
+                "n": int(row["nakshatra_no"]),
+                "start": int(row["start_ghati"]),
+                "length": int(row["length_ghati"]),
+            }
+            second = (row.get("second_start_ghati") or "").strip()
+            if second:
+                item["second"] = int(second)
+            rows.append(item)
+    write_json(os.path.join(out_dir, "calendar", "varjyam-offsets.json"), rows)
+
+
 def build_calendar(master, observances, out_dir):
     years = CONFIG["samvatsaras"]
+    v4_content.write_v4(out_dir)
+    ttd_rows = load_ttd_rows()
+    ttd = {row["date"]: row for row in ttd_rows}
+    ttd_index = {row["date"]: i for i, row in enumerate(ttd_rows)}
+    nakshatra_names = {row["nakshatra_at_sunrise"]: int(row["nakshatra_at_sunrise_no"]) for row in ttd_rows}
+    write_varjyam(out_dir)
     first, last = min(years), max(years)
     months = P.lunar_months(dt.date(first, 1, 1), dt.date(last + 1, 6, 30))
     sam_by_cycle = {s["cycle_year"] % 60: s for s in master["samvatsaras"]}
@@ -1104,6 +1167,7 @@ def build_calendar(master, observances, out_dir):
                     d.observances.remove(ov["observance"])
             if target in days:
                 days[target].observances.append(ov["observance"])
+        v4_content.attach_festivals(place, days, months, city["state"])
         for y in years:
             start = next(u for u in ugadis if u.year == y)
             end = next(u for u in ugadis if u.year == y + 1) - dt.timedelta(days=1)
@@ -1112,13 +1176,30 @@ def build_calendar(master, observances, out_dir):
             d = start
             while d <= end:
                 x = days[d]
-                recs.append({
+                rec = {
                     "date": d.isoformat(), "sunrise": P.hhmm(x.sunrise), "sunset": P.hhmm(x.sunset),
                     "tithi": x.tithi, "tithi_ends": P.iso(x.tithi_end) if x.tithi_end else None,
                     "nakshatra": x.nakshatra, "nakshatra_ends": P.iso(x.nakshatra_end) if x.nakshatra_end else None,
                     "masa": x.masa, "adhika": x.adhika, "moon_rashi": x.moon_rashi, "moon_pct": x.moon_pct,
                     "observances": x.observances,
-                })
+                }
+                book = ttd.get(d.isoformat()) if city["id"] == "tirupati" else None
+                if book:
+                    i = ttd_index[d.isoformat()]
+                    rec["sunrise"] = book["sunrise"][:5]
+                    rec["sunset"] = book["sunset"][:5]
+                    rec["tithi"] = int(book["tithi_at_sunrise_no"])
+                    rec["nakshatra"] = int(book["nakshatra_at_sunrise_no"])
+                    rec["tithi_ends"] = book_end(ttd_rows, i, "tithi_at_sunrise_no", "tithi_ends")
+                    rec["nakshatra_ends"] = book_end(ttd_rows, i, "nakshatra_at_sunrise_no", "nakshatra_ends")
+                    second, second_end = second_nakshatra(book.get("next_nakshatra_same_day"), nakshatra_names)
+                    if second:
+                        rec["next_nakshatra"] = second
+                        rec["next_nakshatra_ends"] = second_end
+                # From 8 Apr 2027 the current book has ended. The app does not show this flag.
+                elif dt.date(2027, 4, 8) <= d <= dt.date(2027, 12, 31):
+                    rec["verify"] = True
+                recs.append(rec)
                 if first_city_of_state.get(city["state"]) == city["id"]:
                     for o in x.observances:
                         check_rows.append([y, sam["id"], o, city["state"], city["id"], d.isoformat(), ""])
@@ -1211,6 +1292,21 @@ def build_images(images, out_dir):
 
 
 # ---------------------------------------------------------------- output
+
+def write_story_films(out_dir):
+    """Titles and ids for the films hosted on Cloudflare. The mp4 files stay there."""
+    catalog_path = os.path.join(ROOT, "docs/v4/sannidhi-v4-gods-festivals/content/stories/catalog.json")
+    if not os.path.isfile(catalog_path):
+        return
+    catalog = json.load(open(catalog_path, encoding="utf-8"))
+    films = [{
+        "id": row["ref"],
+        "god": row["god"],
+        "order": row.get("order_in_god", 0),
+        "title": row.get("title") or {},
+    } for row in catalog.get("stories", [])]
+    write_json(f"{out_dir}/films.json", films)
+
 
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -1404,6 +1500,8 @@ def main():
             os.makedirs(f"{out_dir}/audio", exist_ok=True)
             shutil.copy(audio, f"{out_dir}/audio/")
     copy_story_media(out_dir)
+    household_content.write_household(out_dir, write_json)
+    write_story_films(out_dir)
 
     files = {}
     for path in sorted(glob.glob(f"{out_dir}/**/*", recursive=True)):

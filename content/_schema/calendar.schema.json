@@ -85,6 +85,20 @@
        "null"
       ]
      },
+     "next_nakshatra": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 27
+     },
+     "next_nakshatra_ends": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
      "masa": {
       "type": "integer",
       "minimum": 1,
@@ -106,6 +120,9 @@
       "items": {
        "type": "string"
       }
+     },
+     "verify": {
+      "type": "boolean"
      }
     },
     "additionalProperties": false

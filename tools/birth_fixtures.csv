@@ -1,0 +1,3 @@
+local_datetime,tz,engine_tithi_no,engine_nakshatra_no,engine_pada,engine_rashi_moon_no,engine_rashi_sun_no,ttd_tithi,ttd_nakshatra,ttd_pada,ttd_rashi,note
+1962-11-17 06:40,Asia/Kolkata,21,8,2,4,8,,,,,"Provisional. Engine gives nakshatra 8 pada 2 and tithi 21. An older sample said Rohini. Fill ttd_* from the purohit or TTD panchangam before release."
+2026-11-25 06:00,Asia/Kolkata,16,4,2,2,8,,,,,"Provisional. Nakshatra 4 pada 2 at 06:00. At 12:00 the same engine gives pada 3. Fill ttd_* before release."

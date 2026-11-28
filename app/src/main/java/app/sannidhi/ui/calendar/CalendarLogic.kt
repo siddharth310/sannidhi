@@ -10,13 +10,40 @@ import app.sannidhi.settings.AppSettings
 import app.sannidhi.ui.puja.MantraScript
 import app.sannidhi.ui.puja.mantraView
 import java.time.DayOfWeek
+import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.YearMonth
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.WeekFields
 import java.util.Locale
+
+/** Panchāṅgam dates and clock times in the calendar files are India civil time. */
+val INDIA: ZoneId = ZoneId.of("Asia/Kolkata")
+
+/**
+ * The TTD day for [now], which may be a clock in any zone.
+ * A pinned debug date is used as written.
+ */
+fun panchangamDate(debugToday: String? = null, now: ZonedDateTime = ZonedDateTime.now(INDIA)): LocalDate {
+    val pinned = debugToday?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+    return pinned ?: now.withZoneSameInstant(INDIA).toLocalDate()
+}
+
+/** Wall clock in India on [day], so a good-time window can be compared with "now". */
+fun indiaNow(day: LocalDate, now: Instant = Instant.now()): LocalDateTime =
+    day.atTime(now.atZone(INDIA).toLocalTime())
+
+/** How long until the next India midnight. The calendar rolls over then, not at the phone's midnight. */
+fun untilIndiaMidnight(now: Instant = Instant.now()): Duration {
+    val there = now.atZone(INDIA)
+    val next = there.toLocalDate().plusDays(1).atStartOfDay(INDIA).toInstant()
+    return Duration.between(now, next).coerceAtLeast(Duration.ofSeconds(1))
+}
 
 fun appLocale(lang: Lang): Locale = when (lang) {
     Lang.te -> Locale.forLanguageTag("te-IN")
@@ -62,6 +89,35 @@ fun clock12(raw: String?, lang: Lang): String? {
     return "$hm $half"
 }
 
+/**
+ * A calendar clock, stored in India time, shown in [phone]'s zone.
+ * When the phone is not on India time, the India clock is kept beside it.
+ * [istDay] is the civil date for a sunrise or sunset stored as HH:mm.
+ */
+fun showClock(
+    raw: String?,
+    lang: Lang,
+    istDay: LocalDate? = null,
+    phone: ZoneId = ZoneId.systemDefault(),
+): String? {
+    val ist = istLocal(raw, istDay) ?: return null
+    val there = ZonedDateTime.of(ist, INDIA)
+    val shown = clock12(there.withZoneSameInstant(phone).toLocalTime().toString(), lang) ?: return null
+    if (phone.rules.getOffset(there.toInstant()) == INDIA.rules.getOffset(there.toInstant())) return shown
+    val beside = clock12(ist.toLocalTime().toString(), lang) ?: return shown
+    return "$shown · IST $beside"
+}
+
+private fun istLocal(raw: String?, istDay: LocalDate?): LocalDateTime? {
+    if (raw.isNullOrBlank()) return null
+    if ('T' in raw) return runCatching { LocalDateTime.parse(raw.take(16)) }.getOrNull()
+    val time = runCatching { LocalTime.parse(raw.take(5)) }.getOrNull() ?: return null
+    return istDay?.atTime(time)
+}
+
+fun showIst(moment: LocalDateTime, lang: Lang, phone: ZoneId = ZoneId.systemDefault()): String =
+    showClock(moment.toString().take(16), lang, phone = phone).orEmpty()
+
 fun civilDate(date: LocalDate, lang: Lang): String =
     date.format(DateTimeFormatter.ofPattern("EEE d MMM yyyy", appLocale(lang)))
 
@@ -102,6 +158,25 @@ suspend fun carriedRange(repository: ContentRepository): CarriedRange? {
     return CarriedRange(start, end)
 }
 
+/**
+ * The day for [date], or the nearest day the pack still carries.
+ * [ShownDay.substituted] is true when [date] itself is not in the pack.
+ */
+suspend fun shownDay(repository: ContentRepository, cityId: String, date: LocalDate): ShownDay {
+    if (cityId.isBlank()) return ShownDay(null, false)
+    val exact = repository.day(cityId, date)
+    if (exact != null) return ShownDay(exact, false)
+    val range = carriedRange(repository) ?: return ShownDay(null, true)
+    val edge = when {
+        date.isBefore(range.start) -> range.start
+        date.isAfter(range.end) -> range.end
+        else -> return ShownDay(null, true)
+    }
+    return ShownDay(repository.day(cityId, edge), true)
+}
+
+data class ShownDay(val day: CalendarDay?, val substituted: Boolean)
+
 /** This day plus the days beside it, so a good time can use the night before and the next sunrise. */
 suspend fun daysTouching(repository: ContentRepository, cityId: String, date: LocalDate): List<CalendarDay> {
     if (cityId.isBlank()) return emptyList()
@@ -124,8 +199,8 @@ fun goodPhrase(
     rangePattern: String,
     openAsTill: Boolean = false,
 ): String {
-    val start = clock12(window.start.toString(), lang).orEmpty()
-    val end = clock12(window.end.toString(), lang).orEmpty()
+    val start = showIst(window.start, lang)
+    val end = showIst(window.end, lang)
     val locale = appLocale(lang)
     val whenText = if (openAsTill && underway(window, now)) {
         java.lang.String.format(locale, tillPattern, end)

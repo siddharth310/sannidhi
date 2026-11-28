@@ -47,7 +47,28 @@ class ContentRepository(private val context: Context) {
     suspend fun pujaIndex() = load("pujas.json", ListSerializer(PujaSummary.serializer()))
     suspend fun textIndex() = load("texts.json", ListSerializer(NaamaluTextSummary.serializer()))
     suspend fun storyIndex() = load("stories.json", ListSerializer(StorySummary.serializer()))
+    suspend fun films() = loadOrNull("films.json", ListSerializer(StoryFilm.serializer())).orEmpty()
     suspend fun images() = load("images.json", MapSerializer(String.serializer(), ImageEntry.serializer()))
+
+    suspend fun gods(): List<GodProfile> =
+        loadOrNull("gods.json", ListSerializer(GodProfile.serializer()))?.sortedBy { it.order }.orEmpty()
+
+    suspend fun god(id: String): GodProfile? = gods().firstOrNull { it.id == id }
+
+    suspend fun festivals(): List<FestivalContent> =
+        loadOrNull("festivals.json", ListSerializer(FestivalContent.serializer())).orEmpty()
+
+    suspend fun festival(id: String): FestivalContent? = festivals().firstOrNull { it.id == id }
+
+    suspend fun japamSets(): List<JapamSet> =
+        loadOrNull("japam.json", ListSerializer(JapamSet.serializer())).orEmpty()
+
+    suspend fun pujaTexts(): List<PujaTextRef> =
+        loadOrNull("puja-texts.json", ListSerializer(PujaTextRef.serializer())).orEmpty()
+
+    suspend fun muhurtam(): MuhurtamPack? = loadOrNull("muhurtam.json", MuhurtamPack.serializer())
+
+    suspend fun familyPack(): FamilyPack? = loadOrNull("family.json", FamilyPack.serializer())
 
     // ---------- single items ----------
     suspend fun deity(id: String) = deities().firstOrNull { it.id == id }
@@ -104,6 +125,28 @@ class ContentRepository(private val context: Context) {
         return fromTexts + fromMantras
     }
 
+    /**
+     * Public film on Cloudflare R2, or null for stories that still use the beat reader.
+     * Same address works for the iPhone player later.
+     */
+    fun storyVideoUrl(storyId: String, lang: String): String? {
+        val id = storyId.replace(".story.", "-")
+        if (id !in hostedFilms) return null
+        return "$filmBase/stories/$id/$lang.mp4"
+    }
+
+    /** Bundled Watch film, used only when a copy is still inside the apk. */
+    fun storyVideoAsset(storyId: String, lang: String): String? {
+        val id = storyId.replace(".story.", "-")
+        val path = "content/videos/$id.$lang.mp4"
+        return if (hasAsset(path)) path else null
+    }
+
+    fun hasAsset(path: String): Boolean = runCatching {
+        context.assets.open(path).close()
+        true
+    }.getOrDefault(false)
+
     fun hasAssetAudio(file: String?): Boolean {
         if (file.isNullOrBlank()) return false
         return runCatching {
@@ -124,6 +167,10 @@ class ContentRepository(private val context: Context) {
 
     suspend fun day(cityId: String, date: LocalDate): CalendarDay? =
         calendarYear(cityId, date)?.days?.firstOrNull { it.date == date.toString() }
+
+    /** TTD varjyam offsets, one row per nakṣatra. Empty when the table was not built. */
+    suspend fun varjyamOffsets(): List<VarjyamOffset> =
+        loadOrNull("calendar/varjyam-offsets.json", ListSerializer(VarjyamOffset.serializer())).orEmpty()
 
     /**
      * Home "Coming up": today's observance if it has a puja, else the next day (within [horizonDays])
@@ -156,6 +203,41 @@ class ContentRepository(private val context: Context) {
         val dayOfYear = LocalDate.parse(today.date).dayOfYear
         return RashiNote(house, note.tone, variants[dayOfYear % variants.size], note.suggestText)
     }
+
+    private val filmBase = "https://pub-7169e69201284d469a006afb124536c1.r2.dev"
+
+    private val hostedFilms = setOf(
+        "ayyappa-manikanta",
+        "ayyappa-tiger-milk",
+        "durga-mahishasura",
+        "durga-shami",
+        "ganesha-ekadanta",
+        "ganesha-head",
+        "ganesha-kubera",
+        "ganesha-moon",
+        "ganesha-race",
+        "ganesha-syamantaka",
+        "hanuman-sanjivani",
+        "hanuman-sun",
+        "krishna-govardhana",
+        "krishna-sudama",
+        "lakshmi-charumati",
+        "lakshmi-kanakadhara",
+        "parvati-annapurna",
+        "parvati-tapas",
+        "rama-shabari",
+        "rama-squirrel",
+        "satyanarayana-vrata-katha",
+        "shiva-ganga",
+        "shiva-markandeya",
+        "shiva-nilakantha",
+        "subrahmanya-pranava",
+        "subrahmanya-six-sparks",
+        "surya-aruna",
+        "surya-seven-horses",
+        "venkateswara-gajendra",
+        "venkateswara-padmavati",
+    )
 }
 
 data class ComingUp(val observance: Observance, val day: CalendarDay, val daysAway: Int)

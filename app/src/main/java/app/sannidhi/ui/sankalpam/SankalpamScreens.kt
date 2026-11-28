@@ -101,6 +101,8 @@ fun SankalpamHomeScreen(
     onPlay: (String) -> Unit,
     onDone: (String) -> Unit,
     onNew: () -> Unit,
+    onWithOthers: () -> Unit = {},
+    onHaveCode: () -> Unit = {},
 ) {
     val tab by store.sankalpamTab().collectAsState(initial = "japam")
     val active by practice.activeJapams().collectAsState(initial = emptyList())
@@ -117,35 +119,43 @@ fun SankalpamHomeScreen(
     }
     Column(Modifier.fillMaxSize().background(Ivory)) {
         TopBar(stringResource(R.string.module_sankalpam), onBack, onHome)
-        JapamTabs(tab) { chosen -> scope.launch { store.setSankalpamTab(chosen) } }
-        when (tab) {
-            "groups" -> GroupsSoon()
-            "completed" -> CompletedList(doneCards, settings.lang, onDone)
-            else -> JapamList(cards, settings, onPlay, onNew)
+        Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Door(stringResource(R.string.sk_for_me), stringResource(R.string.sk_for_me_line), Modifier.weight(1f), onNew)
+            Door(stringResource(R.string.sk_with_others), stringResource(R.string.sk_with_others_line), Modifier.weight(1f), onWithOthers)
         }
+        Box(Modifier.weight(1f)) {
+            if (tab == "completed") CompletedList(doneCards, settings.lang, onDone) else JapamList(cards, settings, onPlay, onNew)
+        }
+        Text(
+            stringResource(R.string.sk_have_code),
+            color = Maroon,
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.heightIn(min = 56.dp).clickable(onClick = onHaveCode).padding(horizontal = 16.dp, vertical = 12.dp),
+        )
+        Text(
+            stringResource(R.string.sk_completed),
+            color = Maroon,
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.heightIn(min = 56.dp).clickable {
+                scope.launch { store.setSankalpamTab(if (tab == "completed") "japam" else "completed") }
+            }.padding(horizontal = 16.dp, vertical = 12.dp),
+        )
     }
 }
 
 @Composable
-private fun JapamTabs(selected: String, onSelect: (String) -> Unit) {
-    Row(Modifier.fillMaxWidth().background(Ivory).padding(horizontal = 8.dp)) {
-        listOf("japam" to R.string.tab_japam, "groups" to R.string.tab_groups, "completed" to R.string.tab_completed)
-            .forEach { (id, label) ->
-                Column(
-                    Modifier.weight(1f).clickable { onSelect(id) },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        stringResource(label),
-                        color = if (selected == id) Leaf else InkSoft,
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.heightIn(min = 48.dp).padding(top = 12.dp),
-                    )
-                    Box(
-                        Modifier.fillMaxWidth().height(2.dp).background(if (selected == id) Leaf else Ivory),
-                    )
-                }
-            }
+private fun Door(title: String, line: String, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier
+            .height(148.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(TintSankalpam)
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(title, color = LeafDark, style = MaterialTheme.typography.titleLarge)
+        Text(line, color = Ink, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
@@ -196,34 +206,6 @@ private fun CompletedList(cards: List<JapamCard>, lang: String, onDone: (String)
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun GroupsSoon() {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).navigationBarsPadding(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Surface).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(stringResource(R.string.join_prompt), color = Ink, style = MaterialTheme.typography.headlineMedium)
-            Text(
-                "——————",
-                color = InkSoft,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(Ivory).padding(16.dp),
-            )
-            OutlineButton(stringResource(R.string.join_action), onClick = {}, enabled = false)
-        }
-        Text(stringResource(R.string.groups_empty), color = InkSoft, style = MaterialTheme.typography.bodyLarge)
-        Text(stringResource(R.string.groups_soon), color = InkSoft, style = MaterialTheme.typography.bodyLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlineButton(stringResource(R.string.find_open_groups), {}, enabled = false, modifier = Modifier.weight(1f))
-            OutlineButton(stringResource(R.string.start_a_group), {}, enabled = false, modifier = Modifier.weight(1f))
         }
     }
 }

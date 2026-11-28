@@ -1,0 +1,165 @@
+# Sannidhi — god registry (v4, 15 Nov 2026)
+# One entry per god in the Puja grid, Sankalpam god strip and Stories god cards.
+# Order = grid order (Gaṇeśa first: agra-pūjā). English UI names are plain (Krishna, not Kṛṣṇa);
+# IAST is kept for the Sanskrit/IAST script option.
+# art: content/art/gods/<art>.svg (soft tholu, pivot at the feet)
+# tint: card backdrop sky [top, bottom]; scene: backdrop set used behind the god
+# festivals: ids in content/festivals/ · japam: ids in content/japam/sets.yaml · stories: ids in content/stories/outlines/
+
+gods:
+  - id: ganesha
+    names: { te: "గణపతి", hi: "गणेश", sa: "गणेशः", iast: "Gaṇeśa", en: "Ganesha" }
+    also: { te: "వినాయకుడు, విఘ్నేశ్వరుడు", hi: "गणपति, विनायक", en: "Vinayaka, Ganapati" }
+    art: ganesha
+    companions: [mushika]
+    tint: ["#d4e8ec", "#eef0d8"]
+    scene: green_hills
+    weekdays: [wednesday]
+    monthly: [sankashtahara-chaturthi]
+    festivals: [vinayaka-chavithi, sankashtahara-chaturthi]
+    japam: [ganesha.mula, ganesha.ashtottara, ganesha.sankatanashana]
+    stories: [ganesha.story.head, ganesha.story.race, ganesha.story.moon, ganesha.story.kubera, ganesha.story.ekadanta, ganesha.story.syamantaka]
+
+  - id: shiva
+    names: { te: "శివుడు", hi: "शिव", sa: "शिवः", iast: "Śiva", en: "Shiva" }
+    also: { te: "ఈశ్వరుడు, మహాదేవుడు", hi: "महादेव, शंकर", en: "Mahadeva, Shankara" }
+    art: shiva
+    companions: [nandi]
+    tint: ["#cfe0ea", "#eef3f5"]
+    scene: kailasa
+    weekdays: [monday]
+    monthly: [masa-shivaratri]
+    festivals: [kartika-somavaram, kartika-purnima, maha-shivaratri]
+    japam: [shiva.panchakshari, shiva.ashtottara, shiva.lingashtakam, shiva.panchakshara-stotram]
+    stories: [shiva.story.nilakantha, shiva.story.ganga, shiva.story.markandeya]
+
+  - id: parvati
+    names: { te: "పార్వతీదేవి", hi: "पार्वती", sa: "पार्वती", iast: "Pārvatī", en: "Parvati" }
+    also: { te: "గౌరీదేవి, అమ్మవారు", hi: "गौरी, उमा", en: "Gauri, Uma" }
+    art: parvati
+    tint: ["#e2efe0", "#f6efdc"]
+    scene: kailasa
+    weekdays: [tuesday, friday]
+    festivals: [mangala-gauri-vratam, atla-taddi]
+    japam: [parvati.mula, parvati.ashtottara, parvati.lalita-sahasranamam, parvati.annapurna-stotram]
+    stories: [parvati.story.tapas, parvati.story.annapurna]
+
+  - id: subrahmanya
+    names: { te: "సుబ్రహ్మణ్యస్వామి", hi: "कार्तिकेय", sa: "सुब्रह्मण्यः", iast: "Subrahmaṇya", en: "Subrahmanya" }
+    also: { te: "కుమారస్వామి, షణ్ముఖుడు", hi: "स्कंद, मुरुगन", en: "Kartikeya, Murugan, Skanda" }
+    art: subrahmanya
+    companions: [peacock]
+    tint: ["#f3e3cf", "#f8efe0"]
+    scene: hill_shrine
+    weekdays: [tuesday]
+    monthly: [shashthi]
+    festivals: [subrahmanya-shashthi]
+    japam: [subrahmanya.shadakshari, subrahmanya.ashtottara, subrahmanya.bhujangam]
+    stories: [subrahmanya.story.six-sparks, subrahmanya.story.pranava]
+
+  - id: venkateswara
+    names: { te: "వేంకటేశ్వరస్వామి", hi: "वेंकटेश्वर", sa: "वेङ्कटेश्वरः", iast: "Veṅkaṭeśvara", en: "Venkateswara" }
+    also: { te: "శ్రీనివాసుడు, బాలాజీ, గోవిందుడు", hi: "बालाजी, श्रीनिवास", en: "Srinivasa, Balaji, Govinda" }
+    art: venkateswara
+    tint: ["#dde3f0", "#f4efe2"]
+    scene: seven_hills
+    weekdays: [saturday]
+    festivals: [vaikuntha-ekadashi, dhanurmasam]
+    japam: [venkateswara.mula, venkateswara.govinda-namalu, venkateswara.ashtottara, vishnu.sahasranamam]
+    stories: [venkateswara.story.padmavati, venkateswara.story.gajendra]
+
+  - id: satyanarayana
+    names: { te: "సత్యనారాయణస్వామి", hi: "सत्यनारायण", sa: "सत्यनारायणः", iast: "Satyanārāyaṇa", en: "Satyanarayana" }
+    art: satyanarayana
+    tint: ["#dbe6f2", "#f6efdc"]
+    scene: river_temple
+    festivals: [satyanarayana-vratam]
+    japam: [satyanarayana.mula, satyanarayana.ashtottara]
+    stories: [satyanarayana.story.vrata-katha]
+
+  - id: lakshmi
+    names: { te: "లక్ష్మీదేవి", hi: "लक्ष्मी", sa: "लक्ष्मीः", iast: "Lakṣmī", en: "Lakshmi" }
+    also: { te: "శ్రీదేవి, మహాలక్ష్మి", hi: "महालक्ष्मी, श्री", en: "Mahalakshmi, Sri" }
+    art: lakshmi
+    tint: ["#f8dfe0", "#fbefe2"]
+    scene: lotus_pond
+    weekdays: [friday]
+    festivals: [varalakshmi-vratam, deepavali-lakshmi-puja]
+    japam: [lakshmi.mula, lakshmi.ashtottara, lakshmi.mahalakshmi-ashtakam, lakshmi.kanakadhara]
+    stories: [lakshmi.story.charumati, lakshmi.story.kanakadhara]
+
+  - id: krishna
+    names: { te: "శ్రీకృష్ణుడు", hi: "कृष्ण", sa: "कृष्णः", iast: "Kṛṣṇa", en: "Krishna" }
+    also: { te: "గోపాలుడు, కన్నయ్య", hi: "कान्हा, गोपाल", en: "Gopala, Kanha" }
+    art: krishna
+    tint: ["#d6e7ef", "#e9f1e4"]
+    scene: yamuna
+    weekdays: [wednesday]
+    festivals: [krishnashtami]
+    japam: [krishna.dvadashakshari, krishna.mahamantra, krishna.ashtottara, krishna.krishnashtakam]
+    stories: [krishna.story.govardhana, krishna.story.sudama]
+
+  - id: rama
+    names: { te: "శ్రీరాముడు", hi: "राम", sa: "रामः", iast: "Rāma", en: "Rama" }
+    also: { te: "రామచంద్రుడు, కోదండరాముడు", hi: "रामचंद्र", en: "Ramachandra" }
+    art: rama
+    companions: [sita]
+    tint: ["#dfe8f2", "#f6efdc"]
+    scene: ayodhya
+    festivals: [sri-rama-navami]
+    japam: [rama.taraka, rama.ashtottara, rama.raksha-stotram]
+    stories: [rama.story.shabari, rama.story.squirrel]
+
+  - id: hanuman
+    names: { te: "హనుమంతుడు", hi: "हनुमान", sa: "हनुमान्", iast: "Hanumān", en: "Hanuman" }
+    also: { te: "ఆంజనేయస్వామి, మారుతి", hi: "बजरंगबली, मारुति", en: "Anjaneya, Maruti, Bajrangbali" }
+    art: hanuman
+    tint: ["#f6dcc2", "#f9efdc"]
+    scene: mountain_sunrise
+    weekdays: [tuesday, saturday]
+    festivals: [hanumat-jayanti]
+    japam: [hanuman.mula, hanuman.chalisa, hanuman.anjaneya-dandakam, hanuman.ashtottara]
+    stories: [hanuman.story.sun, hanuman.story.sanjivani]
+
+  - id: durga
+    names: { te: "దుర్గాదేవి", hi: "दुर्गा", sa: "दुर्गा", iast: "Durgā", en: "Durga" }
+    also: { te: "కనకదుర్గ, అమ్మవారు", hi: "अम्बे, शेरावाली", en: "Kanaka Durga, Amba" }
+    art: durga
+    companions: [lion]
+    tint: ["#f1d3c8", "#f8e8d8"]
+    scene: festival_lamps
+    weekdays: [tuesday, friday]
+    festivals: [navaratri-dasara]
+    japam: [durga.mula, durga.ashtottara, durga.mahishasuramardini, durga.sarva-mangala]
+    stories: [durga.story.mahishasura, durga.story.shami]
+
+  - id: surya
+    names: { te: "సూర్యభగవానుడు", hi: "सूर्य", sa: "सूर्यः", iast: "Sūrya", en: "Surya" }
+    also: { te: "సూర్యనారాయణుడు, ఆదిత్యుడు", hi: "सूर्यदेव, आदित्य", en: "Aditya, Surya Narayana" }
+    art: surya
+    tint: ["#f9e2b8", "#fbf0dc"]
+    scene: sunrise_fields
+    weekdays: [sunday]
+    festivals: [makara-sankranti, ratha-saptami]
+    japam: [surya.mula, surya.dvadasha-namani, surya.aditya-hridayam]
+    stories: [surya.story.seven-horses, surya.story.aruna]
+
+  - id: ayyappa
+    names: { te: "అయ్యప్పస్వామి", hi: "अय्यप्पा", sa: "धर्मशास्ता", iast: "Ayyappa", en: "Ayyappa" }
+    also: { te: "మణికంఠుడు, హరిహరసుతుడు", hi: "मणिकंठ, धर्मशास्ता", en: "Manikanta, Dharma Shasta" }
+    art: ayyappa
+    tint: ["#e3e1ea", "#f3ece0"]
+    scene: forest_hills
+    weekdays: [saturday]
+    festivals: [ayyappa-mandala]
+    japam: [ayyappa.sharanam, ayyappa.ashtottara, ayyappa.sharana-ghosham]
+    stories: [ayyappa.story.manikanta, ayyappa.story.tiger-milk]
+
+# Characters that appear in stories and pujas but are not grid gods (drawn on demand by the character builder):
+story_characters:
+  drawn: [mushika, parvati, sita]
+  to_draw: [nandi, chandra, kumaraswamy_child, bala_boy, kubera, vyasa, satrajit, jambavanta, narada,
+            devas, asuras_gentle, vasuki, ganga, markandeya, yama, padmavati, gajendra, sudama, yashoda,
+            gopas, shabari, squirrel, lakshmana, vanaras, anjana, vayu, mahishasura, arjuna, aruna, sapta_ashva,
+            pandalam_king, tigress, ketigadu, bangarakka]
+  note: "Ketigadu and Bangarakka are redrawn in the soft style (one look across the app)."

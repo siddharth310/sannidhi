@@ -1,11 +1,25 @@
 """Good windows for a calendar export. Same cuts as the app, and none of the times kept aside are named."""
 from __future__ import annotations
 
+import csv
 import datetime as dt
+import os
 from dataclasses import dataclass
 
-VISH_FROM = [50, 24, 30, 40, 14, 11, 30, 20, 32, 30, 20, 18, 22, 20, 14, 14, 10, 14, 20, 24, 20, 10, 10, 18, 16, 24, 30]
-VISH_TO = [54, 28, 34, 44, 18, 15, 34, 24, 36, 34, 24, 22, 26, 24, 18, 18, 14, 18, 24, 28, 24, 14, 14, 22, 20, 28, 34]
+
+def varjyam_table():
+    """TTD start ghaṭi and length for each nakṣatra. Mūla may have a second window."""
+    path = os.path.join(os.path.dirname(__file__), "..", "content", "calendar", "varjyam-offsets.csv")
+    rows = {}
+    with open(path, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            second = (row.get("second_start_ghati") or "").strip()
+            rows[int(row["nakshatra_no"])] = (
+                int(row["start_ghati"]),
+                int(row["length_ghati"]),
+                int(second) if second else None,
+            )
+    return rows
 AMRITA_FROM = [42, 48, 54, 52, 38, 35, 54, 44, 56, 54, 44, 43, 45, 44, 38, 38, 34, 38, 44, 48, 44, 34, 34, 43, 40, 48, 54]
 AMRITA_TO = [46, 52, 58, 56, 42, 39, 58, 48, 60, 58, 48, 46, 49, 48, 42, 42, 38, 42, 48, 52, 48, 38, 38, 46, 44, 52, 58]
 RAHU = {6: 8, 0: 2, 1: 7, 2: 5, 3: 6, 4: 4, 5: 3}  # Sunday=6 in Python weekday() is Monday=0; Sunday=6
@@ -96,6 +110,12 @@ def windows(days: list[dict], date: dt.date) -> list[Window]:
         except ValueError:
             continue
         ends.append((day["nakshatra"], end))
+        raw_next = day.get("next_nakshatra_ends")
+        if raw_next and day.get("next_nakshatra"):
+            try:
+                ends.append((day["next_nakshatra"], dt.datetime.fromisoformat(raw_next)))
+            except ValueError:
+                pass
     ends = sorted({end: n for n, end in ends}.items())
     spans = []
     if ends:
@@ -113,10 +133,18 @@ def windows(days: list[dict], date: dt.date) -> list[Window]:
     block = _span(sunrise, day_length, DUR[weekday], 15)
     if block:
         blocks.append(block)
+    table = varjyam_table()
     for n, start, end in spans:
-        block = _ghati(start, end, VISH_FROM[n - 1], VISH_TO[n - 1])
+        start_ghati, length, second = table.get(n, (None, None, None))
+        if start_ghati is None:
+            continue
+        block = _ghati(start, end, start_ghati, start_ghati + length)
         if block:
             blocks.append(block)
+        if second is not None:
+            extra = _ghati(start, end, second, second + length)
+            if extra:
+                blocks.append(extra)
 
     raw: list[Window] = []
     if night_length is not None:

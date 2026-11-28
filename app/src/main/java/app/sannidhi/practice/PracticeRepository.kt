@@ -29,6 +29,7 @@ class PracticeRepository(private val dao: PracticeDao) {
         days: Int,
         start: LocalDate,
         reason: String?,
+        groupId: String? = null,
     ): String {
         val id = UUID.randomUUID().toString()
         dao.insertSankalpam(
@@ -42,6 +43,7 @@ class PracticeRepository(private val dao: PracticeDao) {
                 startDate = start.toString(),
                 reason = reason?.trim()?.takeIf { it.isNotEmpty() },
                 status = "active",
+                groupId = groupId,
             ),
         )
         return id

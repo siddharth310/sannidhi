@@ -1,6 +1,7 @@
 package app.sannidhi.ui.calendar
 
 import app.sannidhi.content.CalendarDay
+import app.sannidhi.content.VarjyamOffset
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -16,16 +17,48 @@ data class GoodWindow(
     val end: LocalDateTime,
 )
 
+/** One daylight or star window kept aside. Only rāhu kālam and varjyam are named on screen. */
+enum class AsideKind { Rahu, Varjyam }
+
+data class AsideWindow(val kind: AsideKind, val start: LocalDateTime, val end: LocalDateTime)
+
+data class DayClock(
+    val sunrise: LocalDateTime,
+    val sunset: LocalDateTime,
+    val nextSunrise: LocalDateTime,
+    val good: List<GoodWindow>,
+    val aside: List<AsideWindow>,
+)
+
+enum class NowChoice { Now, Next, Over }
+
+data class NowRead(val choice: NowChoice, val time: LocalDateTime)
+
 /**
  * Good times for [date] from the city's sunrise and sunset.
  * Windows that overlap a time kept aside are shortened or dropped. Those times are never returned.
  */
-fun goodTimes(days: List<CalendarDay>, date: LocalDate): List<GoodWindow> {
+fun goodTimes(
+    days: List<CalendarDay>,
+    date: LocalDate,
+    varjyam: List<VarjyamOffset> = emptyList(),
+): List<GoodWindow> = dayClock(days, date, varjyam)?.good.orEmpty()
+
+/**
+ * Today's clock: good windows, plus rāhu kālam and varjyam when they fall between this sunrise
+ * and the next. Other kept-aside times trim the good windows and are not returned.
+ * [varjyam] is the TTD table. With no table, varjyam is left out.
+ */
+fun dayClock(
+    days: List<CalendarDay>,
+    date: LocalDate,
+    varjyam: List<VarjyamOffset> = emptyList(),
+): DayClock? {
     val byDate = days.associateBy { it.date }
-    val today = byDate[date.toString()] ?: return emptyList()
-    val sunrise = atClock(date, today.sunrise) ?: return emptyList()
-    val sunset = atClock(date, today.sunset) ?: return emptyList()
-    if (!sunset.isAfter(sunrise)) return emptyList()
+    val today = byDate[date.toString()] ?: return null
+    val sunrise = atClock(date, today.sunrise) ?: return null
+    val sunset = atClock(date, today.sunset) ?: return null
+    if (!sunset.isAfter(sunrise)) return null
     val previous = byDate[date.minusDays(1).toString()]
     val next = byDate[date.plusDays(1).toString()]
     val nextSunrise = next?.let { atClock(date.plusDays(1), it.sunrise) }
@@ -36,11 +69,25 @@ fun goodTimes(days: List<CalendarDay>, date: LocalDate): List<GoodWindow> {
     val spans = nakshatraSpans(days)
 
     val blocks = mutableListOf<Pair<LocalDateTime, LocalDateTime>>()
-    eighth(sunrise, dayLength, rahuEighth(date.dayOfWeek))?.let { blocks += it }
+    val aside = mutableListOf<AsideWindow>()
+    eighth(sunrise, dayLength, rahuEighth(date.dayOfWeek))?.let { window ->
+        blocks += window
+        aside += AsideWindow(AsideKind.Rahu, window.first, window.second)
+    }
     eighth(sunrise, dayLength, yamaEighth(date.dayOfWeek))?.let { blocks += it }
     muhurta(sunrise, dayLength, durMuhurta(date.dayOfWeek))?.let { blocks += it }
+    val offsets = varjyam.associateBy { it.n }
     spans.forEach { span ->
-        ghatiWindow(span, VISH_FROM[span.n - 1], VISH_TO[span.n - 1])?.let { blocks += it }
+        val row = offsets[span.n] ?: return@forEach
+        fun keep(from: Int) {
+            val window = ghatiWindow(span, from, from + row.length) ?: return
+            blocks += window
+            clip(window.first, window.second, sunrise, nextSunrise)?.let { (a, b) ->
+                aside += AsideWindow(AsideKind.Varjyam, a, b)
+            }
+        }
+        keep(row.start)
+        row.second?.let { keep(it) }
     }
 
     val raw = mutableListOf<GoodWindow>()
@@ -74,12 +121,57 @@ fun goodTimes(days: List<CalendarDay>, date: LocalDate): List<GoodWindow> {
         )
     }
 
-    return raw.flatMap { window ->
+    val good = raw.flatMap { window ->
         subtract(window.start, window.end, blocks).map { (start, end) ->
             GoodWindow(window.kind, start, end)
         }
     }.filter { Duration.between(it.start, it.end).toMinutes() >= 1 }
         .sortedBy { it.start }
+    return DayClock(sunrise, sunset, nextSunrise, good, aside.sortedBy { it.start })
+}
+
+/** The line above the ribbon. At a window's end minute the next window is named. */
+fun readNow(today: List<GoodWindow>, tomorrow: List<GoodWindow>, now: LocalDateTime): NowRead? {
+    today.firstOrNull { !now.isBefore(it.start) && now.isBefore(it.end) }?.let {
+        return NowRead(NowChoice.Now, it.end)
+    }
+    today.firstOrNull { now.isBefore(it.start) }?.let {
+        return NowRead(NowChoice.Next, it.start)
+    }
+    val later = tomorrow.minByOrNull { it.start } ?: return null
+    return NowRead(NowChoice.Over, later.start)
+}
+
+data class RibbonSlice(val start: Float, val end: Float, val good: Boolean)
+
+/** Slices of the sunrise-to-sunset ribbon. Night is not included. */
+fun ribbonSlices(clock: DayClock): List<RibbonSlice> {
+    val slices = mutableListOf<RibbonSlice>()
+    clock.good.forEach { window ->
+        slice(clock.sunrise, clock.sunset, window.start, window.end)?.let { slices += it.copy(good = true) }
+    }
+    clock.aside.forEach { window ->
+        slice(clock.sunrise, clock.sunset, window.start, window.end)?.let { slices += it.copy(good = false) }
+    }
+    return slices
+}
+
+fun nowFraction(sunrise: LocalDateTime, sunset: LocalDateTime, now: LocalDateTime): Float? {
+    if (now.isBefore(sunrise) || !now.isBefore(sunset)) return null
+    return fraction(sunrise, sunset, now)
+}
+
+private fun slice(sunrise: LocalDateTime, sunset: LocalDateTime, start: LocalDateTime, end: LocalDateTime): RibbonSlice? {
+    val a = if (start.isBefore(sunrise)) sunrise else start
+    val b = if (end.isAfter(sunset)) sunset else end
+    if (!b.isAfter(a)) return null
+    return RibbonSlice(fraction(sunrise, sunset, a), fraction(sunrise, sunset, b), good = true)
+}
+
+private fun fraction(sunrise: LocalDateTime, sunset: LocalDateTime, moment: LocalDateTime): Float {
+    val span = Duration.between(sunrise, sunset).toMillis().coerceAtLeast(1)
+    val at = Duration.between(sunrise, moment).toMillis()
+    return (at.toFloat() / span).coerceIn(0f, 1f)
 }
 
 /** The window underway now, otherwise the next one that has not ended. */
@@ -102,10 +194,14 @@ fun goodForNakshatra(dayNakshatra: Int, birthNakshatra: Int): Boolean {
 private data class NakSpan(val n: Int, val start: LocalDateTime, val end: LocalDateTime)
 
 private fun nakshatraSpans(days: List<CalendarDay>): List<NakSpan> {
-    val events = days.mapNotNull { day ->
-        val raw = day.nakshatraEnds ?: return@mapNotNull null
-        val end = runCatching { LocalDateTime.parse(raw) }.getOrNull() ?: return@mapNotNull null
-        day.nakshatra to end
+    val events = days.flatMap { day ->
+        buildList {
+            val end = day.nakshatraEnds?.let { runCatching { LocalDateTime.parse(it) }.getOrNull() }
+            if (end != null && day.nakshatra in 1..27) add(day.nakshatra to end)
+            val nextEnd = day.nextNakshatraEnds?.let { runCatching { LocalDateTime.parse(it) }.getOrNull() }
+            val next = day.nextNakshatra
+            if (nextEnd != null && next != null && next in 1..27) add(next to nextEnd)
+        }
     }.distinctBy { it.second }.sortedBy { it.second }
     if (events.isEmpty()) return emptyList()
     val spans = mutableListOf<NakSpan>()
@@ -211,8 +307,5 @@ private fun durMuhurta(day: DayOfWeek): Int = when (day) {
     DayOfWeek.SATURDAY -> 1
 }
 
-/** Start ghati of each window, nakṣatra 1..27. Length is the matching end table. */
-private val VISH_FROM = intArrayOf(50, 24, 30, 40, 14, 11, 30, 20, 32, 30, 20, 18, 22, 20, 14, 14, 10, 14, 20, 24, 20, 10, 10, 18, 16, 24, 30)
-private val VISH_TO = intArrayOf(54, 28, 34, 44, 18, 15, 34, 24, 36, 34, 24, 22, 26, 24, 18, 18, 14, 18, 24, 28, 24, 14, 14, 22, 20, 28, 34)
 private val AMRITA_FROM = intArrayOf(42, 48, 54, 52, 38, 35, 54, 44, 56, 54, 44, 43, 45, 44, 38, 38, 34, 38, 44, 48, 44, 34, 34, 43, 40, 48, 54)
 private val AMRITA_TO = intArrayOf(46, 52, 58, 56, 42, 39, 58, 48, 60, 58, 48, 46, 49, 48, 42, 42, 38, 42, 48, 52, 48, 38, 38, 46, 44, 52, 58)

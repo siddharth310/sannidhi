@@ -59,6 +59,7 @@ fun ProfileScreen(
     onAbout: () -> Unit,
     onLicences: () -> Unit,
     onPrivacy: () -> Unit,
+    onFamily: () -> Unit = {},
 ) {
     val settings by store.settings.collectAsState(initial = settings)
     var master by remember { mutableStateOf<Master?>(null) }
@@ -76,6 +77,15 @@ fun ProfileScreen(
         ) {
             Section(stringResource(R.string.name))
             Field(settings.name) { scope.launch { store.setName(it) } }
+            SelectRow(stringResource(R.string.cal_my_family), false, onFamily)
+            if (settings.birthDate.isNotBlank()) {
+                Text(settings.birthDate, color = InkSoft, style = MaterialTheme.typography.bodyLarge)
+            }
+            if (settings.recoveryCode.isNotBlank()) {
+                Text(stringResource(R.string.sk_recovery), color = Maroon, style = MaterialTheme.typography.titleLarge)
+                Text(settings.recoveryCode, color = Ink, style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.sk_recovery_note), color = InkSoft, style = MaterialTheme.typography.bodyLarge)
+            }
             Section(stringResource(R.string.language))
             listOf("te" to R.string.lang_te, "hi" to R.string.lang_hi, "en" to R.string.lang_en).forEach { (code, label) ->
                 SelectRow(stringResource(label), settings.lang == code) {

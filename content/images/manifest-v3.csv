@@ -1,0 +1,46 @@
+id,screens,size_px,format,brief,tint_top,tint_bottom,priority
+obs.kartika-purnima.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Kārtika Pūrṇimā: full moon over water, row of lit deepams, 365-wick feel. Alto calm style, no text, sits at the right of the hero card",#2A2148,#5E1620,P1
+obs.kartika-somavaram.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Kārtika somavāram: Śiva liṅgam silhouette with bilva leaves and one deepam, dusk. Alto calm style, no text, sits at the right of the hero card",#3B2A4A,#5E1620,P1
+obs.vaikuntha-ekadasi.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Vaikuṇṭha ekādaśī: northern gate (uttara dvāram) of a temple, soft dawn light. Alto calm style, no text, sits at the right of the hero card",#1B3A4B,#5E1620,P1
+obs.makara-sankranti.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Makara Saṅkrānti: kites over fields, sugarcane, a muggu at the threshold. Alto calm style, no text, sits at the right of the hero card",#CFE3E6,#7A5A30,P1
+obs.maha-shivaratri.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Mahāśivarātri: night sky, crescent moon, a single lamp and bilva. Alto calm style, no text, sits at the right of the hero card",#1E2238,#2B2338,P1
+obs.ugadi.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Ugadi: mango leaf toraṇam, neem flowers, pachchaḍi bowl. Alto calm style, no text, sits at the right of the hero card",#3E6A33,#5E1620,P1
+obs.sri-rama-navami.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Śrī Rāma Navami: bow and arrow motif, panakam and vaḍapappu, midday sun. Alto calm style, no text, sits at the right of the hero card",#8A5A0C,#5E1620,P1
+obs.hanuman-jayanti.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Hanumaj Jayanti: gada and a mountain silhouette, saffron dawn. Alto calm style, no text, sits at the right of the hero card",#9C4766,#5E1620,P1
+obs.akshaya-tritiya.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Akṣaya Tṛtīya: a small gold kalaśam with rice, morning light. Alto calm style, no text, sits at the right of the hero card",#8A5A0C,#5E1620,P1
+obs.varalakshmi-vratam.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Varalakṣmī vratam: decorated kalaśam with coconut, mango leaves, lotus. Alto calm style, no text, sits at the right of the hero card",#9C4766,#5E1620,P1
+obs.krishnashtami.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Kṛṣṇāṣṭami: butter pot, peacock feather, small footprints, midnight. Alto calm style, no text, sits at the right of the hero card",#1B3A4B,#2A2148,P1
+obs.vinayaka-chavithi.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Vināyaka Chavithi: clay Gaṇeśa form (current deity style), undrallu, patri leaves. Alto calm style, no text, sits at the right of the hero card",#7A1F2B,#5E1620,P1
+obs.dasara.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Vijayadaśamī / Dasara: śamī tree, Bathukamma flower stack beside, evening. Alto calm style, no text, sits at the right of the hero card",#7A5A30,#5E1620,P1
+obs.deepavali.hero,H1F (FestivalHero K5f),600x640 (@3x of 200x213),PNG transparent,"Deepāvaḷi: many lit deepams on steps, soft fireworks far away. Alto calm style, no text, sits at the right of the hero card",#2A2148,#5E1620,P1
+god.kartika-purnima.wish,W1 Deity style,1080x1350,PNG,Kārtika Pūrṇimā: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.kartika-somavaram.wish,W1 Deity style,1080x1350,PNG,Kārtika somavāram: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.vaikuntha-ekadasi.wish,W1 Deity style,1080x1350,PNG,Vaikuṇṭha ekādaśī: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.makara-sankranti.wish,W1 Deity style,1080x1350,PNG,Makara Saṅkrānti: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.maha-shivaratri.wish,W1 Deity style,1080x1350,PNG,Mahāśivarātri: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.ugadi.wish,W1 Deity style,1080x1350,PNG,Ugadi: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.sri-rama-navami.wish,W1 Deity style,1080x1350,PNG,Śrī Rāma Navami: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.hanuman-jayanti.wish,W1 Deity style,1080x1350,PNG,Hanumaj Jayanti: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.akshaya-tritiya.wish,W1 Deity style,1080x1350,PNG,Akṣaya Tṛtīya: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.varalakshmi-vratam.wish,W1 Deity style,1080x1350,PNG,Varalakṣmī vratam: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.krishnashtami.wish,W1 Deity style,1080x1350,PNG,Kṛṣṇāṣṭami: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.vinayaka-chavithi.wish,W1 Deity style,1080x1350,PNG,Vināyaka Chavithi: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.dasara.wish,W1 Deity style,1080x1350,PNG,Vijayadaśamī / Dasara: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+god.deepavali.wish,W1 Deity style,1080x1350,PNG,Deepāvaḷi: painted deity image in the current deity art style for the top 60% of the wish card; no text,,,P1
+share.wish.landscape.bg,W1 Landscape style,1080x1350,SVG or PNG,"Alto-style landscape: sky, hills, temple silhouette, lamps; festival variant by tint; lower third left clear for text",,,P1
+share.wish.kolam.bg,W1 Kolam style,1080x1350,SVG,"Hand-drawn muggu/kolam dot-and-loop pattern on ivory, gold and maroon lines; centre-bottom panel clear for text",,,P1
+share.wish.words.bg,W1 Words style,1080x1350,SVG,"Maroon gradient, gold hairline frame, one circular ornament; typographic only",,,P1
+share.mark,"W1, W2",240x60,SVG,"""Sannidhi"" wordmark in Cormorant Bold, single colour, used bottom-right on shared images",,,P1
+share.samagri.paper,W2,1080x1350,PNG,Subtle ivory paper texture for the samāgri list image (optional; plain ivory fallback),,,P2
+gd.vehicles.icon,C5,96x96,SVG line 2.5 stroke,"Bicycle/scooter outline, two-tone kamala",,,P1
+gd.gold.icon,C5,96x96,SVG line 2.5 stroke,"Gem / coin outline, two-tone kamala",,,P1
+gd.home.icon,C5,96x96,SVG line 2.5 stroke,"Screen / fridge outline, two-tone kamala",,,P1
+gd.start.icon,C5,96x96,SVG line 2.5 stroke,"Sprouting seed outline, two-tone kamala",,,P1
+gd.kalasam.icon,C1 link row,96x96,SVG line 2.5 stroke,Kalaśam with a star above (Find a good day),,,P1
+sk.door.forme,S1,96x96,SVG line 2.5 stroke,"Mala, two-tone tulasi",,,P1
+sk.door.withothers,"S1, S3",96x96,SVG line 2.5 stroke,"Three heads together, two-tone tulasi",,,P1
+fam.people.icon,"C1, F1",96x96,SVG line 2.5 stroke,"Family group outline, two-tone kamala",,,P1
+fam.dish.icon,F3,96x96,SVG line 2.5 stroke,"Bowl with gentle steam, two-tone haldi",,,P1
+fam.diya.remembrance,"F4, K30",168x168,SVG line 1.8 stroke,"Quiet diya in warm grey (#8C7A6E) on #F2EDE4; never black, no flame glow",,,P1
+ui.kolam.rule,"K38 on Home, Calendar, Puja",600x72,SVG,"Hand-drawn loop line with centred dots, gold 70%, for section dividers",,,P1
+ui.sun.now,K28 NowLine,72x72,SVG line,Small sun for the now line,,,P2

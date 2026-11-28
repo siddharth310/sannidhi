@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
+import app.sannidhi.ui.theme.Gold
 import app.sannidhi.ui.theme.Leaf
 import app.sannidhi.ui.theme.Maroon
 import app.sannidhi.ui.theme.Peacock
@@ -19,7 +20,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-enum class ModuleKind { Puja, Calendar, Sankalpam, Stories }
+enum class ModuleKind { Puja, Calendar, Sankalpam, Shloka, Stories }
 
 @Composable
 fun ModuleGlyph(kind: ModuleKind, modifier: Modifier = Modifier) {
@@ -27,6 +28,7 @@ fun ModuleGlyph(kind: ModuleKind, modifier: Modifier = Modifier) {
         ModuleKind.Puja -> Maroon
         ModuleKind.Calendar -> Peacock
         ModuleKind.Sankalpam -> Leaf
+        ModuleKind.Shloka -> Gold
         ModuleKind.Stories -> Peacock
     }
     Canvas(modifier) {
@@ -63,6 +65,12 @@ fun ModuleGlyph(kind: ModuleKind, modifier: Modifier = Modifier) {
                     drawCircle(color, radius = 3.5f, center = Offset(32f, 47f), style = stroke)
                     drawPath(iconPath("M32 51v8M28 59h8"), color, style = stroke)
                 }
+                ModuleKind.Shloka -> listOf(
+                    "M14 22h28",
+                    "M14 32h22",
+                    "M40 18c6 4 8 10 6 16",
+                    "M44 16c8 6 10 14 6 22",
+                ).forEach { drawPath(iconPath(it), color, style = stroke) }
                 ModuleKind.Stories -> listOf(
                     "M32 22c-6-4-14-4-20-2v28c6-2 14-2 20 2c6-4 14-4 20-2V20c-6-2-14-2-20 2Z",
                     "M32 22v28",

@@ -227,14 +227,23 @@ data class Chantable(
     val tithi: Int,                  // at sunrise: 1–15 śukla, 16–30 kṛṣṇa, 30 = amāvāsyā
     @SerialName("tithi_ends") val tithiEnds: String? = null,
     val nakshatra: Int, @SerialName("nakshatra_ends") val nakshatraEnds: String? = null,
+    /** A star that begins after sunrise and ends the same civil stretch. Absent on most days. */
+    @SerialName("next_nakshatra") val nextNakshatra: Int? = null,
+    @SerialName("next_nakshatra_ends") val nextNakshatraEnds: String? = null,
     val masa: Int, val adhika: Boolean,
     @SerialName("moon_rashi") val moonRashi: Int, @SerialName("moon_pct") val moonPct: Int,
     val observances: List<String> = emptyList(),
+    /** True when this day was computed ahead of the current almanac. The screen does not show it. */
+    val verify: Boolean = false,
 ) {
     val isShukla get() = tithi <= 15
     /** 1–15 within the paksha (amāvāsyā reports 15 with isShukla = false). */
     val tithiInPaksha get() = if (tithi <= 15) tithi else tithi - 15
 }
+/** Varjyam start, in ghaṭis of that nakṣatra, from the TTD table. [second] is Mūla's later window. */
+@Serializable
+data class VarjyamOffset(val n: Int, val start: Int, val length: Int, val second: Int? = null)
+
 @Serializable data class SamvatsaraRef(val year: Int, val id: String, val n: Int)
 @Serializable data class CalendarYear(val city: String, val samvatsara: SamvatsaraRef, val start: String, val end: String, val days: List<CalendarDay>)
 
@@ -276,6 +285,14 @@ data class Chantable(
     @SerialName("title_narration") val titleNarration: Map<String, NarrationClip> = emptyMap(),
     val beats: List<Beat>,
 )
+/** A Watch film. The picture stays on Cloudflare; this row is only the title and the id. */
+@Serializable data class StoryFilm(
+    val id: String,
+    val god: String,
+    val order: Int = 0,
+    val title: Localized = Localized(),
+)
+
 @Serializable data class StorySummary(
     val id: String, val deity: String, val order: Int = 99, val title: Localized? = null, val ages: String, val minutes: Int? = null,
     val feeling: List<String> = emptyList(), val observances: List<String> = emptyList(),
@@ -286,3 +303,154 @@ data class Chantable(
 
 // ---------- images ----------
 @Serializable data class ImageEntry(val kind: String, val status: String, val alt: Localized = Localized(), val file: String? = null)
+
+// ---------- v4 gods, festivals, japam ----------
+@Serializable
+data class GodNames(
+    val te: String = "",
+    val hi: String = "",
+    val sa: String = "",
+    val iast: String = "",
+    val en: String = "",
+) {
+    fun ui(lang: Lang): String = when (lang) {
+        Lang.te -> te.ifBlank { en }
+        Lang.hi -> hi.ifBlank { en }
+        Lang.en -> en.ifBlank { iast }
+    }.ifBlank { sa }
+
+    /** English stays plain. Script view follows the app language; Devanagari and IAST are the other two. */
+    fun shown(lang: Lang, view: TextView): String = when (view) {
+        TextView.Devanagari -> sa.ifBlank { ui(lang) }
+        TextView.Iast -> iast.ifBlank { en }
+        TextView.Script -> ui(lang)
+    }
+}
+
+@Serializable
+data class GodProfile(
+    val id: String,
+    val order: Int = 0,
+    val names: GodNames = GodNames(),
+    val also: Localized = Localized(),
+    val art: String = "",
+    val companions: List<String> = emptyList(),
+    val tint: List<String> = emptyList(),
+    val scene: String = "",
+    val festivals: List<String> = emptyList(),
+    val japam: List<String> = emptyList(),
+    val stories: List<String> = emptyList(),
+)
+
+@Serializable
+data class FestivalStep(val n: Int = 0, val title: String = "", val what: String = "", val text: String? = null)
+
+@Serializable
+data class FestivalItem(val item: String = "", val how_much: String = "", val instead: String = "")
+
+@Serializable
+data class FestivalDish(val names: String = "", val why: String = "")
+
+@Serializable
+data class FestivalContent(
+    val id: String,
+    val title: GodNames = GodNames(),
+    val gods: List<String> = emptyList(),
+    val kind: String = "festival",
+    val rule: String = "",
+    val pre_days: Int = 0,
+    val post_days: Int = 0,
+    val tint: List<String> = emptyList(),
+    val wish: GodNames? = null,
+    val share_samagri: Boolean = false,
+    val share_wish: Boolean = false,
+    val katha: List<String> = emptyList(),
+    val why: List<String> = emptyList(),
+    val prepare: List<String> = emptyList(),
+    val setup: List<String> = emptyList(),
+    val samagri: List<FestivalItem> = emptyList(),
+    val steps: List<FestivalStep> = emptyList(),
+    val naivedyam: List<FestivalDish> = emptyList(),
+    val after: List<String> = emptyList(),
+    val other_homes: List<String> = emptyList(),
+)
+
+@Serializable
+data class JapamSet(
+    val id: String,
+    val god: String,
+    val title: GodNames = GodNames(),
+    val kind: String = "",
+    val unit: String = "",
+    val text: String = "",
+    val voice: String = "",
+    val sa: String? = null,
+    val te: String? = null,
+) {
+    fun shownInRelease(): Boolean = text != "to-import"
+}
+
+@Serializable
+data class PujaTextRef(
+    val id: String,
+    val title: GodNames = GodNames(),
+    val text: String = "",
+    val voice: String = "",
+)
+
+@Serializable
+data class MuhurtamChoice(
+    val id: String,
+    val purpose_en: String = "",
+    val nakshatras: List<String> = emptyList(),
+    val weekdays: List<String> = emptyList(),
+    val special: List<String> = emptyList(),
+    val items: List<MuhurtamChoice> = emptyList(),
+)
+
+@Serializable
+data class TaraLine(val n: Int, val name_en: String = "", val meaning_en: String = "")
+
+@Serializable
+data class NatureLine(val id: String, val line_en: String = "")
+
+@Serializable
+data class MuhurtamPack(
+    val status: String = "draft",
+    val categories: List<MuhurtamChoice> = emptyList(),
+    val natures: List<NatureLine> = emptyList(),
+    val tara: List<TaraLine> = emptyList(),
+)
+
+@Serializable
+data class WishLine(
+    val occasion: String,
+    val wish_te: String = "",
+    val wish_hi: String = "",
+    val meaning_en: String = "",
+) {
+    fun line(lang: Lang, state: String): String = when (lang) {
+        Lang.te -> wish_te
+        Lang.hi -> wish_hi
+        Lang.en -> if (state == "AP" || state == "TS") wish_te else wish_hi
+    }.ifBlank { meaning_en }
+}
+
+@Serializable
+data class DishLine(val state: String, val occasion: String, val dish: String = "", val why_en: String = "")
+
+@Serializable
+data class ActLine(val occasion: String, val en: String = "", val te: String = "", val hi: String = "") {
+    fun pick(lang: Lang): String = when (lang) {
+        Lang.te -> te
+        Lang.hi -> hi
+        Lang.en -> en
+    }.ifBlank { en }
+}
+
+@Serializable
+data class FamilyPack(
+    val wishes: List<WishLine> = emptyList(),
+    val dishes: List<DishLine> = emptyList(),
+    val acts: List<ActLine> = emptyList(),
+)

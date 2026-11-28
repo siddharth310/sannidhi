@@ -1,7 +1,10 @@
 package app.sannidhi.ui.calendar
 
+import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,9 +44,12 @@ import app.sannidhi.ui.theme.InkSoft
 import app.sannidhi.ui.theme.Ivory
 import app.sannidhi.ui.theme.Leaf
 import app.sannidhi.ui.theme.Maroon
+import app.sannidhi.ui.theme.Peacock
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneOffset
+import java.util.Date
 
 @Composable
 fun FindNakshatraScreen(
@@ -62,14 +68,18 @@ fun FindNakshatraScreen(
     var master by remember { mutableStateOf<Master?>(null) }
     var date by remember { mutableStateOf<LocalDate?>(null) }
     var time by remember { mutableStateOf<LocalTime?>(null) }
+    var timeUnknown by remember { mutableStateOf(false) }
     var place by remember { mutableStateOf<City?>(null) }
     var dateNote by remember { mutableStateOf<String?>(null) }
     var timeNote by remember { mutableStateOf<String?>(null) }
     var placeNote by remember { mutableStateOf<String?>(null) }
     var reading by remember { mutableStateOf<StarReading?>(null) }
+    var usedUnknown by remember { mutableStateOf(false) }
     val passed = stringResource(R.string.date_has_passed)
+    val tooEarly = stringResource(R.string.date_too_early)
     val needTime = stringResource(R.string.enter_birth_time)
     val needPlace = stringResource(R.string.choose_birth_place)
+    val couldNot = stringResource(R.string.could_not_read_star)
     LaunchedEffect(Unit) { master = repository.master() }
     val names = master
     Column(Modifier.fillMaxSize().background(Ivory)) {
@@ -80,36 +90,74 @@ fun FindNakshatraScreen(
         ) {
             Text(stringResource(R.string.birth_date), color = Ink, style = MaterialTheme.typography.bodyLarge)
             ChoiceLine(date?.format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy")) ?: stringResource(R.string.pick_a_date)) {
-                val seed = date ?: LocalDate.now().minusYears(30)
-                DatePickerDialog(
-                    context,
-                    { _, year, month, day ->
-                        date = LocalDate.of(year, month + 1, day)
-                        dateNote = null
-                        reading = null
-                    },
-                    seed.year,
-                    seed.monthValue - 1,
-                    seed.dayOfMonth,
-                ).show()
+                val activity = context.hostActivity()
+                if (activity == null) {
+                    dateNote = couldNot
+                } else {
+                    val seed = date ?: LocalDate.now().minusYears(30)
+                    val dialog = DatePickerDialog(
+                        activity,
+                        { _, year, month, day ->
+                            val picked = runCatching { LocalDate.of(year, month + 1, day) }.getOrNull()
+                            date = picked
+                            dateNote = when {
+                                picked == null -> couldNot
+                                picked.isBefore(LocalDate.of(1900, 1, 1)) -> tooEarly
+                                picked.isAfter(LocalDate.now()) -> passed
+                                else -> null
+                            }
+                            reading = null
+                        },
+                        seed.year.coerceIn(1900, LocalDate.now().year),
+                        seed.monthValue - 1,
+                        seed.dayOfMonth,
+                    )
+                    dialog.datePicker.minDate = LocalDate.of(1900, 1, 1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+                    dialog.datePicker.maxDate = Date().time
+                    runCatching { dialog.show() }.onFailure { dateNote = couldNot }
+                }
             }
-            dateNote?.let { Text(it, color = InkSoft, style = MaterialTheme.typography.bodyLarge) }
+            dateNote?.let { Text(it, color = Maroon, style = MaterialTheme.typography.bodyLarge) }
             Text(stringResource(R.string.birth_time), color = Ink, style = MaterialTheme.typography.bodyLarge)
-            ChoiceLine(time?.let { clock12(it.toString(), lang) } ?: stringResource(R.string.pick_a_time)) {
-                val seed = time ?: LocalTime.of(6, 0)
-                TimePickerDialog(
-                    context,
-                    { _, hour, minute ->
-                        time = LocalTime.of(hour, minute)
-                        timeNote = null
-                        reading = null
-                    },
-                    seed.hour,
-                    seed.minute,
-                    false,
-                ).show()
+            ChoiceLine(
+                when {
+                    timeUnknown -> stringResource(R.string.time_unknown)
+                    time != null -> clock12(time.toString(), lang) ?: stringResource(R.string.pick_a_time)
+                    else -> stringResource(R.string.pick_a_time)
+                },
+            ) {
+                val activity = context.hostActivity()
+                if (activity == null) {
+                    timeNote = couldNot
+                } else {
+                    val seed = time ?: LocalTime.of(6, 0)
+                    val dialog = TimePickerDialog(
+                        activity,
+                        { _, hour, minute ->
+                            time = LocalTime.of(hour, minute)
+                            timeUnknown = false
+                            timeNote = null
+                            reading = null
+                        },
+                        seed.hour,
+                        seed.minute,
+                        android.text.format.DateFormat.is24HourFormat(activity),
+                    )
+                    runCatching { dialog.show() }.onFailure { timeNote = couldNot }
+                }
             }
-            timeNote?.let { Text(it, color = InkSoft, style = MaterialTheme.typography.bodyLarge) }
+            Text(
+                stringResource(R.string.time_unknown),
+                color = Peacock,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.heightIn(min = 56.dp).clickable {
+                    timeUnknown = true
+                    time = null
+                    timeNote = null
+                    reading = null
+                }.padding(vertical = 16.dp),
+            )
+            timeNote?.let { Text(it, color = Maroon, style = MaterialTheme.typography.bodyLarge) }
             Text(stringResource(R.string.birth_place), color = Ink, style = MaterialTheme.typography.bodyLarge)
             names?.cities?.forEach { city ->
                 val on = place?.id == city.id
@@ -130,7 +178,7 @@ fun FindNakshatraScreen(
                         .padding(16.dp),
                 )
             }
-            placeNote?.let { Text(it, color = InkSoft, style = MaterialTheme.typography.bodyLarge) }
+            placeNote?.let { Text(it, color = Maroon, style = MaterialTheme.typography.bodyLarge) }
             Text(
                 stringResource(R.string.show_result),
                 color = Ivory,
@@ -144,37 +192,65 @@ fun FindNakshatraScreen(
                     .clickable {
                         val chosenDate = date
                         val chosenTime = time
+                        val chosenUnknown = timeUnknown
                         val chosenPlace = place
-                        var ready = true
-                        if (chosenDate == null || chosenDate.isAfter(LocalDate.now())) {
-                            dateNote = passed
-                            ready = false
-                        }
-                        if (chosenTime == null) {
-                            timeNote = needTime
-                            ready = false
-                        }
-                        if (chosenPlace == null) {
-                            placeNote = needPlace
-                            ready = false
-                        }
-                        if (ready && chosenDate != null && chosenTime != null) {
-                            reading = readStar(chosenDate.atTime(chosenTime))
-                            date = null
-                            time = null
-                            place = null
-                        } else {
-                            reading = null
+                        dateNote = null
+                        timeNote = null
+                        placeNote = null
+                        when (val block = finderBlock(chosenDate, chosenTime, chosenUnknown, chosenPlace != null, LocalDate.now())) {
+                            FinderBlock.NeedDate, FinderBlock.FutureDate -> {
+                                dateNote = passed
+                                reading = null
+                            }
+                            FinderBlock.TooEarly -> {
+                                dateNote = tooEarly
+                                reading = null
+                            }
+                            FinderBlock.NeedTime -> {
+                                timeNote = needTime
+                                reading = null
+                            }
+                            FinderBlock.NeedPlace -> {
+                                placeNote = needPlace
+                                reading = null
+                            }
+                            null -> {
+                                val moment = birthMoment(chosenDate!!, chosenTime, chosenUnknown)
+                                val found = runCatching {
+                                    if (chosenUnknown) likelyStar(chosenDate, BIRTH_ZONE) else readStar(moment, BIRTH_ZONE)
+                                }.getOrNull()
+                                if (found == null) {
+                                    dateNote = couldNot
+                                    reading = null
+                                } else {
+                                    reading = found
+                                    usedUnknown = chosenUnknown
+                                    date = null
+                                    time = null
+                                    timeUnknown = false
+                                    place = null
+                                }
+                            }
                         }
                     }
                     .padding(16.dp),
             )
             val found = reading
             if (found != null && names != null) {
+                if (usedUnknown) {
+                    Text(stringResource(R.string.star_without_time), color = Maroon, style = MaterialTheme.typography.bodyLarge)
+                }
                 StarLine(names, found.primary, script, lang)
-                found.also?.let { StarLine(names, it, script, lang) }
-                if (found.also != null) {
-                    Text(stringResource(R.string.close_to_change), color = InkSoft, style = MaterialTheme.typography.bodyLarge)
+                found.also?.let { other ->
+                    if (usedUnknown) {
+                        val otherName = names.nakshatras.firstOrNull { it.n == other.nakshatra }
+                            ?.let { sacredName(it.name, script, lang) }
+                            ?: other.nakshatra.toString()
+                        Text(stringResource(R.string.second_possible_star, otherName), color = Ink, style = MaterialTheme.typography.bodyLarge)
+                    } else {
+                        StarLine(names, other, script, lang)
+                        Text(stringResource(R.string.close_to_change), color = InkSoft, style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
                 Text(
                     stringResource(R.string.save_to_profile),
@@ -189,7 +265,15 @@ fun FindNakshatraScreen(
                         .clickable {
                             val star = names.nakshatras.firstOrNull { it.n == found.primary.nakshatra } ?: return@clickable
                             scope.launch {
-                                store.setFoundStar(star.id, found.primary.pada, found.primary.rashi)
+                                store.setFoundStar(
+                                    star.id,
+                                    found.primary.pada,
+                                    found.primary.rashi,
+                                    date?.toString(),
+                                    time?.toString(),
+                                    !timeUnknown,
+                                    place?.id,
+                                )
                                 onSaved(found.primary.rashi)
                             }
                         }
@@ -229,6 +313,15 @@ private fun StarLine(master: Master, result: StarResult, script: app.sannidhi.ui
         color = Ink,
         style = MaterialTheme.typography.headlineMedium,
     )
+}
+
+private fun Context.hostActivity(): Activity? {
+    var current: Context = this
+    while (current is ContextWrapper) {
+        if (current is Activity) return current
+        current = current.baseContext
+    }
+    return null
 }
 
 @Composable

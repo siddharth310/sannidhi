@@ -11,6 +11,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import app.sannidhi.content.Lang
 import app.sannidhi.content.TextView
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 
@@ -33,6 +34,12 @@ data class AppSettings(
     val storyMusic: Boolean = true,
     val debugStorySearch: Boolean = false,
     val handsFree: Boolean = true,
+    val birthDate: String = "",
+    val birthTime: String = "",
+    val birthTimeKnown: Boolean = false,
+    val birthPlaceId: String = "",
+    val recoveryCode: String = "",
+    val familyReminders: Boolean = true,
 ) {
     fun language(): Lang = when (lang) {
         "te" -> Lang.te
@@ -111,13 +118,32 @@ class AppSettingsStore(private val context: Context) {
         }
     }
 
-    /** Nakṣatra, pada and rāśi only. Birth date, time and place are not written. */
-    suspend fun setFoundStar(nakshatraId: String, pada: Int, rashi: Int) {
+    suspend fun setFoundStar(
+        nakshatraId: String,
+        pada: Int,
+        rashi: Int,
+        birthDate: String? = null,
+        birthTime: String? = null,
+        birthTimeKnown: Boolean? = null,
+        birthPlaceId: String? = null,
+    ) {
         dataStore.edit {
             it[Keys.nakshatra] = nakshatraId
             it[Keys.pada] = pada
             it[Keys.rashi] = rashi
+            if (birthDate != null) it[Keys.birthDate] = birthDate
+            if (birthTime != null) it[Keys.birthTime] = birthTime
+            if (birthTimeKnown != null) it[Keys.birthTimeKnown] = birthTimeKnown
+            if (birthPlaceId != null) it[Keys.birthPlaceId] = birthPlaceId
         }
+    }
+
+    suspend fun ensureRecoveryCode(): String {
+        val existing = settings.map { it.recoveryCode }.first()
+        if (existing.isNotBlank()) return existing
+        val code = app.sannidhi.practice.recoveryCode()
+        dataStore.edit { it[Keys.recoveryCode] = code }
+        return code
     }
 
     suspend fun setFindNakshatraDismissed(value: Boolean) {
@@ -269,6 +295,12 @@ class AppSettingsStore(private val context: Context) {
             storyMusic = this[Keys.storyMusic] ?: true,
             debugStorySearch = this[Keys.debugStorySearch] ?: false,
             handsFree = this[Keys.handsFree] ?: true,
+            birthDate = this[Keys.birthDate] ?: "",
+            birthTime = this[Keys.birthTime] ?: "",
+            birthTimeKnown = this[Keys.birthTimeKnown] ?: false,
+            birthPlaceId = this[Keys.birthPlaceId] ?: "",
+            recoveryCode = this[Keys.recoveryCode] ?: "",
+            familyReminders = this[Keys.familyReminders] ?: true,
         )
     }
 
@@ -294,6 +326,12 @@ class AppSettingsStore(private val context: Context) {
         val kathaPlace = stringPreferencesKey("katha_place")
         val guidedPlaces = stringSetPreferencesKey("guided_places")
         val handsFree = booleanPreferencesKey("hands_free")
+        val birthDate = stringPreferencesKey("birth_date")
+        val birthTime = stringPreferencesKey("birth_time")
+        val birthTimeKnown = booleanPreferencesKey("birth_time_known")
+        val birthPlaceId = stringPreferencesKey("birth_place")
+        val recoveryCode = stringPreferencesKey("recovery_code")
+        val familyReminders = booleanPreferencesKey("family_reminders")
     }
 
     companion object {

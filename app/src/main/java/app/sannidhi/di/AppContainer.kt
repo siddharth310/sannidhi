@@ -3,6 +3,7 @@ package app.sannidhi.di
 import android.content.Context
 import app.sannidhi.content.ContentRepository
 import app.sannidhi.data.local.SannidhiDatabase
+import app.sannidhi.practice.HouseholdRepository
 import app.sannidhi.practice.PracticeRepository
 import app.sannidhi.settings.AppSettingsStore
 import kotlinx.coroutines.Dispatchers
@@ -15,6 +16,7 @@ class AppContainer(context: Context) {
     val settingsStore = AppSettingsStore(appContext)
     val contentRepository: ContentRepository = ContentRepository(appContext)
     val practiceRepository: PracticeRepository = PracticeRepository(database.practiceDao())
+    val household: HouseholdRepository = HouseholdRepository(database.householdDao(), practiceRepository)
 
     suspend fun clearPersonalData() {
         settingsStore.clear()

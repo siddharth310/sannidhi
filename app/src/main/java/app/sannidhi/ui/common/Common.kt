@@ -94,6 +94,28 @@ fun FloatingPills(onBack: () -> Unit, onHome: () -> Unit, modifier: Modifier = M
 }
 
 @Composable
+fun CloseBar(onClose: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "×  ${stringResource(R.string.close)}",
+            color = Maroon,
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier
+                .heightIn(min = 56.dp)
+                .clickable(onClick = onClose)
+                .padding(horizontal = 8.dp),
+        )
+    }
+}
+
+@Composable
 fun TopBar(
     title: String,
     onBack: () -> Unit,
@@ -123,6 +145,7 @@ fun TopBar(
             color = Ink,
             style = MaterialTheme.typography.headlineMedium,
             textAlign = TextAlign.Center,
+            maxLines = 2,
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 8.dp),
@@ -135,7 +158,7 @@ fun TopBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Icon(Icons.Filled.Home, contentDescription = null, tint = Maroon, modifier = Modifier.size(22.dp))
+            Icon(Icons.Filled.Home, contentDescription = null, tint = Maroon, modifier = Modifier.size(24.dp))
             Text(stringResource(R.string.home), color = Maroon, style = MaterialTheme.typography.labelLarge)
         }
     }
@@ -151,20 +174,46 @@ fun ModuleCard(
     kind: ModuleKind,
     onClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    wide: Boolean = false,
+    note: String? = null,
 ) {
-    Column(
-        modifier
-            .heightIn(min = 168.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(tint)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-    ) {
-        ModuleGlyph(kind, Modifier.size(64.dp))
-        Text(script, color = Ink, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-        Text(english, color = InkSoft, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+    val click = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
+    if (wide) {
+        Row(
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = 100.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(tint)
+                .then(click)
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            ModuleGlyph(kind, Modifier.size(64.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(script, color = Ink, style = MaterialTheme.typography.headlineMedium)
+                Text(english, color = InkSoft, style = MaterialTheme.typography.labelLarge)
+                if (!note.isNullOrBlank()) {
+                    Text(note, color = InkSoft, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
+    } else {
+        Column(
+            modifier
+                .heightIn(min = 168.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(tint)
+                .then(click)
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        ) {
+            ModuleGlyph(kind, Modifier.size(64.dp))
+            Text(script, color = Ink, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+            Text(english, color = InkSoft, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+        }
     }
 }
 
@@ -180,6 +229,7 @@ fun ComingUpCard(
     imageId: String? = null,
     fallbackSymbolId: String? = null,
     repository: ContentRepository? = null,
+    figureAsset: String? = null,
 ) {
     Row(
         modifier
@@ -191,7 +241,13 @@ fun ComingUpCard(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (repository != null && (imageId != null || fallbackSymbolId != null)) {
+        if (!figureAsset.isNullOrBlank()) {
+            app.sannidhi.ui.v4.SoftTholu(
+                "content/$figureAsset",
+                Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape),
+                head = true,
+            )
+        } else if (repository != null && (imageId != null || fallbackSymbolId != null)) {
             ImageOrFallback(
                 imageId = imageId,
                 fallbackSymbolId = fallbackSymbolId,
@@ -283,7 +339,7 @@ fun ImageOrFallback(
             Image(
                 bitmap = loaded.asImageBitmap(),
                 contentDescription = null,
-                modifier = Modifier.matchParentSize(),
+                modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,
             )
         } else if (module != null) {

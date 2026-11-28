@@ -1,0 +1,20 @@
+category,item,purpose_en,nakshatras,weekdays,special
+vehicles,,vehicles,svati|punarvasu|shravana|dhanishtha|shatabhisha|ashvini|pushya|hasta,mon|wed|thu|fri,
+vehicles,bicycle,vehicles,svati|punarvasu|shravana|dhanishtha|shatabhisha|ashvini|pushya|hasta,mon|wed|thu|fri,
+vehicles,bike,vehicles,svati|punarvasu|shravana|dhanishtha|shatabhisha|ashvini|pushya|hasta,mon|wed|thu|fri,
+vehicles,scooter,vehicles,svati|punarvasu|shravana|dhanishtha|shatabhisha|ashvini|pushya|hasta,mon|wed|thu|fri,
+vehicles,car,vehicles,svati|punarvasu|shravana|dhanishtha|shatabhisha|ashvini|pushya|hasta,mon|wed|thu|fri,
+vehicles,tractor,vehicles,svati|punarvasu|shravana|dhanishtha|shatabhisha|ashvini|pushya|hasta,mon|wed|thu|fri,
+gold,,buying gold,pushya|rohini|revati|ashvini|hasta|anuradha,thu|fri,akshaya-tritiya|dhanatrayodashi
+gold,gold,buying gold,pushya|rohini|revati|ashvini|hasta|anuradha,thu|fri,akshaya-tritiya|dhanatrayodashi
+gold,silver,buying gold,pushya|rohini|revati|ashvini|hasta|anuradha,thu|fri,akshaya-tritiya|dhanatrayodashi
+gold,jewellery,buying gold,pushya|rohini|revati|ashvini|hasta|anuradha,thu|fri,akshaya-tritiya|dhanatrayodashi
+home,,new tools for work and study,ashvini|pushya|hasta|svati|punarvasu|shravana|dhanishtha|shatabhisha,wed|thu,
+home,home,new tools for work and study,ashvini|pushya|hasta|svati|punarvasu|shravana|dhanishtha|shatabhisha,wed|thu,
+home,electronics,new tools for work and study,ashvini|pushya|hasta|svati|punarvasu|shravana|dhanishtha|shatabhisha,wed|thu,
+starting,,a new start,ashvini|pushya|hasta|shravana|punarvasu|revati|rohini|uttara-phalguni|uttara-ashadha|uttara-bhadrapada|mrigashira|chitra|anuradha,mon|wed|thu|fri,vijayadashami|vasanta-panchami
+starting,course,learning,hasta|pushya|shravana|ashvini|punarvasu|revati,wed|thu,vijayadashami
+starting,exams,learning,hasta|pushya|shravana|ashvini|punarvasu|revati,wed|thu,vasanta-panchami|vijayadashami
+starting,job,new beginnings,rohini|uttara-phalguni|uttara-ashadha|uttara-bhadrapada|mrigashira|chitra|anuradha|revati,mon|wed|thu|fri,
+starting,business,new beginnings,rohini|uttara-phalguni|uttara-ashadha|uttara-bhadrapada|mrigashira|chitra|anuradha|revati,mon|wed|thu|fri,
+starting,journey,journeys,ashvini|pushya|hasta|anuradha|revati|mrigashira|punarvasu|shravana,mon|wed|thu|fri,

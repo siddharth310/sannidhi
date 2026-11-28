@@ -1,0 +1,1086 @@
+{
+ "_about": "Sannidhi Stories catalog (15 Nov 2026). One row per story. `id` = file/video id (permanent). `ref` = the id used in gods.yaml `stories:` (same story; rule: ref.replace('.story.', '-') == id). `god` = the god card it appears under. hosting base is https://pub-7169e69201284d469a006afb124536c1.r2.dev; {lang} = te | hi | en.",
+ "stories": [
+  {
+   "id": "shiva-markandeya",
+   "ref": "shiva.story.markandeya",
+   "god": "shiva",
+   "order_in_god": 3,
+   "release_order": 1,
+   "festivals": [
+    "kartika-somavaram"
+   ],
+   "title": {
+    "te": "మార్కండేయుడు — శివుణ్ణి వదలని బాలుడు",
+    "hi": "मार्कंडेय — जिसने शिव को थामे रखा",
+    "en": "Mārkaṇḍeya, the boy who held on"
+   },
+   "closing_line": {
+    "te": "ప్రేమతో పట్టుకుంటే, మనం ఎప్పుడూ ఒంటరి కాదు.",
+    "hi": "प्रेम से थाम लो, तो हम कभी अकेले नहीं।",
+    "en": "When you hold on with love, you are never alone."
+   },
+   "source": "Mārkaṇḍeya's story as told in the Liṅga and Mārkaṇḍeya Purāṇas and heard in Telugu homes in Kārtika. Softened: in the Purāṇa Śiva strikes Yama down (Kālāntaka); here Śiva sends him away with a word. Yama is gentle, never frightening.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 153,
+   "files": {
+    "script": "studio/stories/shiva-markandeya.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-markandeya/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-markandeya/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-markandeya/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-markandeya/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "shiva-ganga",
+   "ref": "shiva.story.ganga",
+   "god": "shiva",
+   "order_in_god": 2,
+   "release_order": 2,
+   "festivals": [
+    "kartika-purnima"
+   ],
+   "title": {
+    "te": "గంగావతరణం",
+    "hi": "गंगा का अवतरण",
+    "en": "Gaṅgā comes down"
+   },
+   "closing_line": {
+    "te": "ఓపిక ఉంటే, వరద కూడా అందరికీ అన్నం పెట్టే నది అవుతుంది.",
+    "hi": "धैर्य हो, तो बाढ़ भी सबको अन्न देने वाली नदी बन जाती है।",
+    "en": "Patience turns a flood into a river that feeds everyone."
+   },
+   "source": "Vālmīki Rāmāyaṇa, Bāla Kāṇḍa 42–44 (Bhagīratha brings Gaṅgā down). Bhagīratha's reason is kept from the source: peace for his ancestors, the sons of Sagara; the green fields come as Gaṅgā flows. Simplified: Brahmā's boon is folded into one line.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 150,
+   "files": {
+    "script": "studio/stories/shiva-ganga.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-ganga/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-ganga/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-ganga/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-ganga/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ayyappa-manikanta",
+   "ref": "ayyappa.story.manikanta",
+   "god": "ayyappa",
+   "order_in_god": 1,
+   "release_order": 3,
+   "festivals": [
+    "ayyappa-mandala"
+   ],
+   "title": {
+    "te": "మణికంఠుడు — గంట మెడలో ఉన్న బాలుడు",
+    "hi": "मणिकंठ — गले में घंटी वाला बालक",
+    "en": "Maṇikaṇṭha, the boy with the bell"
+   },
+   "closing_line": {
+    "te": "అందరిలో దేవుణ్ణి చూడు; ఆయన పేరుతోనే పిలువు.",
+    "hi": "सब में भगवान को देखो, और उन्हीं के नाम से पुकारो।",
+    "en": "See God in everyone, and call them by his name."
+   },
+   "source": "Popular Kerala telling of Ayyappa's childhood at Pandaḷam (Bhūtanātha Upākhyāna tradition), as told during the maṇḍala season. The tigress's-milk episode is a separate story (ayyappa-tiger-milk).",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 131,
+   "files": {
+    "script": "studio/stories/ayyappa-manikanta.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-manikanta/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-manikanta/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-manikanta/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-manikanta/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "satyanarayana-vrata-katha",
+   "ref": "satyanarayana.story.vrata-katha",
+   "god": "satyanarayana",
+   "order_in_god": 1,
+   "release_order": 4,
+   "festivals": [
+    "satyanarayana-vratam"
+   ],
+   "title": {
+    "te": "సత్యనారాయణ వ్రత కథ",
+    "hi": "सत्यनारायण व्रत कथा",
+    "en": "The Satyanārāyaṇa vrata katha"
+   },
+   "closing_line": {
+    "te": "దేవుడికి ఇచ్చిన మాట, మనకు మనం ఇచ్చుకున్న మాటే.",
+    "hi": "भगवान को दिया वचन, खुद को दिया वचन है।",
+    "en": "A promise to God is a promise to ourselves."
+   },
+   "source": "Skanda Purāṇa, Revā Khaṇḍa — Satyanārāyaṇa vrata katha (five adhyāyas), told as one story for the family. Softened: Sādhu's losses are shown as goods turning light as leaves; no shipwreck or prison on screen.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 133,
+   "files": {
+    "script": "studio/stories/satyanarayana-vrata-katha.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/satyanarayana-vrata-katha/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/satyanarayana-vrata-katha/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/satyanarayana-vrata-katha/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/satyanarayana-vrata-katha/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ayyappa-tiger-milk",
+   "ref": "ayyappa.story.tiger-milk",
+   "god": "ayyappa",
+   "order_in_god": 2,
+   "release_order": 5,
+   "festivals": [
+    "ayyappa-mandala"
+   ],
+   "title": {
+    "te": "పులి పాలు",
+    "hi": "बाघिन का दूध",
+    "en": "The tigress's milk"
+   },
+   "closing_line": {
+    "te": "ధైర్యం ఉన్న మనసే దయగల మనసు.",
+    "hi": "साहसी मन ही दयालु मन है।",
+    "en": "A brave heart is also a kind heart."
+   },
+   "source": "Popular Kerala telling of Ayyappa's childhood (Bhūtanātha Upākhyāna tradition). Told simply: the queen is unwell and the healer names the cure; the court intrigue of the longer telling is left out.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 104,
+   "files": {
+    "script": "studio/stories/ayyappa-tiger-milk.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-tiger-milk/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-tiger-milk/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-tiger-milk/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ayyappa-tiger-milk/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "subrahmanya-six-sparks",
+   "ref": "subrahmanya.story.six-sparks",
+   "god": "subrahmanya",
+   "order_in_god": 1,
+   "release_order": 6,
+   "festivals": [
+    "subrahmanya-shashthi"
+   ],
+   "title": {
+    "te": "ఆరు నిప్పురవ్వలు, ఒక ధీర బాలుడు",
+    "hi": "छह चिनगारियाँ, एक वीर बालक",
+    "en": "Six sparks, one brave boy"
+   },
+   "closing_line": {
+    "te": "ఎన్నో వరాలు, ఒకే మనసు — అదే ధైర్యం.",
+    "hi": "अनेक वरदान, एक मन — यही साहस है।",
+    "en": "Many gifts, one heart — that is what makes us brave."
+   },
+   "source": "Skanda Purāṇa and Vālmīki Rāmāyaṇa, Bāla Kāṇḍa 37 (the birth of Kārtikeya by the reed lake, cared for by the Kṛttikās).",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 105,
+   "files": {
+    "script": "studio/stories/subrahmanya-six-sparks.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-six-sparks/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-six-sparks/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-six-sparks/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-six-sparks/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "subrahmanya-pranava",
+   "ref": "subrahmanya.story.pranava",
+   "god": "subrahmanya",
+   "order_in_god": 2,
+   "release_order": 7,
+   "festivals": [
+    "subrahmanya-shashthi"
+   ],
+   "title": {
+    "te": "తండ్రికి పాఠం చెప్పిన బాలుడు",
+    "hi": "पिता को पाठ पढ़ाने वाला बालक",
+    "en": "The boy who taught his father"
+   },
+   "closing_line": {
+    "te": "తెలిసినవాడు నేర్పుతాడు; వినేవాడు ఎదుగుతాడు.",
+    "hi": "जो जानता है वह सिखाता है; जो सुनता है वह बढ़ता है।",
+    "en": "Whoever knows, teaches; whoever listens, grows."
+   },
+   "source": "Popular Tamil–Telugu telling of Swāmimalai (Swāminātha). Kept gentle: Brahmā is asked to rest and think, not punished.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 91,
+   "files": {
+    "script": "studio/stories/subrahmanya-pranava.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-pranava/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-pranava/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-pranava/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/subrahmanya-pranava/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "venkateswara-gajendra",
+   "ref": "venkateswara.story.gajendra",
+   "god": "venkateswara",
+   "order_in_god": 2,
+   "release_order": 8,
+   "festivals": [
+    "vaikuntha-ekadashi"
+   ],
+   "title": {
+    "te": "గజేంద్ర మోక్షం",
+    "hi": "गजेंद्र मोक्ष",
+    "en": "Gajendra calls out"
+   },
+   "closing_line": {
+    "te": "మనసారా పిలిస్తే, సాయం అప్పటికే దారిలో ఉంటుంది.",
+    "hi": "मन से पुकारो, तो मदद पहले ही रास्ते में होती है।",
+    "en": "When you call with your whole heart, help is already coming."
+   },
+   "source": "Bhāgavata Purāṇa 8.2–4 (Gajendra mokṣa). The crocodile's hold is shown as a tug, never a bite.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 100,
+   "files": {
+    "script": "studio/stories/venkateswara-gajendra.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-gajendra/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-gajendra/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-gajendra/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-gajendra/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "venkateswara-padmavati",
+   "ref": "venkateswara.story.padmavati",
+   "god": "venkateswara",
+   "order_in_god": 1,
+   "release_order": 9,
+   "festivals": [
+    "dhanurmasam"
+   ],
+   "title": {
+    "te": "శ్రీనివాస పద్మావతుల కళ్యాణం",
+    "hi": "श्रीनिवास और पद्मावती",
+    "en": "Śrīnivāsa and Padmāvatī"
+   },
+   "closing_line": {
+    "te": "ఇచ్చిన మాట నిలబెట్టుకో — దేవుడు కూడా నిలబెట్టుకుంటాడు.",
+    "hi": "दिया वचन निभाओ — भगवान भी निभाते हैं।",
+    "en": "Keep your word — even God keeps his."
+   },
+   "source": "Veṅkaṭācala Māhātmya (Bhaviṣyottara Purāṇa) as told at Tirumala: Śrīnivāsa, Vakuḷa Devi, Padmāvatī, Ākāśa Rāja and Kubera's loan.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 102,
+   "files": {
+    "script": "studio/stories/venkateswara-padmavati.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-padmavati/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-padmavati/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-padmavati/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/venkateswara-padmavati/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "surya-seven-horses",
+   "ref": "surya.story.seven-horses",
+   "god": "surya",
+   "order_in_god": 1,
+   "release_order": 10,
+   "festivals": [
+    "makara-sankranti"
+   ],
+   "title": {
+    "te": "ఏడు గుర్రాలు, ఏడు రోజులు",
+    "hi": "सात घोड़े, सात दिन",
+    "en": "Seven horses, seven days"
+   },
+   "closing_line": {
+    "te": "ప్రతి ఉదయం ఒక కానుక; కృతజ్ఞతతో మొదలుపెట్టు.",
+    "hi": "हर सुबह एक उपहार है; धन्यवाद से शुरू करो।",
+    "en": "Every morning is a gift; begin it with thanks."
+   },
+   "source": "Popular explanation from the Purāṇas: Sūrya's chariot of seven horses driven by Aruṇa; the seven horses as the seven days and colours is a traditional reading, told as such. Uttarāyaṇa at Sankrānti.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 103,
+   "files": {
+    "script": "studio/stories/surya-seven-horses.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-seven-horses/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-seven-horses/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-seven-horses/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-seven-horses/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "surya-aruna",
+   "ref": "surya.story.aruna",
+   "god": "surya",
+   "order_in_god": 2,
+   "release_order": 11,
+   "festivals": [
+    "ratha-saptami"
+   ],
+   "title": {
+    "te": "అరుణుడు — ఉషోదయం",
+    "hi": "अरुण — भोर की लाली",
+    "en": "Aruṇa, the dawn"
+   },
+   "closing_line": {
+    "te": "ఓపికగా ఎదురుచూస్తే, మంచి పూర్తిగా వస్తుంది.",
+    "hi": "धैर्य से राह देखो, तो अच्छा पूरा होकर आता है।",
+    "en": "Good things come whole when we wait for them."
+   },
+   "source": "Mahābhārata, Ādi Parva (Vinatā's eggs: Aruṇa and Garuḍa). Softened: in the Ādi Parva Aruṇa speaks to Vinatā in anger; here he asks her gently to wait.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 83,
+   "files": {
+    "script": "studio/stories/surya-aruna.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-aruna/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-aruna/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-aruna/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/surya-aruna/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "shiva-nilakantha",
+   "ref": "shiva.story.nilakantha",
+   "god": "shiva",
+   "order_in_god": 1,
+   "release_order": 12,
+   "festivals": [
+    "maha-shivaratri"
+   ],
+   "title": {
+    "te": "నీలకంఠుడు",
+    "hi": "नीलकंठ",
+    "en": "Nīlakaṇṭha, the blue throat"
+   },
+   "closing_line": {
+    "te": "అందరినీ కాపాడేవాళ్లే నిజమైన బలవంతులు.",
+    "hi": "जो सबकी रक्षा करे, वही सच्चा बलवान है।",
+    "en": "The strongest are the ones who protect the rest."
+   },
+   "source": "Bhāgavata Purāṇa 8.7 (samudra manthana and the hālāhala). Told gently: the poison is a dark cloud; no one is shown hurt.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 101,
+   "files": {
+    "script": "studio/stories/shiva-nilakantha.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-nilakantha/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-nilakantha/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-nilakantha/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/shiva-nilakantha/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "rama-shabari",
+   "ref": "rama.story.shabari",
+   "god": "rama",
+   "order_in_god": 1,
+   "release_order": 13,
+   "festivals": [
+    "sri-rama-navami"
+   ],
+   "title": {
+    "te": "శబరి పళ్లు",
+    "hi": "शबरी के बेर",
+    "en": "Śabari's berries"
+   },
+   "closing_line": {
+    "te": "ప్రేమ ప్రతి నైవేద్యాన్నీ తియ్యగా చేస్తుంది.",
+    "hi": "प्रेम हर भोग को मीठा बना देता है।",
+    "en": "Love makes every offering sweet."
+   },
+   "source": "Vālmīki Rāmāyaṇa, Araṇya Kāṇḍa 74 (Śabari welcomes Rāma). The tasted berries come from the popular telling (e.g. later Rāma-kathās), told as such.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 92,
+   "files": {
+    "script": "studio/stories/rama-shabari.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-shabari/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-shabari/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-shabari/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-shabari/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "rama-squirrel",
+   "ref": "rama.story.squirrel",
+   "god": "rama",
+   "order_in_god": 2,
+   "release_order": 14,
+   "festivals": [
+    "sri-rama-navami"
+   ],
+   "title": {
+    "te": "ఉడుత చారలు",
+    "hi": "गिलहरी की धारियाँ",
+    "en": "The squirrel's stripes"
+   },
+   "closing_line": {
+    "te": "సాయం చేయడానికి ఎవరూ చిన్నవాళ్లు కాదు.",
+    "hi": "मदद करने के लिए कोई छोटा नहीं।",
+    "en": "No one is too small to help."
+   },
+   "source": "Popular telling (not in Vālmīki's text), heard across South India, of the squirrel that helped build Rāma's bridge.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 91,
+   "files": {
+    "script": "studio/stories/rama-squirrel.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-squirrel/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-squirrel/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-squirrel/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/rama-squirrel/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "hanuman-sun",
+   "ref": "hanuman.story.sun",
+   "god": "hanuman",
+   "order_in_god": 1,
+   "release_order": 15,
+   "festivals": [
+    "hanumat-jayanti"
+   ],
+   "title": {
+    "te": "బాల ఆంజనేయుడు, సూర్యుడు",
+    "hi": "बाल हनुमान और सूर्य",
+    "en": "Baby Hanumān and the sun"
+   },
+   "closing_line": {
+    "te": "నీ బలం ఎప్పుడూ నీలోనే ఉంటుంది; గుర్తుంచుకో.",
+    "hi": "तुम्हारी शक्ति हमेशा तुम्हारे भीतर है; याद रखो।",
+    "en": "Your strength is always inside you; remember it."
+   },
+   "source": "Vālmīki Rāmāyaṇa, Kiṣkindhā Kāṇḍa 66 (Jāmbavān recalls Hanumān's childhood). Told gently: Indra's vajra touches his chin and he drifts down; nothing is shown striking.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 95,
+   "files": {
+    "script": "studio/stories/hanuman-sun.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sun/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sun/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sun/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sun/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "hanuman-sanjivani",
+   "ref": "hanuman.story.sanjivani",
+   "god": "hanuman",
+   "order_in_god": 2,
+   "release_order": 16,
+   "festivals": [
+    "hanumat-jayanti"
+   ],
+   "title": {
+    "te": "సంజీవని పర్వతం",
+    "hi": "संजीवनी पर्वत",
+    "en": "The Sañjīvanī mountain"
+   },
+   "closing_line": {
+    "te": "ఎవరికైనా నీ సాయం అవసరమైతే, నీ దగ్గర ఉన్నదంతా ఇవ్వు.",
+    "hi": "जब किसी को तुम्हारी ज़रूरत हो, जितना हो सके सब दे दो।",
+    "en": "When someone needs you, give everything you can."
+   },
+   "source": "Vālmīki Rāmāyaṇa, Yuddha Kāṇḍa 74 (Hanumān brings the herb mountain). No battle is shown; Lakṣmaṇa is resting very still.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 92,
+   "files": {
+    "script": "studio/stories/hanuman-sanjivani.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sanjivani/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sanjivani/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sanjivani/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/hanuman-sanjivani/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "parvati-tapas",
+   "ref": "parvati.story.tapas",
+   "god": "parvati",
+   "order_in_god": 1,
+   "release_order": 17,
+   "festivals": [
+    "mangala-gauri-vratam",
+    "atla-taddi"
+   ],
+   "title": {
+    "te": "పార్వతీ తపస్సు",
+    "hi": "पार्वती का तप",
+    "en": "Pārvatī's tapas"
+   },
+   "closing_line": {
+    "te": "నిలకడైన మనసు, తను నిజంగా ప్రేమించిన దాన్ని చేరుకుంటుంది.",
+    "hi": "अडिग मन, जिसे सच में चाहे, उसे पा लेता है।",
+    "en": "A steady heart can reach anything it truly loves."
+   },
+   "source": "Śiva Purāṇa, Rudra Saṃhitā (Pārvatī Khaṇḍa) and Kālidāsa's Kumārasambhavam, canto 5 (the young ascetic tests her).",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 92,
+   "files": {
+    "script": "studio/stories/parvati-tapas.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-tapas/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-tapas/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-tapas/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-tapas/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "parvati-annapurna",
+   "ref": "parvati.story.annapurna",
+   "god": "parvati",
+   "order_in_god": 2,
+   "release_order": 18,
+   "festivals": [
+    "mangala-gauri-vratam"
+   ],
+   "title": {
+    "te": "అన్నపూర్ణ",
+    "hi": "अन्नपूर्णा",
+    "en": "Annapūrṇā, the one who feeds"
+   },
+   "closing_line": {
+    "te": "ఇతరులకు అన్నం పెట్టేవాళ్లు దేవుని పని చేస్తున్నారు.",
+    "hi": "जो दूसरों को अन्न देता है, वह भगवान का काम करता है।",
+    "en": "Whoever feeds another is doing God's work."
+   },
+   "source": "Popular telling of Kāśī (Annapūrṇā Māhātmya tradition); not a single purāṇic text.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 90,
+   "files": {
+    "script": "studio/stories/parvati-annapurna.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-annapurna/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-annapurna/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-annapurna/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/parvati-annapurna/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "lakshmi-charumati",
+   "ref": "lakshmi.story.charumati",
+   "god": "lakshmi",
+   "order_in_god": 1,
+   "release_order": 19,
+   "festivals": [
+    "varalakshmi-vratam"
+   ],
+   "title": {
+    "te": "చారుమతి కల",
+    "hi": "चारुमति का सपना",
+    "en": "Chārumati's dream"
+   },
+   "closing_line": {
+    "te": "పంచుకున్నప్పుడే సౌభాగ్యం పెరుగుతుంది.",
+    "hi": "बाँटने से ही सौभाग्य बढ़ता है।",
+    "en": "Well-being grows when it is shared."
+   },
+   "source": "Varalakṣmī vrata katha (Skanda Purāṇa, as printed in Telugu vratakalpams).",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 84,
+   "files": {
+    "script": "studio/stories/lakshmi-charumati.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-charumati/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-charumati/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-charumati/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-charumati/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "krishna-govardhana",
+   "ref": "krishna.story.govardhana",
+   "god": "krishna",
+   "order_in_god": 1,
+   "release_order": 20,
+   "festivals": [
+    "krishnashtami"
+   ],
+   "title": {
+    "te": "గోవర్ధన గిరి",
+    "hi": "गोवर्धन पर्वत",
+    "en": "The mountain umbrella"
+   },
+   "closing_line": {
+    "te": "అన్నం పెట్టేవాళ్లకు కృతజ్ఞత చెప్పు; పక్కనున్నవాళ్లను కాపాడు.",
+    "hi": "जो अन्न दे उसका धन्यवाद करो; पास वालों की रक्षा करो।",
+    "en": "Thank those who feed you, and protect those beside you."
+   },
+   "source": "Bhāgavata Purāṇa 10.24–25 (Krishna lifts Govardhana). The storm is shown as dark clouds and rain; no frightening sounds.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 90,
+   "files": {
+    "script": "studio/stories/krishna-govardhana.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-govardhana/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-govardhana/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-govardhana/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-govardhana/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "krishna-sudama",
+   "ref": "krishna.story.sudama",
+   "god": "krishna",
+   "order_in_god": 2,
+   "release_order": 21,
+   "festivals": [
+    "krishnashtami"
+   ],
+   "title": {
+    "te": "సుదాముని అటుకులు",
+    "hi": "सुदामा के चावल",
+    "en": "Sudāma's handful"
+   },
+   "closing_line": {
+    "te": "నిజమైన స్నేహితుడు నీ చేతులు కాదు, నీ మనసు చూస్తాడు.",
+    "hi": "सच्चा मित्र तुम्हारे हाथ नहीं, तुम्हारा मन देखता है।",
+    "en": "A true friend sees your heart, not your hands."
+   },
+   "source": "Bhāgavata Purāṇa 10.80–81 (Sudāma visits Krishna at Dvārakā).",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 100,
+   "files": {
+    "script": "studio/stories/krishna-sudama.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-sudama/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-sudama/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-sudama/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/krishna-sudama/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ganesha-head",
+   "ref": "ganesha.story.head",
+   "god": "ganesha",
+   "order_in_god": 1,
+   "release_order": 22,
+   "festivals": [
+    "vinayaka-chavithi"
+   ],
+   "title": {
+    "te": "గణపయ్యకు ఏనుగు తల ఎలా వచ్చింది",
+    "hi": "गणपति को हाथी का सिर कैसे मिला",
+    "en": "How Gaṇapayya got his elephant head"
+   },
+   "closing_line": {
+    "te": "ప్రేమతో నిలబెట్టుకున్న మాటే మొదటి పూజ.",
+    "hi": "प्रेम से निभाया वचन ही पहली पूजा है।",
+    "en": "A promise kept with love is the first puja."
+   },
+   "source": "Śiva Purāṇa, Rudra Saṃhitā (Kumāra Khaṇḍa), as told for Vināyaka Chavithi. The boy's fall is told by the narrator as the lamp dims, never shown.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 96,
+   "files": {
+    "script": "studio/stories/ganesha-head.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-head/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-head/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-head/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-head/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ganesha-race",
+   "ref": "ganesha.story.race",
+   "god": "ganesha",
+   "order_in_god": 2,
+   "release_order": 23,
+   "festivals": [
+    "vinayaka-chavithi"
+   ],
+   "title": {
+    "te": "లోకం చుట్టూ పరుగు",
+    "hi": "दुनिया की परिक्रमा",
+    "en": "The race around the world"
+   },
+   "closing_line": {
+    "te": "లోకమంతా నీ పక్కనే ఉంది: అమ్మా, నాన్న.",
+    "hi": "पूरी दुनिया तुम्हारे पास ही है: माँ और पिता।",
+    "en": "The whole world is right beside you: Amma and Nanna."
+   },
+   "source": "Vināyaka vratakalpam (Telugu): the contest for gaṇādhipatyam — Kumārasvāmi on his peacock, Gaṇapati walking around his parents with the Nārāyaṇa mantra.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 105,
+   "files": {
+    "script": "studio/stories/ganesha-race.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-race/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-race/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-race/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-race/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ganesha-moon",
+   "ref": "ganesha.story.moon",
+   "god": "ganesha",
+   "order_in_god": 3,
+   "release_order": 24,
+   "festivals": [
+    "vinayaka-chavithi"
+   ],
+   "title": {
+    "te": "గణపయ్య, చందమామ",
+    "hi": "गणपति और चंदामामा",
+    "en": "Gaṇapayya and Chandamāma"
+   },
+   "closing_line": {
+    "te": "పడితే నవ్వితే మన వెలుగు తగ్గుతుంది; క్షమాపణ దాన్ని మళ్లీ వెలిగిస్తుంది.",
+    "hi": "किसी के गिरने पर हँसना हमारी रोशनी कम करता है; माफ़ी उसे फिर जगमगा देती है।",
+    "en": "Laughing at a fall dims our light; a sorry makes it shine again."
+   },
+   "source": "Vināyaka vratakalpam (Telugu): why we do not look at the moon on Chavithi. Softened: in the vratakalpam his tummy bursts; here the undrallu just tumble out. Pārvatī's words stay, and the forgiveness is shown in full.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 98,
+   "files": {
+    "script": "studio/stories/ganesha-moon.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-moon/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-moon/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-moon/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-moon/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ganesha-syamantaka",
+   "ref": "ganesha.story.syamantaka",
+   "god": "ganesha",
+   "order_in_god": 6,
+   "release_order": 25,
+   "festivals": [
+    "vinayaka-chavithi"
+   ],
+   "title": {
+    "te": "శ్యమంతకమణి కథ",
+    "hi": "स्यमंतक मणि की कथा",
+    "en": "The Śyamantaka jewel"
+   },
+   "closing_line": {
+    "te": "తప్పుడు మాట మసకబారుతుంది; నిజం నిలుస్తుంది.",
+    "hi": "झूठी बात फीकी पड़ती है; सच टिका रहता है।",
+    "en": "A false word fades; the truth stands."
+   },
+   "source": "Vināyaka vratakalpam (Telugu) — the katha heard after the moon story on Chavithi; Bhāgavata Purāṇa 10.56–57. Prasena's end is told, not shown; the wrestling is shown as a friendly test of strength.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 94,
+   "files": {
+    "script": "studio/stories/ganesha-syamantaka.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-syamantaka/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-syamantaka/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-syamantaka/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-syamantaka/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ganesha-kubera",
+   "ref": "ganesha.story.kubera",
+   "god": "ganesha",
+   "order_in_god": 4,
+   "release_order": 26,
+   "festivals": [
+    "vinayaka-chavithi"
+   ],
+   "title": {
+    "te": "కుబేరుడి విందు",
+    "hi": "कुबेर का भोज",
+    "en": "Kubera's feast"
+   },
+   "closing_line": {
+    "te": "ప్రేమతో ఇచ్చిన కొంచెమే దేవుడికి విందు.",
+    "hi": "प्रेम से दिया थोड़ा भी भगवान के लिए भोज है।",
+    "en": "A little, given with love, is a feast for God."
+   },
+   "source": "Popular oral telling in Telugu and Kannada homes (not from a purāṇa), approved for Sannidhi.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 81,
+   "files": {
+    "script": "studio/stories/ganesha-kubera.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-kubera/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-kubera/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-kubera/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-kubera/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "ganesha-ekadanta",
+   "ref": "ganesha.story.ekadanta",
+   "god": "ganesha",
+   "order_in_god": 5,
+   "release_order": 27,
+   "festivals": [
+    "vinayaka-chavithi"
+   ],
+   "title": {
+    "te": "ఏకదంతుడు — మహాభారతం రాసినవాడు",
+    "hi": "एकदंत — महाभारत के लेखक",
+    "en": "Ekadanta: the one who wrote the Mahābhārata"
+   },
+   "closing_line": {
+    "te": "మొదలుపెట్టింది పూర్తి చెయ్; నేర్చుకున్నది అర్థం చేసుకో.",
+    "hi": "जो शुरू करो, पूरा करो; जो सीखो, समझो।",
+    "en": "Finish what you start, and understand what you learn."
+   },
+   "source": "Mahābhārata, Ādi Parva (Gaṇeśa as Vyāsa's scribe). The broken tusk used as a pen comes from the popular telling, not the Ādi Parva text.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 87,
+   "files": {
+    "script": "studio/stories/ganesha-ekadanta.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-ekadanta/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-ekadanta/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-ekadanta/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/ganesha-ekadanta/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "durga-mahishasura",
+   "ref": "durga.story.mahishasura",
+   "god": "durga",
+   "order_in_god": 1,
+   "release_order": 28,
+   "festivals": [
+    "navaratri-dasara"
+   ],
+   "title": {
+    "te": "దుర్గమ్మ, మహిషాసురుడు",
+    "hi": "दुर्गा और महिषासुर",
+    "en": "Durgā and the buffalo king"
+   },
+   "closing_line": {
+    "te": "మంచి అంతా కలిస్తే, ఏ గర్వమూ నిలవదు.",
+    "hi": "जब अच्छाई साथ आती है, कोई घमंड नहीं टिकता।",
+    "en": "When good comes together, no pride can stand against it."
+   },
+   "source": "Devī Māhātmya (Mārkaṇḍeya Purāṇa), told gently: the nine days are shown as light against a shadow; no fighting or wounds on screen.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 97,
+   "files": {
+    "script": "studio/stories/durga-mahishasura.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-mahishasura/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-mahishasura/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-mahishasura/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-mahishasura/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "durga-shami",
+   "ref": "durga.story.shami",
+   "god": "durga",
+   "order_in_god": 2,
+   "release_order": 29,
+   "festivals": [
+    "navaratri-dasara"
+   ],
+   "title": {
+    "te": "జమ్మిచెట్టు రహస్యం",
+    "hi": "शमी वृक्ष का रहस्य",
+    "en": "The śamī tree's secret"
+   },
+   "closing_line": {
+    "te": "జాగ్రత్తగా నమ్మి ఉంచినది భద్రంగా ఉంటుంది.",
+    "hi": "जो भरोसे से सँभालकर रखा जाए, वह सुरक्षित रहता है।",
+    "en": "What we trust with care is kept safe."
+   },
+   "source": "Mahābhārata, Virāṭa Parva (the Pāṇḍavas hide their weapons in the śamī tree) and the Dasarā jammi custom of Telugu homes.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 86,
+   "files": {
+    "script": "studio/stories/durga-shami.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-shami/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-shami/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-shami/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/durga-shami/thumb.webp"
+   },
+   "status": "ready to render"
+  },
+  {
+   "id": "lakshmi-kanakadhara",
+   "ref": "lakshmi.story.kanakadhara",
+   "god": "lakshmi",
+   "order_in_god": 2,
+   "release_order": 30,
+   "festivals": [
+    "deepavali-lakshmi-puja"
+   ],
+   "title": {
+    "te": "బంగారు ఉసిరికాయలు",
+    "hi": "सोने के आँवले",
+    "en": "The golden amlas"
+   },
+   "closing_line": {
+    "te": "ప్రేమతో ఇచ్చిన చిన్న కానుక బంగారంలా మెరుస్తుంది.",
+    "hi": "प्रेम से दिया छोटा उपहार सोने-सा चमकता है।",
+    "en": "A small gift, given with love, can shine like gold."
+   },
+   "source": "From the life of Ādi Śaṅkara (Śaṅkara Digvijaya, popular telling): the Kanakadhārā stotram and the shower of golden amlas.",
+   "languages": [
+    "te",
+    "hi",
+    "en"
+   ],
+   "beats": 9,
+   "length_te_s": 87,
+   "files": {
+    "script": "studio/stories/lakshmi-kanakadhara.story.json",
+    "video": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-kanakadhara/{lang}.mp4",
+    "read_pages": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-kanakadhara/read/",
+    "narration": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-kanakadhara/read/{lang}/",
+    "thumbnail": "https://pub-7169e69201284d469a006afb124536c1.r2.dev/stories/lakshmi-kanakadhara/thumb.webp"
+   },
+   "status": "ready to render"
+  }
+ ]
+}

@@ -24,6 +24,8 @@ import app.sannidhi.SannidhiApplication
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.UUID
@@ -32,6 +34,8 @@ import java.util.UUID
  * One player for Sankalpam. Counting happens here so it continues with the screen locked.
  * A recitation that does not reach its end is never added.
  */
+data class NowPlaying(val sankalpamId: String, val title: String, val playing: Boolean)
+
 object Playback {
     private var host: PracticePlaybackService? = null
     private var player: ExoPlayer? = null
@@ -50,6 +54,11 @@ object Playback {
     private var pending: (() -> Unit)? = null
     var speed: Float = 1f
         private set
+    private var titleShown = ""
+    private val nowPlaying = MutableStateFlow<NowPlaying?>(null)
+    val now: StateFlow<NowPlaying?> = nowPlaying
+
+    fun preparedFor(id: String): Boolean = sankalpamId == id && player?.currentMediaItem != null
 
     fun attach(service: PracticePlaybackService, exo: ExoPlayer) {
         host = service
@@ -58,6 +67,10 @@ object Playback {
         exo.addListener(object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 if (mantra && reason == Player.MEDIA_ITEM_TRANSITION_REASON_REPEAT) finishedRepetition()
+            }
+
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                publish(isPlaying)
             }
 
             override fun onPlaybackStateChanged(playbackState: Int) {
@@ -101,6 +114,7 @@ object Playback {
         }
         mantra = looping
         sankalpamId = forSankalpam
+        titleShown = title
         today = date
         textSaved = false
         sessionId = null
@@ -110,6 +124,7 @@ object Playback {
         exo.setMediaItem(item(file, title, countLine))
         exo.prepare()
         exo.pause()
+        publish(false)
     }
 
     fun retitle(title: String, countLine: String) {
@@ -129,10 +144,12 @@ object Playback {
         if (!requestFocus(context)) return
         textSaved = false
         exo.play()
+        publish(true)
     }
 
     fun pause() {
         player?.pause()
+        publish(false)
     }
 
     fun setSpeed(value: Float) {
@@ -142,11 +159,23 @@ object Playback {
 
     /** Leave the player. Finished counts stay; the one in progress is dropped. */
     fun stop() {
+        sankalpamId = ""
+        titleShown = ""
+        nowPlaying.value = null
         player?.pause()
         player?.seekTo(0)
         abandonFocus()
         sessionId = null
         sessionCount = 0
+    }
+
+    private fun publish(playing: Boolean) {
+        val id = sankalpamId
+        if (id.isBlank()) {
+            nowPlaying.value = null
+            return
+        }
+        nowPlaying.value = NowPlaying(id, titleShown, playing)
     }
 
     private fun finishedRepetition() {

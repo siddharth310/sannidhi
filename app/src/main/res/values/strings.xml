@@ -9,6 +9,7 @@
     <string name="good_night">Good night</string>
     <string name="today">Today</string>
     <string name="in_n_days">In %1$d days</string>
+    <string name="in_one_day">In 1 day</string>
     <string name="start_puja">Start the puja</string>
     <string name="prepare_puja">Prepare the puja</string>
     <string name="begin_sankalpam">Begin a sankalpam ›</string>
@@ -16,15 +17,45 @@
     <string name="module_calendar">Calendar</string>
     <string name="module_sankalpam">Sankalpam</string>
     <string name="module_stories">Stories</string>
+    <string name="module_shloka">Shloka</string>
     <string name="module_puja_en">Puja</string>
     <string name="module_calendar_en">Calendar</string>
     <string name="module_sankalpam_en">Sankalpam</string>
     <string name="module_stories_en">Stories</string>
+    <string name="module_shloka_en">Shloka</string>
     <string name="module_puja_script">pūjā</string>
     <string name="module_calendar_script">pañcāṅgam</string>
     <string name="module_sankalpam_script">saṅkalpam</string>
     <string name="module_stories_script">kathā</string>
+    <string name="module_shloka_script">ślokam</string>
+    <string name="stories_ages">Stories of the gods · Read or watch, for every age</string>
+    <string name="festivals_heading">Festivals</string>
+    <string name="chant_heading">Chant</string>
+    <string name="stories_heading">Stories</string>
+    <string name="listen_heading">Listen</string>
+    <string name="chant_count">count</string>
+    <string name="chant_reading">one reading</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="prepare_word">Prepare</string>
+    <string name="day_n_of_m">Day %1$d of %2$d</string>
+    <string name="why_this_day">Why this day</string>
+    <string name="setup_heading">Setup</string>
+    <string name="samagri_heading">What to keep ready</string>
+    <string name="share_list">Share list</string>
+    <string name="send_wishes">Send wishes</string>
+    <string name="start_guided_puja">Start guided puja</string>
+    <string name="after_the_puja">After the puja</string>
+    <string name="in_other_homes">In other homes</string>
+    <string name="naivedyam_heading">Naivedyam</string>
+    <string name="open_story">Open the story</string>
+    <string name="film_not_ready">This film is not in the app yet.</string>
+    <string name="shloka_empty">Ślokas for this language are coming in the next update.</string>
     <string name="choose_a_god">Choose a god</string>
+    
+    
+    
+    
+    
     <string name="lang_te" translatable="false">తెలుగు</string>
     <string name="lang_hi" translatable="false">हिन्दी</string>
     <string name="lang_en" translatable="false">English</string>
@@ -46,6 +77,11 @@
     <string name="onboarding_language_hint">You can change this any time.</string>
     <string name="optional_mark">(optional)</string>
     <string name="finish_action">Finish</string>
+    
+    
+    
+    
+    
     <string name="continue_action">Continue</string>
     <string name="skip">Skip</string>
     <string name="search_city">Search a city</string>
@@ -112,6 +148,16 @@
     <string name="god_pujas">%1$s · %2$d pujas</string>
     <string name="god_stories_one">%1$s · %2$d story</string>
     <string name="god_stories">%1$s · %2$d stories</string>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <string name="guided_previous">‹ Previous</string>
     <string name="guided_next">Next ›</string>
     <string name="hands_free">Hands-free</string>
@@ -119,6 +165,11 @@
     <string name="play_step">Play step %1$d</string>
     <string name="guided_back">Back</string>
     <string name="step_notification">Step %1$d of %2$d · %3$s</string>
+    
+    
+    
+    
+    
     <string name="close">Close</string>
     <string name="view_telugu" translatable="false">తెలుగు</string>
     <string name="view_devanagari" translatable="false">संस्कृतम्</string>
@@ -133,6 +184,8 @@
     <string name="save_as_my_rashi">Save as my rāśi</string>
     <string name="chant_linked">Chant %1$s ›</string>
     <string name="ugadi_update">Dates for the next year arrive with the Ugadi update.</string>
+    <string name="calendar_year_coming">Calendar for this year is coming in the next update.</string>
+    <string name="calendar_needs_city">Pick your city to see the calendar.</string>
     <string name="moon_percent">moon %1$d%%</string>
     <string name="section_special">Special</string>
     <string name="section_families">What families do</string>
@@ -163,6 +216,9 @@
     <string name="so_far_label">so far</string>
     <string name="tap_the_circle">Tap anywhere on the circle</string>
     <string name="finish_and_save">Finish and save</string>
+    
+    
+    
     <string name="of_target">of %1$s</string>
     <string name="day_of_days">day %1$d of %2$d</string>
     <string name="done_reading">Done</string>
@@ -178,6 +234,18 @@
     <string name="my_sadhana">My sādhana</string>
     <string name="open_sadhana">Open ›</string>
     <string name="sadhana_and_more">%1$s and %2$d more</string>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <string name="start_over">Start over</string>
     <string name="start_over_title">Start over?</string>
     <string name="start_over_body">The taps on this screen will be set aside.</string>
@@ -193,6 +261,14 @@
     <string name="chant_offered">%1$s offered</string>
     <string name="chant_of">%1$d of %2$d</string>
     <string name="chant_meaning">Meaning</string>
+    
+    
+    
+    
+    
+    
+    
+    
     <string name="hand_count">Count</string>
     <string name="hand_date">Date</string>
     <string name="hand_too_old">You can add a count from the last 7 days.</string>
@@ -216,6 +292,9 @@
     <string name="read_to_me">Read to me</string>
     <string name="story_music">Music</string>
     <string name="more_stories_of">More stories of %1$s</string>
+    
+    
+    
     <string name="tap_picture">Tap the picture</string>
     <string name="previous_beat">Previous</string>
     <string name="next_beat">Next</string>
@@ -266,6 +345,25 @@
     <string name="good_to_begin">Good time to begin</string>
     <string name="good_time_today">Good time today</string>
     <string name="evening_lamp">Evening lamp</string>
+    <string name="good_now">Good time now · till %1$s</string>
+    <string name="good_next">Next good time · %1$s</string>
+    <string name="good_over">Good times today are over · tomorrow from %1$s</string>
+    <string name="good_over_quiet">Good times today are over</string>
+    <string name="rahu_kalam">Rāhu kālam · %1$s</string>
+    <string name="varjyam_time">Varjyam · %1$s</string>
+    <string name="rahu_note">Traditionally kept for settled work. Start journeys before or after.</string>
+    <string name="varjyam_note">Some families begin new things outside this time.</string>
+    <string name="ribbon_legend">Lit · good times · Grey · kept aside</string>
+    <string name="ribbon_noon">12</string>
+    <string name="full_day">Full day ›</string>
+    <string name="name_brahma">Brahma muhūrtam</string>
+    <string name="name_abhijit">Abhijit muhūrtam</string>
+    <string name="name_amrita">Amṛta kālam</string>
+    <string name="name_sandhya">Sandhyā</string>
+    <string name="why_brahma">Before sunrise, the quieter part of the night.</string>
+    <string name="why_abhijit">A steady time in the middle of the day.</string>
+    <string name="why_amrita">A clear stretch while this star is on.</string>
+    <string name="why_sandhya">The lamp time around sunset.</string>
     <string name="pick_city_good_times">Pick your city to see today\'s good times</string>
     <string name="good_time_for_puja">Good time for this puja today</string>
     <string name="good_for_you">Good for you</string>
@@ -281,6 +379,11 @@
     <string name="leave_without_saving">Leave without saving</string>
     <string name="date_has_passed">Choose a date that has passed</string>
     <string name="enter_birth_time">Enter the time of birth, even if it is approximate</string>
+    <string name="time_unknown">I don\'t know the time</string>
+    <string name="star_without_time">Without a time, this is the most likely star</string>
+    <string name="second_possible_star">It may also be %1$s</string>
+    <string name="date_too_early">Choose a date from 1900 onwards</string>
+    <string name="could_not_read_star">This date could not be read. Try another day.</string>
     <string name="choose_birth_place">Choose the town or city of birth</string>
     <string name="pada_label">pada %1$d</string>
     <string name="tab_japam">My japam</string>
@@ -314,6 +417,7 @@
     <string name="reason_help">Only you see this, on this phone.</string>
     <string name="start_action">Start</string>
     <string name="continue_step">Continue</string>
+    
     <string name="choose_chant_error">Choose what you will chant</string>
     <string name="goal_zero_error">Enter a goal above zero</string>
     <string name="about_action">About</string>
@@ -355,6 +459,21 @@
     <string name="continue_katha_part">Continue · part %1$d of %2$d</string>
     <string name="back_to_the_puja">Back to the puja</string>
     <string name="show_story_search">Show story search</string>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <string name="about">About</string>
     <string name="licences">Licences</string>
     <string name="privacy">Privacy</string>
@@ -364,4 +483,175 @@
     <string name="font_licences">Cormorant Garamond, Inter, Noto Serif Telugu and Noto Serif Devanagari are used under the SIL Open Font License.</string>
     <string name="library_licences">Open-source libraries: AndroidX, Jetpack Compose, Material 3, Navigation, Kotlin serialization, DataStore, Room, coroutines and Media3. Each keeps its own licence.</string>
     <string name="policy_in_english">The policy text below is the English draft. A translation will be added when it is reviewed.</string>
+
+    <string name="cal_find_good">Find a good day</string>
+    <string name="cal_my_family">My family</string>
+    <string name="gd_title">Find a good day</string>
+    <string name="gd_for_whom">For whom</string>
+    <string name="gd_me">Me</string>
+    <string name="gd_days_30">Next 30 days</string>
+    <string name="gd_days_60">Next 60 days</string>
+    <string name="gd_show">Show good days</string>
+    <string name="gd_more">Show more</string>
+    <string name="gd_why">Why this day</string>
+    <string name="gd_add_calendar">Add to phone calendar</string>
+    <string name="gd_need_star">Add a birth star to rank the day for you</string>
+    <string name="gd_none">No matching day in this window yet</string>
+    <string name="gd_draft">draft</string>
+    <string name="gd_special">This date is already kept for the purpose</string>
+    <string name="gd_weekday">A weekday often chosen for this</string>
+    <string name="cat_vehicles">Vehicles</string>
+    <string name="cat_gold">Gold, silver, jewellery</string>
+    <string name="cat_home">Home and electronics</string>
+    <string name="cat_starting">Starting things</string>
+    <string name="item_bicycle">Bicycle</string>
+    <string name="item_bike">Bike</string>
+    <string name="item_scooter">Scooter</string>
+    <string name="item_car">Car</string>
+    <string name="item_tractor">Tractor</string>
+    <string name="item_gold">Gold</string>
+    <string name="item_silver">Silver</string>
+    <string name="item_jewellery">Jewellery</string>
+    <string name="item_home">Home</string>
+    <string name="item_electronics">Electronics</string>
+    <string name="item_course">A course</string>
+    <string name="item_exams">Exams</string>
+    <string name="item_job">A job</string>
+    <string name="item_business">A business</string>
+    <string name="item_journey">A journey</string>
+    <string name="fam_title">My family</string>
+    <string name="fam_add">Add a person</string>
+    <string name="fam_save">Save</string>
+    <string name="fam_name">Name</string>
+    <string name="fam_date">Date</string>
+    <string name="fam_empty">People you add stay on this phone</string>
+    <string name="fam_by_date">By date</string>
+    <string name="fam_by_star">By star</string>
+    <string name="kind_birthday">Birthday</string>
+    <string name="kind_wedding">Wedding anniversary</string>
+    <string name="kind_remembrance">Remembrance</string>
+    <string name="kind_other">Another day</string>
+    <string name="rel_amma">Amma</string>
+    <string name="rel_nanna">Nanna</string>
+    <string name="rel_wife">Wife</string>
+    <string name="rel_husband">Husband</string>
+    <string name="rel_son">Son</string>
+    <string name="rel_daughter">Daughter</string>
+    <string name="rel_brother">Brother</string>
+    <string name="rel_sister">Sister</string>
+    <string name="rel_grandmother">Grandmother</string>
+    <string name="rel_grandfather">Grandfather</string>
+    <string name="rel_friend">Friend</string>
+    <string name="rel_other">Someone else</string>
+    <string name="remind_three">3 days before and on the day</string>
+    <string name="remind_week">A week before</string>
+    <string name="remind_day">The day before</string>
+    <string name="remind_on">On the day</string>
+    <string name="sk_for_me">For me</string>
+    <string name="sk_for_me_line">Your own japam, your pace</string>
+    <string name="sk_with_others">With others</string>
+    <string name="sk_with_others_line">Chant together toward one goal</string>
+    <string name="sk_have_code">Have a code</string>
+    <string name="sk_completed">Completed</string>
+    <string name="sk_group_name">Group name</string>
+    <string name="sk_your_name">Your name</string>
+    <string name="sk_code_only">Code only</string>
+    <string name="sk_open">Open</string>
+    <string name="sk_create">Begin together</string>
+    <string name="sk_join">Join</string>
+    <string name="sk_code_bad">This code doesn\'t match. Check and try again.</string>
+    <string name="sk_code_hint">Anyone with this code can join</string>
+    <string name="sk_copy">Copy</string>
+    <string name="sk_share">Share on WhatsApp</string>
+    <string name="sk_chant_now">Chant now</string>
+    <string name="sk_you">You · %1$d so far</string>
+    <string name="sk_day_of">Day %1$d of %2$d</string>
+    <string name="sk_recovery">Recovery code</string>
+    <string name="sk_recovery_note">This confirms groups already on this phone. A second phone needs a later step.</string>
+    <string name="sk_name_bad">Use a group name of 3 to 40 letters, without numbers or links</string>
+    <string name="share_wishes">Send wishes</string>
+    <string name="home_namaskaram">Namaskāram</string>
+    <string name="home_next_puja">Next puja</string>
+    <string name="home_prepare_go">Prepare ›</string>
+    <string name="home_puja_sub">Puja, step by step</string>
+    <string name="home_cal_sub">Calendar and good times</string>
+    <string name="home_sank_sub">Japa, counted together</string>
+    <string name="home_katha_sub">Tholu shadow puppets</string>
+    <string name="home_katha_live">Stories of many gods</string>
+    <string name="home_shloka_title">Shloka for today</string>
+    <string name="home_shloka_sub">A reading to listen to</string>
+    <string name="home_family_title">Kuṭumbam</string>
+    <string name="home_family_sub">One family, many days</string>
+    <string name="home_family_live">%1$s · %2$d occasions</string>
+    <string name="home_family_count">%1$d occasions</string>
+    <string name="home_buy_title">Buy something important</string>
+    <string name="home_buy_sub">Find a good day for your star</string>
+    <string name="home_shop_title">Puja shopping</string>
+    <string name="home_shop_sub">%1$s · %2$d items</string>
+    <string name="home_sadhana_count">Today · %1$d saṅkalpam kept</string>
+    <string name="home_lamp">Lamp, next puja</string>
+    <string name="kut_title">Kuṭumbam</string>
+    <string name="kut_sub">Family days, kept by tithi</string>
+    <string name="kut_add">+ Add someone</string>
+    <string name="kut_note">Saved on this phone only. Birth details stay here.</string>
+    <string name="kut_days_one">%1$d day</string>
+    <string name="kut_days_many">%1$d days</string>
+    <string name="kut_no_days">No days yet</string>
+    <string name="kut_days">Days</string>
+    <string name="kut_add_occ">+ Add an occasion</string>
+    <string name="kut_add_first">No days yet. Add the first one below.</string>
+    <string name="kut_birth_add">Add birth details ›</string>
+    <string name="kut_birth_edit">Edit birth details ›</string>
+    <string name="kut_birth_missing">Birth details not added</string>
+    <string name="kut_need_time">Add the time of birth to see the star</string>
+    <string name="kut_star_line">%1$s · pāda %2$d · %3$s rāśi · %4$s</string>
+    <string name="kut_verify">verify</string>
+    <string name="kut_too_early">Use a date from 1900 onwards</string>
+    <string name="kut_future">Use a date up to today</string>
+    <string name="kut_change_place">Change place</string>
+    <string name="kut_place">Place of birth</string>
+    <string name="kut_time">Time of birth</string>
+    <string name="kut_date">Date of birth</string>
+    <string name="kut_dont_know">I don\'t know the time</string>
+    <string name="kut_birth_title">Birth details</string>
+    <string name="kut_birth_hint">Used only to work out the star and tithi. Stays on this phone.</string>
+    <string name="kut_who">Step %1$d of 2 · Who are they?</string>
+    <string name="kut_age_step">Step %1$d of 2 · How old?</string>
+    <string name="kut_occ_1">Step 1 of 3 · What is it?</string>
+    <string name="kut_occ_2">Step 2 of 3 · Date and time</string>
+    <string name="kut_occ_3">Step 3 of 3 · Reminders</string>
+    <string name="kut_add_title">Add someone</string>
+    <string name="kut_occ_title">Add an occasion</string>
+    <string name="kut_relation">Relationship</string>
+    <string name="kut_name_optional">Name (optional)</string>
+    <string name="kut_name_hint">Leave empty to show just the relation</string>
+    <string name="kut_age">Age</string>
+    <string name="kut_age_hint">Sets the character on the card. You can change it later.</string>
+    <string name="kut_child">Child</string>
+    <string name="kut_adult">Adult</string>
+    <string name="kut_elder">Elder</string>
+    <string name="kut_person_saved">Person saved</string>
+    <string name="kut_occ_saved">Occasion saved</string>
+    <string name="kut_birth_done">Birth details saved</string>
+    <string name="kut_done">Done</string>
+    <string name="kut_next">Next</string>
+    <string name="kut_cancel">Cancel</string>
+    <string name="kut_tithi">Tithi</string>
+    <string name="kut_english">English date</string>
+    <string name="kut_star">Star</string>
+    <string name="kut_rashi">Rāśi</string>
+    <string name="kut_tithi_hint">Worked out from the date and time. Shown with the English date below.</string>
+    <string name="kut_engine_note">Star, pāda, rāśi and tithi are worked out on this phone for this date, time and place. Provisional until checked against the panchāṅgam.</string>
+    <string name="kut_remind">Remind me</string>
+    <string name="kut_reminder">Reminder</string>
+    <string name="kut_remind_note">The chosen days are saved on this phone.</string>
+    <string name="kut_chip_tithi">Tithi</string>
+    <string name="kut_chip_date">Date</string>
+    <string name="kut_am">AM</string>
+    <string name="kut_pm">PM</string>
+    <string name="kut_ideas">Ideas for the day</string>
+    <string name="kut_reminds">Reminds %1$s</string>
+    <string name="kut_until">%1$s until %2$s</string>
+    <string name="kut_hour">Hour</string>
+    <string name="kut_minute">Minute</string>
 </resources>

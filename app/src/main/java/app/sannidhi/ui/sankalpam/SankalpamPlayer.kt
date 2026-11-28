@@ -70,7 +70,7 @@ import app.sannidhi.practice.PracticeRepository
 import app.sannidhi.settings.AppSettings
 import app.sannidhi.settings.AppSettingsStore
 import app.sannidhi.ui.common.SacredText
-import app.sannidhi.ui.common.TopBar
+import app.sannidhi.ui.common.CloseBar
 import app.sannidhi.ui.puja.MantraScript
 import app.sannidhi.ui.puja.mantraScript
 import app.sannidhi.ui.puja.mantraView
@@ -106,7 +106,6 @@ fun SankalpamPlayerScreen(
     repository: ContentRepository,
     practice: PracticeRepository,
     onBack: () -> Unit,
-    onHome: () -> Unit,
 ) {
     val row by practice.observe(id).collectAsState(initial = null)
     val total by practice.total(id).collectAsState(initial = 0)
@@ -156,7 +155,9 @@ fun SankalpamPlayerScreen(
         val sankalpam = current ?: return@LaunchedEffect
         val start = runCatching { LocalDate.parse(sankalpam.startDate) }.getOrNull()
         if (start != null && settings.today().isBefore(start)) return@LaunchedEffect
-        Playback.prepare(context, file, loaded.title, loaded.title, sankalpam.id, settings.today(), loaded.mantra)
+        if (!Playback.preparedFor(sankalpam.id)) {
+            Playback.prepare(context, file, loaded.title, loaded.title, sankalpam.id, settings.today(), loaded.mantra)
+        }
     }
     LaunchedEffect(Unit) {
         while (true) {
@@ -169,7 +170,6 @@ fun SankalpamPlayerScreen(
         view.keepScreenOn = true
         onDispose {
             view.keepScreenOn = false
-            Playback.stop()
         }
     }
 
@@ -215,7 +215,13 @@ fun SankalpamPlayerScreen(
     }
 
     Column(Modifier.fillMaxSize().background(Ivory)) {
-        TopBar(loaded?.title ?: stringResource(R.string.module_sankalpam), onBack, onHome)
+        CloseBar(onBack)
+        Text(
+            loaded?.title ?: stringResource(R.string.module_sankalpam),
+            color = Ink,
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
         if (current != null && start != null) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),

@@ -107,6 +107,8 @@ import app.sannidhi.ui.theme.InkSoft
 import app.sannidhi.ui.calendar.daysTouching
 import app.sannidhi.ui.calendar.goodPhrase
 import app.sannidhi.ui.calendar.goodTimes
+import app.sannidhi.ui.calendar.indiaNow
+import app.sannidhi.ui.calendar.panchangamDate
 import app.sannidhi.ui.calendar.shownGood
 import app.sannidhi.ui.theme.Ivory
 import app.sannidhi.ui.theme.Maroon
@@ -117,8 +119,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -143,9 +143,12 @@ fun PujaHomeScreen(
     onHome: () -> Unit,
     onDeity: (String) -> Unit,
     onOpenPuja: (String) -> Unit,
+    onFestival: (String) -> Unit,
 ) {
     var deities by remember { mutableStateOf<List<Deity>>(emptyList()) }
+    var gods by remember { mutableStateOf<List<app.sannidhi.content.GodProfile>>(emptyList()) }
     var pujas by remember { mutableStateOf<List<PujaSummary>>(emptyList()) }
+    var festival by remember { mutableStateOf<app.sannidhi.ui.home.FestivalComing?>(null) }
     var coming by remember { mutableStateOf<app.sannidhi.content.ComingUp?>(null) }
     var comingImage by remember { mutableStateOf<String?>(null) }
     var comingSymbol by remember { mutableStateOf<String?>(null) }
@@ -155,10 +158,12 @@ fun PujaHomeScreen(
     LaunchedEffect(settings.cityId, settings.lang, settings.debugToday, settings.stateCode) {
         master = repository.master()
         deities = repository.deities().sortedBy { it.order }
+        gods = repository.gods()
         pujas = repository.pujaIndex().filter { summary ->
             "all" in summary.regions || settings.stateCode in summary.regions
         }
-        val today = settings.today()
+        val today = panchangamDate(settings.debugToday)
+        festival = app.sannidhi.ui.home.festivalComing(repository, settings, today)
         val next = repository.comingUp(settings.cityId, today)
         coming = next
         val deity = next?.observance?.deity?.let { repository.deity(it) }
@@ -168,7 +173,11 @@ fun PujaHomeScreen(
         }
         comingSymbol = deity?.symbols?.firstOrNull()?.image
     }
-    val shownGods = deities.filter { matchesQuery(query, searchParts(it)) }
+    val shownGods = if (gods.isEmpty()) deities.filter { matchesQuery(query, searchParts(it)) } else emptyList()
+    val shownV4 = gods.filter { god ->
+        query.isBlank() || listOf(god.names.en, god.names.te, god.names.hi, god.names.iast, god.also.pick(lang))
+            .any { it.contains(query, ignoreCase = true) }
+    }
     val shownPujas = if (query.isBlank()) emptyList() else pujas.filter { matchesQuery(query, searchParts(it)) }
     Column(Modifier.fillMaxSize().background(Ivory)) {
         TopBar(stringResource(R.string.module_puja), onBack, onHome)
@@ -179,6 +188,31 @@ fun PujaHomeScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item(span = { GridItemSpan(2) }) {
+                val nextFestival = festival
+                if (nextFestival != null) {
+                    if (nextFestival.kind == "during") {
+                        app.sannidhi.ui.v4.FestivalHero(
+                            title = nextFestival.title,
+                            line = nextFestival.dateLabel,
+                            art = nextFestival.art,
+                            top = nextFestival.tintTop,
+                            bottom = nextFestival.tintBottom,
+                            onClick = { onFestival(nextFestival.id) },
+                        )
+                    } else {
+                        ComingUpCard(
+                            kicker = nextFestival.rule,
+                            title = nextFestival.title,
+                            subtitle = nextFestival.dateLabel,
+                            action = stringResource(if (nextFestival.daysUntil == 0) R.string.start_puja else R.string.prepare_puja),
+                            showDraft = false,
+                            onClick = { onFestival(nextFestival.id) },
+                            figureAsset = nextFestival.art,
+                        )
+                    }
+                }
+            }
             item(span = { GridItemSpan(2) }) {
                 val card = coming
                 val data = master
@@ -208,6 +242,9 @@ fun PujaHomeScreen(
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(stringResource(R.string.choose_a_god), color = Ink, style = MaterialTheme.typography.headlineMedium)
             }
+            items(shownV4, key = { it.id }) { god ->
+                app.sannidhi.ui.v4.V4GodCard(god, settings) { onDeity(god.id) }
+            }
             items(shownGods, key = { it.id }) { deity ->
                 val count = pujas.count { it.deity == deity.id }
                 val english = deityEnglishName(deity)
@@ -234,7 +271,12 @@ fun GodPageScreen(
     onHome: () -> Unit,
     onPuja: (String) -> Unit,
     onStories: () -> Unit,
+    onStory: (String) -> Unit = {},
+    onFestival: (String) -> Unit = {},
+    onChant: (String) -> Unit = {},
+    onListen: () -> Unit = {},
 ) {
+    var v4 by remember { mutableStateOf<app.sannidhi.content.GodProfile?>(null) }
     var deity by remember { mutableStateOf<Deity?>(null) }
     var pujas by remember { mutableStateOf<List<PujaSummary>>(emptyList()) }
     var nextByPuja by remember { mutableStateOf<Map<String, CalendarDay>>(emptyMap()) }
@@ -242,15 +284,23 @@ fun GodPageScreen(
     var symbol by remember { mutableStateOf<DeitySymbol?>(null) }
     val lang = settings.language()
     LaunchedEffect(deityId, settings.cityId, settings.stateCode, settings.debugToday, settings.lang) {
+        val profile = repository.god(deityId)
+        v4 = profile
+        if (profile != null) return@LaunchedEffect
         val loaded = repository.deity(deityId)
         deity = loaded
         master = repository.master()
         val list = repository.pujasFor(deityId, settings.stateCode)
         pujas = list
-        val days = daysOnOrAfter(repository, settings.cityId, settings.today())
+        val days = daysOnOrAfter(repository, settings.cityId, panchangamDate(settings.debugToday))
         nextByPuja = list.mapNotNull { puja ->
             nextObservance(days, puja.observance)?.let { puja.id to it }
         }.toMap()
+    }
+    val profile = v4
+    if (profile != null) {
+        app.sannidhi.ui.v4.V4GodPage(profile, settings, repository, onBack, onHome, onFestival, onStory, onChant, onListen)
+        return
     }
     val god = deity
     val title = god?.let { deityScriptName(it, lang) } ?: deityId
@@ -355,6 +405,7 @@ fun PujaPageScreen(
     onProfile: () -> Unit,
     onNaivedyam: (String) -> Unit,
     onKatha: (List<String>, Int, Int) -> Unit,
+    onKathaHandsFree: (List<String>, Int, Int) -> Unit = onKatha,
 ) {
     var bundle by remember { mutableStateOf<PujaBundle?>(null) }
     var openMeanings by remember { mutableStateOf(setOf<String>()) }
@@ -371,6 +422,12 @@ fun PujaPageScreen(
         bundle = loadPuja(repository, pujaId, settings)
     }
     val loaded = bundle
+    LaunchedEffect(loaded?.puja?.id, place?.at) {
+        val saved = place ?: return@LaunchedEffect
+        val stages = loaded?.puja?.stages ?: return@LaunchedEffect
+        if (System.currentTimeMillis() - saved.at > TWELVE_HOURS) return@LaunchedEffect
+        listState.scrollToItem(stepListIndex(stages, saved.index))
+    }
     LaunchedEffect(loaded?.puja?.id, place?.at) {
         val saved = place ?: return@LaunchedEffect
         val stages = loaded?.puja?.stages ?: return@LaunchedEffect
@@ -404,13 +461,16 @@ fun PujaPageScreen(
     var goodLine by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(loaded?.next?.date, settings.cityId, settings.lang, settings.debugToday) {
         val nextDay = loaded?.next
-        val today = settings.today()
+        val today = panchangamDate(settings.debugToday)
         if (nextDay == null || nextDay.date != today.toString() || settings.cityId.isBlank()) {
             goodLine = null
             return@LaunchedEffect
         }
-        val now = LocalDateTime.of(today, LocalTime.now())
-        val window = shownGood(goodTimes(daysTouching(repository, settings.cityId, today), today), now)
+        val now = indiaNow(today)
+        val window = shownGood(
+            goodTimes(daysTouching(repository, settings.cityId, today), today, repository.varjyamOffsets()),
+            now,
+        )
         goodLine = window?.let {
             goodPhrase(it, now, settings.language(), pujaTimeLabel, tillPattern, rangePattern, openAsTill = true)
         }
@@ -906,6 +966,16 @@ private fun StepCard(
                 onOpen = { part, beat -> onKatha(step.stories, part, beat) },
             )
         }
+        if (step.stories.size >= 2) {
+            app.sannidhi.ui.stories.ChavithiKathaCard(
+                coverId = kathaCover,
+                symbolId = symbol,
+                repository = repository,
+                place = kathaPlace,
+                heading = stringResource(R.string.chavithi_katha_parts),
+                onOpen = { part, beat -> onKatha(step.stories, part, beat) },
+            )
+        }
         step.text?.let { textId ->
             Text(bundle.textTitles[textId] ?: textId, color = Ink, style = MaterialTheme.typography.headlineMedium)
         }
@@ -1176,7 +1246,7 @@ fun SearchField(value: String, onValue: (String) -> Unit) {
     BasicTextField(
         value = value,
         onValueChange = onValue,
-        textStyle = TextStyle(color = Ink, fontSize = 18.sp),
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = Ink),
         cursorBrush = SolidColor(Maroon),
         modifier = Modifier
             .fillMaxWidth()
@@ -1214,7 +1284,7 @@ private fun comingKicker(coming: app.sannidhi.content.ComingUp, settings: AppSet
 private suspend fun loadPuja(repository: ContentRepository, pujaId: String, settings: AppSettings): PujaBundle? {
     val puja = repository.puja(pujaId) ?: return null
     val master = repository.master()
-    val todayDate = settings.today()
+    val todayDate = panchangamDate(settings.debugToday)
     val year = repository.calendarYear(settings.cityId, todayDate)
     val today = year?.days?.firstOrNull { it.date == todayDate.toString() }
     val days = daysOnOrAfter(repository, settings.cityId, todayDate)

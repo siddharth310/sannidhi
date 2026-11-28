@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -29,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -55,11 +57,7 @@ import app.sannidhi.content.Status
 import app.sannidhi.practice.PracticeRepository
 import app.sannidhi.settings.AppSettings
 import app.sannidhi.settings.AppSettingsStore
-import app.sannidhi.ui.calendar.GoodKind
 import app.sannidhi.ui.calendar.daysTouching
-import app.sannidhi.ui.calendar.goodPhrase
-import app.sannidhi.ui.calendar.goodTimes
-import app.sannidhi.ui.calendar.shownGood
 import app.sannidhi.ui.common.ComingUpCard
 import app.sannidhi.ui.common.ModuleCard
 import app.sannidhi.ui.common.ModuleGlyph
@@ -80,9 +78,18 @@ import app.sannidhi.ui.theme.SkyTop
 import app.sannidhi.ui.theme.TintCalendar
 import app.sannidhi.ui.theme.TintPuja
 import app.sannidhi.ui.theme.TintSankalpam
+import app.sannidhi.ui.calendar.AsideKind
+import app.sannidhi.ui.calendar.HomeTimesLine
+import app.sannidhi.ui.calendar.NowChoice
+import app.sannidhi.ui.calendar.dayClock
+import app.sannidhi.ui.calendar.indiaNow
+import app.sannidhi.ui.calendar.panchangamDate
+import app.sannidhi.ui.calendar.readNow
+import app.sannidhi.ui.calendar.showIst
+import app.sannidhi.ui.calendar.shownDay
+import app.sannidhi.ui.theme.TintShloka
 import app.sannidhi.ui.theme.TintStories
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -99,6 +106,20 @@ data class HomeModel(
     val comingDraft: Boolean,
     val comingImageId: String?,
     val comingSymbolId: String?,
+    val nowLine: String = "",
+    val rahuLine: String = "",
+    val comingFestivalId: String? = null,
+    val comingArt: String? = null,
+    val comingTintTop: String? = null,
+    val comingTintBottom: String? = null,
+    val stageKind: String = "",
+    val stageDays: Int = 0,
+    val stagePrepare: Boolean = false,
+    val stageDayNumber: Int = 0,
+    val stageDayCount: Int = 0,
+    val stageDate: String = "",
+    val dateLine: String = "",
+    val goodSpan: String = "",
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,13 +129,17 @@ fun HomeScreen(
     settings: AppSettings,
     repository: ContentRepository,
     practice: PracticeRepository,
+    household: app.sannidhi.practice.HouseholdRepository,
     onProfile: () -> Unit,
-    onLanguage: (String) -> Unit,
     onPuja: () -> Unit,
     onCalendar: () -> Unit,
     onSankalpam: () -> Unit,
+    onShloka: () -> Unit,
     onStories: () -> Unit,
     onOpenPuja: (String) -> Unit,
+    onOpenFestival: (String) -> Unit = {},
+    onFamily: () -> Unit = {},
+    onGoodDay: () -> Unit = {},
 ) {
     val settings by store.settings.collectAsState(initial = settings)
     val active by practice.activeJapams().collectAsState(initial = emptyList())
@@ -129,262 +154,129 @@ fun HomeScreen(
         }
     }
     val firstTitle = sadhanaTitles[active.firstOrNull()?.id].orEmpty()
-    val sadhanaSub = when {
-        active.isEmpty() -> null
-        active.size == 1 -> firstTitle
-        else -> stringResource(R.string.sadhana_and_more, firstTitle, active.size - 1)
-    }
-    var pickLang by remember { mutableStateOf(false) }
     val todayLabel = stringResource(R.string.today)
     var model by remember { mutableStateOf<HomeModel?>(null) }
     val inDaysPattern = stringResource(R.string.in_n_days)
-    val earlyLabel = stringResource(R.string.early_sadhana)
-    val beginLabel = stringResource(R.string.good_to_begin)
-    val todayGoodLabel = stringResource(R.string.good_time_today)
-    val lampLabel = stringResource(R.string.evening_lamp)
-    val tillPattern = stringResource(R.string.till_time)
     val rangePattern = stringResource(R.string.time_range)
+    val yearNote = stringResource(R.string.calendar_year_coming)
+    val goodNow = stringResource(R.string.good_now)
+    val goodNext = stringResource(R.string.good_next)
+    val goodOver = stringResource(R.string.good_over)
+    val rahuPattern = stringResource(R.string.rahu_kalam)
     LaunchedEffect(settings.cityId, settings.lang, settings.debugToday, settings.name) {
         model = loadHome(
             repository, settings, todayLabel, inDaysPattern,
-            mapOf(
-                GoodKind.Early to earlyLabel,
-                GoodKind.Begin to beginLabel,
-                GoodKind.Today to todayGoodLabel,
-                GoodKind.Lamp to lampLabel,
-            ),
-            tillPattern,
             rangePattern,
+            yearNote,
+            goodNow,
+            goodNext,
+            goodOver,
+            rahuPattern,
         )
     }
-    val scroll = rememberScrollState()
-    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
-    val maxHeader = screenHeight * 0.25f
-    val density = LocalDensity.current
-    val collapsePx = remember { mutableFloatStateOf(0f) }
-    val maxCollapsePx = with(density) { (maxHeader - 72.dp).toPx() }
-    val collapseConnection = object : NestedScrollConnection {
-        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-            if (available.y >= 0f) return Offset.Zero
-            val room = maxCollapsePx - collapsePx.floatValue
-            if (room <= 0f) return Offset.Zero
-            val take = minOf(-available.y, room)
-            collapsePx.floatValue += take
-            return Offset(0f, -take)
-        }
-
-        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-            if (available.y <= 0f) return Offset.Zero
-            val room = collapsePx.floatValue
-            if (room <= 0f) return Offset.Zero
-            val give = minOf(available.y, room)
-            collapsePx.floatValue -= give
-            return Offset(0f, give)
-        }
+    val people by household.people().collectAsState(initial = emptyList())
+    val familyDays by household.days().collectAsState(initial = emptyList())
+    val groups by household.groups().collectAsState(initial = emptyList())
+    var shopItems by remember { mutableIntStateOf(0) }
+    LaunchedEffect(model?.comingFestivalId) {
+        val id = model?.comingFestivalId
+        shopItems = if (id == null) 0 else repository.festival(id)?.samagri?.size ?: 0
     }
-    val collapsed = with(density) { collapsePx.floatValue.toDp() }
-    val headerHeight = (maxHeader - collapsed).coerceAtLeast(72.dp)
-    val showDetail = headerHeight > 120.dp
-    val measurer = rememberTextMeasurer()
-    val infoStyle = MaterialTheme.typography.bodyLarge
-    val infoMaxWidth = with(density) {
-        (LocalConfiguration.current.screenWidthDp.dp - 32.dp).roundToPx()
+    val card = model
+    val row = active.firstOrNull()
+    val sankLive = if (row == null || firstTitle.isBlank()) "" else "$firstTitle · ${row.goal}"
+    val familyLive = when {
+        people.isEmpty() -> ""
+        people.first().name.isBlank() -> stringResource(R.string.home_family_count, familyDays.size)
+        else -> stringResource(R.string.home_family_live, people.first().name, familyDays.size)
     }
-    val info = model?.let { card ->
-        val full = measurer.measure(
-            AnnotatedString(card.infoLine),
-            style = infoStyle,
-            constraints = Constraints(maxWidth = infoMaxWidth),
-        )
-        if (full.lineCount <= 1) card.infoLine else card.infoLineShort
-    }.orEmpty()
-
-    Column(Modifier.fillMaxSize().background(Ivory).nestedScroll(collapseConnection)) {
-        SkyHeader(
-            height = headerHeight,
-            showDetail = showDetail,
-            name = settings.name.ifBlank { stringResource(R.string.your_name) },
-            greeting = model?.greeting?.let { stringResource(it) }.orEmpty(),
-            info = info,
-            lang = settings.lang,
-            onProfile = onProfile,
-            onOpenLanguage = { pickLang = true },
-        )
-        Column(
-            Modifier
-                .weight(1f)
-                .verticalScroll(scroll)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            val debugToday = settings.debugToday
-            if (BuildConfig.DEBUG && !debugToday.isNullOrBlank()) {
-                val locale = when (settings.lang) {
-                    "te" -> Locale.forLanguageTag("te")
-                    "hi" -> Locale.forLanguageTag("hi")
-                    else -> Locale.ENGLISH
-                }
-                val shown = runCatching {
-                    LocalDate.parse(debugToday).format(DateTimeFormatter.ofPattern("d MMM", locale))
-                }.getOrDefault(debugToday)
-                Text(
-                    stringResource(R.string.debug_date_chip, shown),
-                    color = Maroon,
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(999.dp))
-                        .background(Surface)
-                        .border(1.dp, Gold, RoundedCornerShape(999.dp))
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                )
-            }
-            val card = model
-            if (card?.comingPujaId != null) {
-                ComingUpCard(
-                    kicker = card.comingKicker,
-                    title = card.comingTitle,
-                    subtitle = card.comingSubtitle,
-                    action = stringResource(card.comingAction),
-                    showDraft = card.comingDraft && BuildConfig.DEBUG,
-                    onClick = { onOpenPuja(card.comingPujaId) },
-                    imageId = card.comingImageId,
-                    fallbackSymbolId = card.comingSymbolId,
-                    repository = repository,
-                )
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                ModuleCard(stringResource(R.string.module_puja_script), stringResource(R.string.module_puja_en), TintPuja, ModuleKind.Puja, onPuja, Modifier.weight(1f))
-                ModuleCard(stringResource(R.string.module_calendar_script), stringResource(R.string.module_calendar_en), TintCalendar, ModuleKind.Calendar, onCalendar, Modifier.weight(1f))
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                ModuleCard(stringResource(R.string.module_sankalpam_script), stringResource(R.string.module_sankalpam_en), TintSankalpam, ModuleKind.Sankalpam, onSankalpam, Modifier.weight(1f))
-                ModuleCard(stringResource(R.string.module_stories_script), stringResource(R.string.module_stories_en), TintStories, ModuleKind.Stories, onStories, Modifier.weight(1f))
-            }
-        }
-        Column(Modifier.fillMaxWidth().background(Ivory)) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(Gold))
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .clickable(onClick = onSankalpam)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                ModuleGlyph(ModuleKind.Sankalpam, Modifier.size(28.dp))
-                if (sadhanaSub == null) {
-                    Text(stringResource(R.string.begin_sankalpam), color = Ink, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                } else {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.my_sadhana), color = Ink, style = MaterialTheme.typography.labelLarge)
-                        Text(sadhanaSub, color = InkSoft, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
-                    }
-                    Text(stringResource(R.string.open_sadhana), color = Leaf, style = MaterialTheme.typography.labelLarge)
-                }
-            }
-        }
+    val badges = buildList {
+        val names = groups.map { it.displayName.ifBlank { it.name }.trim() }.filter { it.isNotEmpty() }
+        names.take(3).forEach { add(it.first().toString()) }
+        if (names.size > 3) add("+${names.size - 3}")
     }
-    if (pickLang) {
-        ModalBottomSheet(onDismissRequest = { pickLang = false }, containerColor = Ivory) {
-            listOf("te" to R.string.lang_te, "hi" to R.string.lang_hi, "en" to R.string.lang_en).forEach { (code, label) ->
-                Text(
-                    stringResource(label),
-                    color = if (settings.lang == code) Ivory else Ink,
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier
-                        .padding(horizontal = 16.dp, vertical = 4.dp)
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(if (settings.lang == code) Maroon else Surface)
-                        .clickable {
-                            pickLang = false
-                            onLanguage(code)
-                        }
-                        .padding(16.dp),
-                )
-            }
-        }
+    val whenWord = when {
+        card == null || card.comingTitle.isBlank() -> ""
+        card.comingFestivalId != null && card.stageDays <= 0 -> stringResource(R.string.today)
+        card.comingFestivalId != null && card.stageDays == 1 -> stringResource(R.string.in_one_day)
+        card.comingFestivalId != null -> stringResource(R.string.in_n_days, card.stageDays)
+        else -> card.comingKicker
     }
-}
-
-@Composable
-private fun SkyHeader(
-    height: androidx.compose.ui.unit.Dp,
-    showDetail: Boolean,
-    name: String,
-    greeting: String,
-    info: String,
-    lang: String,
-    onProfile: () -> Unit,
-    onOpenLanguage: () -> Unit,
-) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .height(height)
-            .background(Brush.verticalGradient(listOf(SkyTop, SkyBottom))),
-    ) {
-        Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(R.string.app_name), color = Maroon, style = MaterialTheme.typography.headlineMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = (when (lang) {
-                            "te" -> stringResource(R.string.lang_te)
-                            "hi" -> stringResource(R.string.lang_hi)
-                            else -> stringResource(R.string.lang_en)
-                        }) + " ▾",
-                        color = Maroon,
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier
-                            .heightIn(min = 56.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(Ivory.copy(alpha = 0.72f))
-                            .border(1.dp, Gold, RoundedCornerShape(999.dp))
-                            .clickable(onClick = onOpenLanguage)
-                            .padding(horizontal = 14.dp),
-                    )
-                    Text(
-                        text = name,
-                        color = Ink,
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier
-                            .heightIn(min = 56.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(Ivory.copy(alpha = 0.72f))
-                            .border(1.dp, Gold, RoundedCornerShape(999.dp))
-                            .clickable(onClick = onProfile)
-                            .padding(horizontal = 14.dp),
-                    )
-                }
-            }
-            if (showDetail) {
-                Text(greeting, color = Ink, style = MaterialTheme.typography.displayLarge)
-                Text(info, color = InkSoft, style = MaterialTheme.typography.bodyLarge)
-                Canvas(Modifier.fillMaxWidth().weight(1f)) {
-                    val hills = listOf(Hill1, Hill2, Hill3, Hill4)
-                    hills.forEachIndexed { index, color ->
-                        val rise = size.height * (0.35f + index * 0.12f)
-                        val path = Path().apply {
-                            moveTo(0f, size.height)
-                            lineTo(0f, rise)
-                            quadraticTo(size.width * 0.35f, rise - 28f - index * 8f, size.width * 0.7f, rise)
-                            quadraticTo(size.width * 0.88f, rise + 16f, size.width, rise - 8f)
-                            lineTo(size.width, size.height)
-                            close()
-                        }
-                        drawPath(path, color)
-                    }
-                }
-            }
-        }
+    val eyebrow = if (whenWord.isBlank()) {
+        stringResource(R.string.home_next_puja)
+    } else {
+        stringResource(R.string.home_next_puja) + " · " + whenWord
     }
+    val debugChip = if (BuildConfig.DEBUG && !settings.debugToday.isNullOrBlank()) {
+        val locale = when (settings.lang) {
+            "te" -> java.util.Locale.forLanguageTag("te")
+            "hi" -> java.util.Locale.forLanguageTag("hi")
+            else -> java.util.Locale.ENGLISH
+        }
+        val shown = runCatching {
+            java.time.LocalDate.parse(settings.debugToday).format(java.time.format.DateTimeFormatter.ofPattern("d MMM", locale))
+        }.getOrDefault(settings.debugToday.orEmpty())
+        stringResource(R.string.debug_date_chip, shown)
+    } else {
+        ""
+    }
+    HomeBoard(
+        lang = settings.lang,
+        hello = stringResource(R.string.home_namaskaram),
+        name = settings.name.ifBlank { stringResource(R.string.your_name) },
+        dateLine = card?.dateLine.orEmpty(),
+        showHero = card != null && card.comingTitle.isNotBlank(),
+        eyebrow = eyebrow,
+        heroTitle = card?.comingTitle.orEmpty(),
+        heroDate = card?.stageDate.orEmpty(),
+        heroAction = when {
+            card == null || card.comingTitle.isBlank() -> ""
+            card.stageDays <= 0 -> stringResource(R.string.start_puja)
+            else -> stringResource(R.string.home_prepare_go)
+        },
+        lampLabel = stringResource(R.string.home_lamp),
+        section = stringResource(R.string.app_name),
+        pujaTitle = stringResource(R.string.module_puja_script),
+        pujaSub = stringResource(R.string.home_puja_sub),
+        calTitle = stringResource(R.string.module_calendar_script),
+        calSub = stringResource(R.string.home_cal_sub),
+        goodSpan = card?.goodSpan.orEmpty(),
+        sankTitle = stringResource(R.string.module_sankalpam_script),
+        sankSub = stringResource(R.string.home_sank_sub),
+        sankLive = sankLive,
+        sankCount = row?.goal?.takeIf { it > 0 }?.toString().orEmpty(),
+        badges = badges,
+        kathaTitle = stringResource(R.string.module_stories_script),
+        kathaSub = stringResource(R.string.home_katha_sub),
+        kathaLive = stringResource(R.string.home_katha_live),
+        shlokaTitle = stringResource(R.string.home_shloka_title),
+        shlokaSub = stringResource(R.string.home_shloka_sub),
+        familyTitle = stringResource(R.string.home_family_title),
+        familySub = stringResource(R.string.home_family_sub),
+        familyLive = familyLive,
+        buyTitle = stringResource(R.string.home_buy_title),
+        buySub = stringResource(R.string.home_buy_sub),
+        showShop = card != null && card.comingFestivalId != null && card.stageDays in 0..7,
+        shopTitle = stringResource(R.string.home_shop_title),
+        shopSub = if (card == null) "" else stringResource(R.string.home_shop_sub, card.comingTitle, shopItems),
+        sadhanaTitle = stringResource(R.string.my_sadhana),
+        sadhanaSub = if (active.isEmpty()) stringResource(R.string.begin_sankalpam) else stringResource(R.string.home_sadhana_count, active.size),
+        debugChip = debugChip,
+        onProfile = onProfile,
+        onHero = {
+            val festivalId = card?.comingFestivalId
+            if (festivalId != null) onOpenFestival(festivalId) else card?.comingPujaId?.let(onOpenPuja)
+        },
+        onPuja = onPuja,
+        onCalendar = onCalendar,
+        onSankalpam = onSankalpam,
+        onStories = onStories,
+        onShloka = onShloka,
+        onFamily = onFamily,
+        onGoodDay = onGoodDay,
+        onShopping = { card?.comingFestivalId?.let(onOpenFestival) },
+        onSadhana = onSankalpam,
+    )
 }
 
 private suspend fun loadHome(
@@ -392,14 +284,40 @@ private suspend fun loadHome(
     settings: AppSettings,
     todayWord: String,
     inDaysPattern: String,
-    goodLabels: Map<GoodKind, String>,
-    tillPattern: String,
     rangePattern: String,
+    yearNote: String,
+    goodNow: String,
+    goodNext: String,
+    goodOver: String,
+    rahuPattern: String,
 ): HomeModel? {
     if (settings.cityId.isBlank()) return null
-    val today = settings.today()
+    val today = panchangamDate(settings.debugToday)
     val master = repository.master()
-    val day = repository.day(settings.cityId, today) ?: return null
+    val shown = shownDay(repository, settings.cityId, today)
+    val day = shown.day
+    val hour = LocalTime.now().hour
+    val greeting = when {
+        hour in 4..11 -> R.string.good_morning
+        hour in 12..16 -> R.string.good_afternoon
+        hour in 17..20 -> R.string.good_evening
+        else -> R.string.good_night
+    }
+    if (day == null) {
+        return HomeModel(
+            greeting = greeting,
+            infoLine = yearNote,
+            infoLineShort = yearNote,
+            comingKicker = "",
+            comingTitle = "",
+            comingSubtitle = "",
+            comingAction = R.string.prepare_puja,
+            comingPujaId = null,
+            comingDraft = false,
+            comingImageId = null,
+            comingSymbolId = null,
+        )
+    }
     val lang = settings.language()
     val view = settings.infoView()
     val city = master.cities.firstOrNull { it.id == settings.cityId }?.name?.pick(lang).orEmpty()
@@ -408,37 +326,109 @@ private suspend fun loadHome(
         "hi" -> Locale.forLanguageTag("hi")
         else -> Locale.ENGLISH
     }
-    val date = today.format(DateTimeFormatter.ofPattern("EEE d MMM", locale))
+    val shownDate = runCatching { LocalDate.parse(day.date) }.getOrDefault(today)
+    val date = shownDate.format(DateTimeFormatter.ofPattern("EEE d MMM", locale))
+    val yearLine = if (shown.substituted) "\n$yearNote" else ""
     val tithi = Labels.tithi(master, day, view, lang)
     val masa = Labels.masa(master, day, view, lang).replaceFirstChar { it.titlecase(locale) }
-    val hour = LocalTime.now().hour
-    val greeting = when {
-        hour in 4..11 -> R.string.good_morning
-        hour in 12..16 -> R.string.good_afternoon
-        hour in 17..20 -> R.string.good_evening
-        else -> R.string.good_night
+    val festivalCard = festivalComing(repository, settings, today)
+    val coming = if (festivalCard != null) null else repository.comingUp(settings.cityId, today)
+    val touching = daysTouching(repository, settings.cityId, today)
+    val varjyam = repository.varjyamOffsets()
+    val clock = if (shown.substituted) null else dayClock(touching, today, varjyam)
+    val moment = indiaNow(today)
+    val read = clock?.let { readNow(it.good, dayClock(touching, today.plusDays(1), varjyam)?.good.orEmpty(), moment) }
+    val localePattern = java.util.Locale.forLanguageTag(settings.lang)
+    val nowLine = when (read?.choice) {
+        NowChoice.Now -> java.lang.String.format(localePattern, goodNow, showIst(read.time, lang))
+        NowChoice.Next -> java.lang.String.format(localePattern, goodNext, showIst(read.time, lang))
+        NowChoice.Over -> java.lang.String.format(localePattern, goodOver, showIst(read.time, lang))
+        null -> ""
     }
-    val coming = repository.comingUp(settings.cityId, today)
-    val goodLine = if (coming?.daysAway == 0) {
-        val now = LocalDateTime.of(today, LocalTime.now())
-        val window = shownGood(goodTimes(daysTouching(repository, settings.cityId, today), today), now)
-        window?.let { goodPhrase(it, now, lang, goodLabels.getValue(it.kind), tillPattern, rangePattern, openAsTill = true) }
-    } else {
-        null
-    }
+    val rahu = clock?.aside?.firstOrNull { it.kind == AsideKind.Rahu }
+    val rahuLine = rahu?.let {
+        val range = java.lang.String.format(localePattern, rangePattern, showIst(it.start, lang), showIst(it.end, lang))
+        java.lang.String.format(localePattern, rahuPattern, range)
+    }.orEmpty()
     val masaLine = coming?.let { "${Labels.masa(master, it.day, view, lang).replaceFirstChar { c -> c.titlecase(locale) }} · ${Labels.tithi(master, it.day, view, lang)}" }.orEmpty()
     return HomeModel(
         greeting = greeting,
-        infoLine = "$date · $tithi · $masa · $city",
-        infoLineShort = "$date · $tithi · $city",
+        infoLine = "$date · $tithi · $masa · $city$yearLine",
+        infoLineShort = "$date · $tithi · $city$yearLine",
         comingKicker = comingKicker(coming, todayWord, inDaysPattern, locale),
-        comingTitle = coming?.observance?.title?.pick(lang).orEmpty(),
-        comingSubtitle = listOf(masaLine, goodLine).filter { !it.isNullOrBlank() }.joinToString("\n"),
-        comingAction = if (coming?.daysAway == 0) R.string.start_puja else R.string.prepare_puja,
         comingPujaId = coming?.observance?.links?.get("pujas")?.firstOrNull(),
         comingDraft = coming?.observance?.status == Status.draft,
         comingImageId = comingImage(repository, coming),
         comingSymbolId = coming?.observance?.deity?.let { repository.deity(it) }?.symbols?.firstOrNull()?.image,
+        nowLine = nowLine,
+        rahuLine = rahuLine,
+        comingFestivalId = festivalCard?.id,
+        comingArt = festivalCard?.art,
+        comingTintTop = festivalCard?.tintTop,
+        comingTintBottom = festivalCard?.tintBottom,
+        stageKind = festivalCard?.kind.orEmpty(),
+        stageDays = festivalCard?.daysUntil ?: 0,
+        stagePrepare = festivalCard?.prepareFirst == true,
+        stageDayNumber = festivalCard?.dayNumber ?: 0,
+        stageDayCount = festivalCard?.dayCount ?: 0,
+        stageDate = festivalCard?.dateLabel.orEmpty(),
+        dateLine = "$date · $masa",
+        goodSpan = clock?.good?.firstOrNull()?.let { window ->
+            "${showIst(window.start, lang)} – ${showIst(window.end, lang)}"
+        }.orEmpty(),
+        comingTitle = festivalCard?.title ?: coming?.observance?.title?.pick(lang).orEmpty(),
+        comingSubtitle = if (festivalCard != null) festivalCard.rule else masaLine,
+        comingAction = if ((festivalCard?.daysUntil ?: coming?.daysAway ?: 1) == 0) R.string.start_puja else R.string.prepare_puja,
+    )
+}
+
+internal data class FestivalComing(
+    val id: String,
+    val title: String,
+    val rule: String,
+    val art: String?,
+    val tintTop: String?,
+    val tintBottom: String?,
+    val kind: String,
+    val daysUntil: Int,
+    val prepareFirst: Boolean,
+    val dayNumber: Int,
+    val dayCount: Int,
+    val dateLabel: String,
+)
+
+internal suspend fun festivalComing(repository: ContentRepository, settings: AppSettings, today: java.time.LocalDate): FestivalComing? {
+    if (settings.cityId.isBlank()) return null
+    val festivals = repository.festivals()
+    if (festivals.isEmpty()) return null
+    val days = app.sannidhi.ui.v4.carriedDays(repository, settings.cityId, today)
+    val hit = app.sannidhi.ui.v4.nextFestival(days, festivals.map { it.id }.toSet(), today) ?: return null
+    val festival = festivals.firstOrNull { it.id == hit.first } ?: return null
+    val facts = app.sannidhi.ui.v4.stageFacts(
+        today,
+        app.sannidhi.ui.v4.festivalSpans(days, festival.id),
+        festival.pre_days,
+        festival.post_days,
+    )
+    val god = festival.gods.firstOrNull()?.let { repository.god(it) }
+    val locale = when (settings.lang) {
+        "te" -> java.util.Locale.forLanguageTag("te")
+        "hi" -> java.util.Locale.forLanguageTag("hi")
+        else -> java.util.Locale.ENGLISH
+    }
+    return FestivalComing(
+        id = festival.id,
+        title = festival.title.ui(settings.language()),
+        rule = festival.rule,
+        art = god?.art,
+        tintTop = festival.tint.getOrNull(0),
+        tintBottom = festival.tint.getOrNull(1),
+        kind = facts.kind.name.lowercase(),
+        daysUntil = facts.daysUntil,
+        prepareFirst = facts.prepareFirst,
+        dayNumber = facts.dayNumber,
+        dayCount = facts.dayCount,
+        dateLabel = hit.second.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", locale)),
     )
 }
 

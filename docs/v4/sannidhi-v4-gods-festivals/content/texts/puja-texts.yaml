@@ -1,0 +1,64 @@
+# Puja texts referenced by festival steps that are not japam sets (v4, 15 Nov 2026).
+# Same rules as japam/sets.yaml: imported from a printed source, never typed by hand; purohit review.
+# A step whose text is not yet imported shows its "What to do" line only (no mantra block, no Listen).
+
+texts:
+  - id: common.ganapati-prarthana
+    title: { en: "Opening prayer to Gaṇapati", te: "గణపతి ప్రార్థన" }
+    source: "śuklāmbaradharaṃ viṣṇuṃ… (and vakratuṇḍa mahākāya…) as printed at the start of every Telugu vratakalpam"
+    text: to-import
+    voice: chant_male
+  - id: common.sankalpam
+    title: { en: "Saṅkalpam", te: "సంకల్పం" }
+    source: "Standard saṅkalpa form; the app fills place, year (saṃvatsara), māsam, pakṣa, tithi, vāram from the Calendar and the person's name/gotra from the optional Saṅkalpam details (phone only)"
+    text: to-import
+    voice: chant_male
+    note: "Template with slots, not fixed text. Slots are filled on the phone, never uploaded."
+  - id: common.shodashopachara
+    title: { en: "Ṣoḍaśopacāra (sixteen offerings)", te: "షోడశోపచార పూజ" }
+    source: "Āvāhana · āsana · pādya · arghya · ācamana · snāna · vastra · yajñopavīta · gandha · puṣpa · dhūpa · dīpa · naivedya · tāmbūla · nīrājana · mantrapuṣpa — mantra lines per god from the god's vratakalpam"
+    text: to-import
+    voice: chant_male
+    note: "Mantrapuṣpam is Vedic: text only in v1."
+  - id: common.naivedyam
+    title: { en: "Naivedyam offering", te: "నైవేద్యం" }
+    source: "Standard naivedya mantra lines"
+    text: to-import
+    voice: chant_male
+  - id: common.harati
+    title: { en: "Harati", te: "మంగళ హారతి" }
+    source: "Nīrājana mantra; Telugu maṅgaḷa hārati songs are folk compositions — pick public-domain ones"
+    text: to-import
+    voice: chant_male
+  - id: common.kshama-prarthana
+    title: { en: "Asking forgiveness", te: "క్షమా ప్రార్థన" }
+    source: "mantrahīnaṃ kriyāhīnaṃ bhaktihīnaṃ…"
+    text: to-import
+    voice: chant_male
+  - id: ganesha.dhyanam
+    title: { en: "Gaṇapati dhyānam", te: "గణపతి ధ్యానం" }
+    source: "Vināyaka vratakalpam (Telugu)"
+    text: to-import
+    voice: chant_male
+  - id: ganesha.patri-puja
+    title: { en: "Ekaviṃśati patra pūja (21 leaves)", te: "ఏకవింశతి పత్ర పూజ" }
+    source: "Vināyaka vratakalpam — 21 names with their leaves (māchī, bṛhatī, bilva, dūrvā…)"
+    text: to-import
+    voice: chant_male
+    note: "Each row: name + leaf + leaf image slot img.patri.<leaf>."
+  - id: parvati.dhyanam
+    title: { en: "Gaurī dhyānam", te: "గౌరీ ధ్యానం" }
+    source: "Maṅgala Gaurī vratakalpam"
+    text: to-import
+    voice: chant_female
+  - id: satyanarayana.dhyanam
+    title: { en: "Satyanārāyaṇa dhyānam", te: "సత్యనారాయణ ధ్యానం" }
+    source: "Satyanārāyaṇa vratakalpam (Telugu)"
+    text: to-import
+    voice: chant_male
+  - id: durga.dhyanam
+    title: { en: "Devī dhyānam (per Navarātri day)", te: "దేవీ ధ్యానం" }
+    source: "Dhyāna ślokas of the nine forms (Śailaputrī … Siddhidātrī) or the Vijayawāḍa alaṅkāram order, per the saved state"
+    text: to-import
+    voice: chant_female
+    note: "Navarātri forms differ by region (Navadurgā in the North; Kanaka Durgā alaṅkārams in Andhra). The day's form comes from content/calendar/navaratri-forms.csv by state."

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sannidhi · Home UI (rev 6)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#EBDCC3; --surface:#FFF9EF; --ink:#26170F; --muted:#5A4636; --hair:#D9C6A6;
+  --gold:#C9993A; --maroon:#7B1F2B; --deep:#5A1520; --green:#2F6A48; --teal:#2F6E74;
+  --t-puja:#F6D9CF; --t-cal:#F1E0BE; --t-sank:#D6E8CF; --t-story:#D9DEF0; --t-fam:#F5D3DD; --t-shloka:#F8E6B5; --t-find:#E4E9EF;
+  --serif:'Cormorant Garamond', Georgia, serif; --sans:'Inter', system-ui, sans-serif; --tel:'Noto Sans Telugu', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#CDBB9C;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 8px;font-size:15px}
+.phone{width:390px;height:844px;background:var(--base);border-radius:36px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(38,23,15,.3);border:8px solid #26170F}
+.creeper{position:absolute;inset:0;pointer-events:none;z-index:0}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:50px 16px 40px;scrollbar-width:none;z-index:1}
+.press{transition:transform .12s ease;cursor:pointer}
+.press:active{transform:scale(.97)}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;text-align:inherit;width:100%}
+
+/* header */
+.hello{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.hello h1{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1}
+.hello p{font-size:13px;color:var(--muted);margin-top:3px;font-weight:500}
+.pill{width:auto;background:var(--surface);border:1px solid var(--hair);border-radius:999px;padding:0 14px;font-size:14px;font-weight:600;min-height:40px;display:flex;align-items:center}
+
+/* shared card shell */
+.c{position:relative;overflow:hidden;border-radius:20px;background:var(--surface);border:1px solid rgba(38,23,15,.07);box-shadow:0 2px 8px rgba(38,23,15,.06)}
+.c .flo{position:absolute;right:-16px;bottom:-16px;width:64px;height:64px;opacity:.2;pointer-events:none}
+.c h3{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.05}
+.c p.s{font-size:13px;color:var(--muted);line-height:1.3;margin-top:3px;font-weight:500}
+.c .live{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:5px;line-height:1.3}
+.scene{width:100%;height:64px;display:block}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:14px 14px 14px 16px;background:linear-gradient(160deg,#8E2B38 0%,var(--maroon) 60%,var(--deep) 100%);color:#FFF6EA;box-shadow:0 6px 16px rgba(90,21,32,.22);display:flex;gap:12px;align-items:center;min-height:104px}
+.hero .eyebrow{font-size:12px;font-weight:600;opacity:.9}
+.hero h2{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.05;margin:3px 0 4px}
+.hero p{font-size:13px;opacity:.92}
+.hero .pl{display:inline-flex;margin-top:8px;align-items:center;gap:6px;background:rgba(255,246,234,.18);border-radius:999px;padding:0 12px;min-height:30px;font-size:13px;font-weight:600}
+.hero .flo{position:absolute;right:-18px;bottom:-18px;width:84px;height:84px;opacity:.16}
+
+.sec{font-family:var(--serif);font-size:20px;font-weight:600;margin:16px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sec span{font-family:var(--sans);font-size:13px;color:var(--maroon);font-weight:700}
+
+/* coming up */
+.up{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-top:12px;min-height:72px}
+.up .ring{width:52px;height:52px;flex:none}
+.up .txt{flex:1;min-width:0}
+.up .txt b{font-family:var(--serif);font-size:18px;font-weight:600;display:block;line-height:1.1}
+.go{min-height:36px;border-radius:12px;background:var(--maroon);color:#FFF6EA;font-weight:700;font-size:13px;padding:0 12px;display:inline-flex;align-items:center;flex:none}
+
+/* module grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod{padding:12px 12px 10px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+.mod .scene{margin:6px 0 2px}
+
+/* rows */
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;margin-top:10px;min-height:72px}
+.row .sc{width:84px;height:58px;flex:none;border-radius:14px;overflow:hidden;position:relative}
+.row .sc svg{width:100%;height:100%;display:block}
+.row .txt{flex:1;min-width:0}
+.row .txt b{font-family:var(--serif);font-size:18px;font-weight:600;display:block;line-height:1.05}
+.row .txt small{font-size:13px;color:var(--muted);display:block;line-height:1.25;margin-top:2px;font-weight:500}
+.row .txt .live{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:4px;display:block}
+.chev{color:var(--maroon);font-size:20px;font-weight:700;padding-right:4px}
+.faces{display:flex;margin-top:5px}
+.faces i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--surface);font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center;color:#FFF6EA;margin-left:-5px}
+.faces i:first-child{margin-left:0}
+
+/* sadhana */
+.sadh{margin-top:12px;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--t-sank)}
+.sadh .txt{flex:1}
+.sadh b{font-family:var(--serif);font-size:18px;font-weight:600;display:block;line-height:1.05}
+.sadh small{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--green);opacity:.22;animation:dotOn 6s infinite}
+.dots i:nth-child(1){animation-delay:0s}.dots i:nth-child(2){animation-delay:1.2s}.dots i:nth-child(3){animation-delay:2.4s}.dots i:nth-child(4){animation-delay:3.6s}.dots i:nth-child(5){animation-delay:4.8s}
+@keyframes dotOn{0%,8%{opacity:.22}15%,100%{opacity:1}}
+
+/* ---------- scene motion (all subtle, all loop) ---------- */
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.8s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(1.08,.94)}}
+.glow{transform-box:fill-box;transform-origin:center;animation:glow 3.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.95)}50%{opacity:.8;transform:scale(1.08)}}
+.garl{animation:garlScroll 3.2s linear infinite}
+@keyframes garlScroll{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+.st{animation:stepOn 4.5s infinite}
+.st:nth-of-type(2){animation-delay:1.5s}.st:nth-of-type(3){animation-delay:3s}
+@keyframes stepOn{0%,10%{opacity:.25}20%,70%{opacity:1}80%,100%{opacity:.25}}
+.mark{animation:slide 4s ease-in-out infinite}
+@keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(38px)}}
+.gday{animation:gdayGlow 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gdayGlow{0%,100%{opacity:.5}50%{opacity:1}}
+.arc{stroke-dasharray:100;animation:arc 6s ease-in-out infinite}
+@keyframes arc{0%{stroke-dashoffset:100}55%,80%{stroke-dashoffset:40}100%{stroke-dashoffset:100}}
+.bead{transform-box:fill-box;transform-origin:center;animation:beadPulse 6s infinite}
+@keyframes beadPulse{0%,100%{opacity:.35}30%{opacity:1}}
+.trunk{transform-box:view-box;transform-origin:80px 28px;animation:trunkSway 4s ease-in-out infinite}
+@keyframes trunkSway{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.moon{animation:moonRise 6s ease-in-out infinite}
+@keyframes moonRise{0%,100%{transform:translateY(3px);opacity:.7}50%{transform:translateY(-2px);opacity:1}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 3.6s ease-out infinite;opacity:0}
+.ripple.r2{animation-delay:1.2s}.ripple.r3{animation-delay:2.4s}
+@keyframes ripple{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.kolamSpin{transform-box:view-box;transform-origin:75px 32px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pg{transform-box:fill-box;transform-origin:0% 50%;animation:turn 4s ease-in-out infinite}
+@keyframes turn{0%,55%{transform:scaleX(1)}75%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+.bar{transform-box:fill-box;transform-origin:center;animation:wave 1.4s ease-in-out infinite}
+.bar:nth-child(2){animation-delay:.15s}.bar:nth-child(3){animation-delay:.3s}.bar:nth-child(4){animation-delay:.45s}.bar:nth-child(5){animation-delay:.6s}.bar:nth-child(6){animation-delay:.25s}.bar:nth-child(7){animation-delay:.5s}
+@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.heart{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}20%{transform:scale(1.18)}40%{transform:scale(1)}}
+.nak{animation:nakOn 5.4s infinite}
+.nak:nth-of-type(2){animation-delay:.2s}.nak:nth-of-type(3){animation-delay:.4s}.nak:nth-of-type(4){animation-delay:.6s}
+@keyframes nakOn{0%,100%{opacity:.25}10%{opacity:1}30%{opacity:.25}}
+.starPulse{transform-box:fill-box;transform-origin:center;animation:starP 3.2s ease-in-out infinite}
+@keyframes starP{0%,100%{transform:scale(.9) rotate(0)}50%{transform:scale(1.1) rotate(8deg)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(8deg)}}
+.tk{opacity:0;animation:tickIn 5s infinite}
+.tk:nth-of-type(2){animation-delay:.8s}.tk:nth-of-type(3){animation-delay:1.6s}
+@keyframes tickIn{0%,15%{opacity:0}25%,85%{opacity:1}95%,100%{opacity:0}}
+.drain{stroke-dasharray:132;animation:drain 8s linear infinite}
+@keyframes drain{from{stroke-dashoffset:0}to{stroke-dashoffset:132}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:swaySmall 4.5s ease-in-out infinite}
+@keyframes swaySmall{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  .flame,.glow,.garl,.st,.mark,.gday,.arc,.bead,.trunk,.moon,.ripple,.kolamSpin,.pg,.bar,.heart,.nak,.starPulse,.tw,.tk,.drain,.sway,.dots i{animation:none!important}
+  .tk,.st,.nak{opacity:1}.ripple{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="lotus" viewBox="0 0 40 40"><path d="M20 4 C24 12 30 14 34 20 C30 26 24 28 20 36 C16 28 10 26 6 20 C10 14 16 12 20 4Z" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="#C9993A"/></symbol>
+    <symbol id="marigold" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="9" r="6"/><circle cx="31" cy="20" r="6"/><circle cx="20" cy="31" r="6"/><circle cx="9" cy="20" r="6"/><circle cx="27" cy="13" r="5"/><circle cx="27" cy="27" r="5"/><circle cx="13" cy="27" r="5"/><circle cx="13" cy="13" r="5"/></g><circle cx="20" cy="20" r="4" fill="#C9993A"/></symbol>
+    <symbol id="kolam" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 4 C28 12 28 28 20 36 C12 28 12 12 20 4Z"/><path d="M4 20 C12 12 28 12 36 20 C28 28 12 28 4 20Z"/></g><circle cx="20" cy="20" r="2.4" fill="#C9993A"/></symbol>
+    <symbol id="leaf" viewBox="0 0 40 40"><path d="M6 34 C10 14 24 6 34 6 C34 18 26 32 6 34Z" fill="currentColor"/><path d="M8 32 C16 24 22 18 30 10" stroke="#FFF9EF" stroke-width="1.4" fill="none" opacity=".7"/></symbol>
+    <!-- marigold garland tile for the scrolling band -->
+    <pattern id="garland" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="4.6" fill="#E0A03A"/><circle cx="7" cy="7" r="1.6" fill="#B8601E"/>
+    </pattern>
+    <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFD27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="screenGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#E9B96A"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="phone">
+
+  <svg class="creeper" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-10 60 C60 20 110 110 170 70 S280 20 330 90 S420 160 400 230 C360 300 300 270 250 320 S120 360 90 420 C60 480 140 500 200 470 S330 440 340 520 C350 600 260 630 220 680 S110 760 150 800 S260 860 410 820" fill="none" stroke="#FFF9EF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <path d="M400 40 C330 80 300 140 260 150 S190 210 200 280 S150 330 60 300" fill="none" stroke="#FFF9EF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <g fill="#8FB58A" opacity=".85"><ellipse cx="128" cy="78" rx="16" ry="7" transform="rotate(-30 128 78)"/><ellipse cx="254" cy="60" rx="16" ry="7" transform="rotate(20 254 60)"/><ellipse cx="318" cy="150" rx="16" ry="7" transform="rotate(-20 318 150)"/><ellipse cx="300" cy="270" rx="16" ry="7" transform="rotate(35 300 270)"/><ellipse cx="170" cy="318" rx="16" ry="7" transform="rotate(-15 170 318)"/><ellipse cx="96" cy="430" rx="16" ry="7" transform="rotate(40 96 430)"/><ellipse cx="282" cy="500" rx="16" ry="7" transform="rotate(-35 282 500)"/><ellipse cx="140" cy="640" rx="16" ry="7" transform="rotate(25 140 640)"/><ellipse cx="330" cy="740" rx="16" ry="7" transform="rotate(-25 330 740)"/></g>
+    <g><circle cx="40" cy="120" r="6" fill="#B8476A"/><circle cx="210" cy="40" r="5" fill="#C9993A"/><circle cx="370" cy="110" r="6" fill="#2F6E74"/><circle cx="90" cy="200" r="5" fill="#7B1F2B"/><circle cx="240" cy="200" r="6" fill="#C9993A"/><circle cx="360" cy="330" r="5" fill="#B8476A"/><circle cx="30" cy="380" r="6" fill="#2F6E74"/><circle cx="200" cy="400" r="5" fill="#2F6A48"/><circle cx="250" cy="440" r="6" fill="#7B1F2B"/><circle cx="60" cy="560" r="5" fill="#C9993A"/><circle cx="170" cy="580" r="6" fill="#B8476A"/><circle cx="330" cy="600" r="5" fill="#2F6E74"/><circle cx="120" cy="730" r="6" fill="#C9993A"/><circle cx="260" cy="770" r="5" fill="#2F6A48"/></g>
+    <g fill="none" stroke="#FFF9EF" stroke-width="2.5" opacity=".8"><path d="M170 70 q14 -14 26 0 q-12 14 -26 0z"/><path d="M250 320 q16 -16 30 0 q-14 16 -30 0z"/><path d="M200 470 q-14 14 -26 0 q12 -14 26 0z"/></g>
+  </svg>
+
+  <div class="screen" id="home">
+
+    <div class="hello">
+      <div><h1>Namaskāram</h1><p>Thu 20 Nov · Kārtika māsam</p></div>
+      <button class="pill press">Siddharth</button>
+    </div>
+
+    <!-- hero: next puja -->
+    <div class="hero press">
+      <svg width="64" height="64" viewBox="0 0 64 64" style="flex:none" aria-hidden="true">
+        <circle class="glow" cx="32" cy="32" r="30" fill="url(#lampGlow)"/>
+        <path class="flame" d="M32 6 C36 14 38 18 32 24 C26 18 28 14 32 6Z" fill="#FFD27A"/>
+        <path d="M18 30 H46 C46 44 40 50 32 50 C24 50 18 44 18 30Z" fill="#E3B25A" stroke="#FFF6EA" stroke-width="1.4"/>
+        <rect x="27" y="50" width="10" height="4" rx="2" fill="#FFF6EA"/>
+        <circle class="st" cx="10" cy="58" r="2.4" fill="#FFF6EA"/><circle class="st" cx="32" cy="60" r="2.4" fill="#FFF6EA"/><circle class="st" cx="54" cy="58" r="2.4" fill="#FFF6EA"/>
+      </svg>
+      <div style="flex:1;min-width:0">
+        <div class="eyebrow">Next puja · in 3 days</div>
+        <h2>Satyanārāyaṇa vratam</h2>
+        <p>Sat 23 Nov</p>
+        <span class="pl">Prepare ›</span>
+      </div>
+      <svg class="flo" viewBox="0 0 40 40" style="color:#FFF6EA"><use href="#lotus"/></svg>
+    </div>
+
+    <div class="sec">Sannidhi <span></span></div>
+    <div class="grid">
+
+      <!-- pūjā: lamp with glow, marigold garland scrolling, leaves -->
+      <div class="c mod press" style="background:var(--t-puja)">
+        <svg class="flo" viewBox="0 0 40 40" style="color:var(--maroon)"><use href="#lotus"/></svg>
+        <div>
+          <h3>pūjā</h3>
+          <p class="s">Puja, step by step</p>
+        </div>
+        <svg class="scene" viewBox="0 0 150 64" aria-hidden="true">
+          <!-- scrolling marigold garland along the top -->
+          <rect x="0" y="2" width="168" height="10" fill="url(#garland)" class="garl" opacity=".85"/>
+          <path d="M0 8 Q75 2 150 8" fill="none" stroke="#2F6A48" stroke-width="1.4" opacity=".7"/>
+          <g fill="#8FB58A"><ellipse cx="20" cy="14" rx="5" ry="2.2" transform="rotate(-30 20 14)"/><ellipse cx="60" cy="13" rx="5" ry="2.2" transform="rotate(20 60 13)"/><ellipse cx="100" cy="13" rx="5" ry="2.2" transform="rotate(-20 100 13)"/><ellipse cx="136" cy="14" rx="5" ry="2.2" transform="rotate(25 136 14)"/></g>
+          <!-- light -->
+          <circle class="glow" cx="75" cy="36" r="22" fill="url(#lampGlow)"/>
+          <path class="flame" d="M75 22 C79 29 81 33 75 38 C69 33 71 29 75 22Z" fill="#E0A03A"/>
+          <path d="M60 40 H90 C90 52 84 56 75 56 C66 56 60 52 60 40Z" fill="#C9993A" stroke="#7B1F2B" stroke-width="1.6"/>
+          <!-- leaves and lotus either side -->
+          <use href="#leaf" x="34" y="46" width="14" height="14" style="color:#2F6A48"/>
+          <use href="#leaf" x="102" y="46" width="14" height="14" style="color:#2F6A48;transform:scaleX(-1);transform-origin:109px 53px"/>
+          <use href="#lotus" x="16" y="44" width="14" height="14" style="color:#B8476A"/>
+          <use href="#lotus" x="120" y="44" width="14" height="14" style="color:#B8476A"/>
+        </svg>
+      </div>
+
+      <!-- pañcāṅgam: kept as approved -->
+      <div class="c mod press" style="background:var(--t-cal)">
+        <svg class="flo" viewBox="0 0 40 40" style="color:var(--gold)"><use href="#kolam"/></svg>
+        <div>
+          <h3>pañcāṅgam</h3>
+          <p class="s">Calendar and good times</p>
+        </div>
+        <svg class="scene" viewBox="0 0 150 64" aria-hidden="true">
+          <rect x="6" y="28" width="138" height="8" rx="4" fill="#E6D3AE"/>
+          <rect x="30" y="28" width="46" height="8" rx="4" fill="#5E9A6B"/>
+          <g class="mark"><rect x="34" y="20" width="3" height="24" rx="1.5" fill="#26170F"/></g>
+          <g fill="#B8A07A"><circle cx="20" cy="50" r="2"/><circle cx="44" cy="50" r="2"/><circle cx="68" cy="50" r="2"/><circle cx="92" cy="50" r="2"/><circle cx="116" cy="50" r="2"/></g>
+          <circle class="gday" cx="128" cy="12" r="6" fill="#C9993A"/>
+          <text x="6" y="16" font-size="10" fill="#5A4636" font-family="Inter,sans-serif" font-weight="600">7:20 – 9:00</text>
+        </svg>
+      </div>
+
+      <!-- saṅkalpam: which nāmāvali, the count, and the group -->
+      <div class="c mod press" style="background:var(--t-sank)">
+        <svg class="flo" viewBox="0 0 40 40" style="color:var(--green)"><use href="#leaf"/></svg>
+        <div>
+          <h3>saṅkalpam</h3>
+          <p class="s">Japa, counted together</p>
+          <p class="live">Gaṇeśa nāmāvali · 108</p>
+          <div class="faces">
+            <i style="background:#2F6A48">D</i><i style="background:#B8476A">K</i><i style="background:#C9993A">S</i><i style="background:#2F6E74">+9</i>
+          </div>
+        </div>
+        <svg class="scene" viewBox="0 0 150 64" aria-hidden="true" style="height:56px">
+          <circle cx="75" cy="32" r="22" fill="none" stroke="#CFE0C6" stroke-width="5"/>
+          <circle class="arc" cx="75" cy="32" r="22" fill="none" stroke="#2F6A48" stroke-width="5" stroke-linecap="round" pathLength="100" transform="rotate(-90 75 32)"/>
+          <g fill="#2F6A48"><circle class="bead" cx="75" cy="10" r="2.2"/><circle class="bead" cx="93" cy="16" r="2.2"/><circle class="bead" cx="97" cy="32" r="2.2"/><circle class="bead" cx="90" cy="48" r="2.2"/><circle class="bead" cx="75" cy="54" r="2.2"/><circle class="bead" cx="57" cy="48" r="2.2"/></g>
+          <text x="75" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#26170F" font-family="Inter,sans-serif">54</text>
+        </svg>
+      </div>
+
+      <!-- kathā: tholu shadow-puppet of Gaṇeśa against a lamp-lit screen, the moon rising -->
+      <div class="c mod press" style="background:var(--t-story)">
+        <svg class="flo" viewBox="0 0 40 40" style="color:#3C4A7A"><use href="#marigold"/></svg>
+        <div>
+          <h3>kathā</h3>
+          <p class="s">Tholu shadow puppets</p>
+          <p class="live">Stories of many gods · 4 min</p>
+        </div>
+        <svg class="scene" viewBox="0 0 150 64" aria-hidden="true" style="height:56px">
+          <rect x="34" y="4" width="82" height="56" rx="8" fill="url(#screenGlow)" stroke="#8A5A12" stroke-width="2"/>
+          <path class="moon" d="M108 14 a7 7 0 1 0 6 11 a5.5 5.5 0 1 1 -6 -11z" fill="#FFF6EA"/>
+          <g fill="#3B2415">
+            <ellipse cx="72" cy="42" rx="13" ry="15"/>
+            <circle cx="72" cy="24" r="10"/>
+            <path d="M64 20 L66 10 L70 16 L72 8 L74 16 L78 10 L80 20Z"/>
+            <circle cx="72" cy="24" r="15" fill="none" stroke="#FFF6EA" stroke-width="1.2" opacity=".55"/>
+            <path d="M66 14 l3 -5 l3 5z"/>
+            <rect x="62" y="54" width="20" height="4" rx="2"/>
+          </g>
+          <circle cx="72" cy="24" r="2" fill="#FFE7B0" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- shloka: lotus at the centre of a muggu ring; sound ripples outward -->
+    <div class="c row press" style="background:var(--t-shloka)">
+      <div class="sc">
+        <svg viewBox="0 0 84 58" aria-hidden="true">
+          <circle class="ripple" cx="42" cy="29" r="14" fill="none" stroke="#C9993A" stroke-width="1.4"/>
+          <circle class="ripple r2" cx="42" cy="29" r="14" fill="none" stroke="#C9993A" stroke-width="1.4"/>
+          <circle class="ripple r3" cx="42" cy="29" r="14" fill="none" stroke="#C9993A" stroke-width="1.4"/>
+          <g class="kolamSpin" fill="#C9993A">
+            <circle cx="42" cy="6" r="1.4"/><circle cx="58" cy="10" r="1.4"/><circle cx="68" cy="25" r="1.4"/><circle cx="66" cy="42" r="1.4"/><circle cx="52" cy="54" r="1.4"/><circle cx="32" cy="54" r="1.4"/><circle cx="16" cy="42" r="1.4"/><circle cx="14" cy="25" r="1.4"/><circle cx="26" cy="10" r="1.4"/>
+          </g>
+          <svg x="26" y="13" width="32" height="32" viewBox="0 0 40 40" style="color:#8A5A12"><use href="#lotus"/></svg>
+        </svg>
+      </div>
+      <div class="txt"><b>Shloka for today</b><small>Sundarakāṇḍam · 1 sarga</small></div>
+      <span class="chev">›</span>
+    </div>
+
+    <!-- kuṭumbam: family silhouettes in shadow-puppet style -->
+    <div class="c row press" style="background:var(--t-fam)">
+      <div class="sc" style="background:radial-gradient(circle at 50% 40%,#FBE3D0,#F5C9B8)">
+        <svg viewBox="0 0 84 58" aria-hidden="true">
+          <g fill="#4A2330">
+            <g class="sway"><circle cx="24" cy="18" r="6"/><circle cx="24" cy="10" r="2.6"/><path d="M13 56 Q15 30 24 27 Q33 30 35 56Z"/></g>
+            <g class="sway" style="animation-delay:.5s"><circle cx="45" cy="15" r="6.5"/><path d="M35 56 Q36 27 45 24 Q54 27 55 56Z"/></g>
+            <g class="sway" style="animation-delay:1s"><circle cx="66" cy="27" r="5"/><path d="M59 56 Q60 38 66 36 Q72 38 73 56Z"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="txt"><b>Kuṭumbam</b><small>One family, many days</small><span class="live">Amma · 2 occasions</span></div>
+      <span class="chev">›</span>
+    </div>
+
+    <!-- buy something important: calendar ringed with lotus and marigold -->
+    <div class="c row press" style="background:var(--surface)">
+      <div class="sc" style="background:var(--t-find)">
+        <svg viewBox="0 0 84 58" aria-hidden="true">
+          <use href="#lotus" x="2" y="2" width="14" height="14" style="color:#B8476A"/>
+          <use href="#marigold" x="68" y="2" width="14" height="14" style="color:#E0A03A"/>
+          <use href="#leaf" x="2" y="42" width="14" height="14" style="color:#2F6A48"/>
+          <use href="#lotus" x="68" y="42" width="14" height="14" style="color:#B8476A"/>
+          <rect x="24" y="12" width="36" height="32" rx="6" fill="#FFF9EF" stroke="#4A5E74" stroke-width="1.4"/>
+          <rect x="24" y="12" width="36" height="8" rx="6" fill="#4A5E74"/>
+          <rect x="30" y="25" width="7" height="5" rx="1.5" fill="#E6DCCB"/><rect x="40" y="25" width="7" height="5" rx="1.5" fill="#E6DCCB"/>
+          <rect class="tw" x="50" y="25" width="7" height="5" rx="1.5" fill="#C9993A"/>
+          <rect x="30" y="34" width="7" height="5" rx="1.5" fill="#E6DCCB"/>
+        </svg>
+      </div>
+      <div class="txt"><b>Buy something important</b><small>Find a good day for your star</small></div>
+      <span class="chev">›</span>
+    </div>
+
+    <!-- puja shopping: marigold and leaves frame the checklist -->
+    <div class="c row press" style="background:var(--surface)">
+      <div class="sc" style="background:var(--t-shloka)">
+        <svg viewBox="0 0 84 58" aria-hidden="true">
+          <use href="#marigold" x="-4" y="-4" width="16" height="16" style="color:#E0A03A"/>
+          <use href="#leaf" x="-2" y="40" width="14" height="14" style="color:#2F6A48"/>
+          <use href="#marigold" x="68" y="44" width="14" height="14" style="color:#E0A03A"/>
+          <g fill="none" stroke="#8A5A12" stroke-width="1.6" stroke-linecap="round"><path d="M18 16 h30 M18 27 h26 M18 38 h22"/></g>
+          <path class="tk" d="M56 16 l3 3 l6 -6" fill="none" stroke="#2F6A48" stroke-width="2" stroke-linecap="round"/>
+          <path class="tk" d="M56 27 l3 3 l6 -6" fill="none" stroke="#2F6A48" stroke-width="2" stroke-linecap="round"/>
+          <path class="tk" d="M56 38 l3 3 l6 -6" fill="none" stroke="#2F6A48" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="txt"><b>Puja shopping</b><small>Satyanārāyaṇa · 21 items · 2 ready</small></div>
+      <span class="chev">›</span>
+    </div>
+
+    <div class="c sadh press">
+      <div class="txt"><b>My sādhana</b><small>Today · 1 saṅkalpam kept</small></div>
+      <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
