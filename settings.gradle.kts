@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 rootProject.name = "Sannidhi"
 
 include(":app")
+include(":shared")

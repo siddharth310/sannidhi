@@ -1,0 +1,319 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 /* SannidhiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* SannidhiApp.swift */; };
+		B10000000000000000000010 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* OnboardingView.swift */; };
+		B10000000000000000000011 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* HomeView.swift */; };
+		B10000000000000000000012 /* Chrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* Chrome.swift */; };
+		B10000000000000000000013 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000013 /* Catalog.swift */; };
+		B10000000000000000000014 /* master.json in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000014 /* master.json */; };
+		B10000000000000000000015 /* deities.json in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000015 /* deities.json */; };
+		B10000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* Assets.xcassets */; };
+		B10000000000000000000004 /* strings-en.xml in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* strings-en.xml */; };
+		B10000000000000000000005 /* strings-te.xml in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* strings-te.xml */; };
+		B10000000000000000000006 /* strings-hi.xml in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* strings-hi.xml */; };
+		B10000000000000000000007 /* cormorant_garamond.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007 /* cormorant_garamond.ttf */; };
+		B10000000000000000000008 /* inter_regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000008 /* inter_regular.ttf */; };
+		B10000000000000000000009 /* inter_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* inter_medium.ttf */; };
+		B1000000000000000000000A /* noto_serif_telugu.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* noto_serif_telugu.ttf */; };
+		B1000000000000000000000B /* noto_serif_devanagari.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* noto_serif_devanagari.ttf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000001 /* SannidhiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SannidhiApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000010 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A10000000000000000000011 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A10000000000000000000012 /* Chrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chrome.swift; sourceTree = "<group>"; };
+		A10000000000000000000013 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		A10000000000000000000014 /* master.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = master.json; path = ../../../app/src/main/assets/content/master.json; sourceTree = "<group>"; };
+		A10000000000000000000015 /* deities.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = deities.json; path = ../../../app/src/main/assets/content/deities.json; sourceTree = "<group>"; };
+		A10000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000004 /* strings-en.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "strings-en.xml"; sourceTree = "<group>"; };
+		A10000000000000000000005 /* strings-te.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "strings-te.xml"; sourceTree = "<group>"; };
+		A10000000000000000000006 /* strings-hi.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "strings-hi.xml"; sourceTree = "<group>"; };
+		A10000000000000000000007 /* cormorant_garamond.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = cormorant_garamond.ttf; path = ../../../shared/src/androidMain/res/font/cormorant_garamond.ttf; sourceTree = "<group>"; };
+		A10000000000000000000008 /* inter_regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = inter_regular.ttf; path = ../../../shared/src/androidMain/res/font/inter_regular.ttf; sourceTree = "<group>"; };
+		A10000000000000000000009 /* inter_medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = inter_medium.ttf; path = ../../../shared/src/androidMain/res/font/inter_medium.ttf; sourceTree = "<group>"; };
+		A1000000000000000000000A /* noto_serif_telugu.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_serif_telugu.ttf; path = ../../../shared/src/androidMain/res/font/noto_serif_telugu.ttf; sourceTree = "<group>"; };
+		A1000000000000000000000B /* noto_serif_devanagari.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_serif_devanagari.ttf; path = ../../../shared/src/androidMain/res/font/noto_serif_devanagari.ttf; sourceTree = "<group>"; };
+		A1000000000000000000000D /* Sannidhi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sannidhi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000003 /* iosApp */,
+				C10000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C10000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1000000000000000000000D /* Sannidhi.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000003 /* iosApp */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000001 /* SannidhiApp.swift */,
+				A10000000000000000000010 /* OnboardingView.swift */,
+				A10000000000000000000011 /* HomeView.swift */,
+				A10000000000000000000012 /* Chrome.swift */,
+				A10000000000000000000013 /* Catalog.swift */,
+				A10000000000000000000002 /* Info.plist */,
+				A10000000000000000000003 /* Assets.xcassets */,
+				C10000000000000000000004 /* Resources */,
+			);
+			path = iosApp;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000004 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000004 /* strings-en.xml */,
+				A10000000000000000000005 /* strings-te.xml */,
+				A10000000000000000000006 /* strings-hi.xml */,
+				A10000000000000000000007 /* cormorant_garamond.ttf */,
+				A10000000000000000000008 /* inter_regular.ttf */,
+				A10000000000000000000009 /* inter_medium.ttf */,
+				A1000000000000000000000A /* noto_serif_telugu.ttf */,
+				A1000000000000000000000B /* noto_serif_devanagari.ttf */,
+				A10000000000000000000014 /* master.json */,
+				A10000000000000000000015 /* deities.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* Sannidhi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = G10000000000000000000002 /* Build configuration list for PBXNativeTarget "Sannidhi" */;
+			buildPhases = (
+				D10000000000000000000004 /* Copy chrome strings */,
+				D10000000000000000000001 /* Sources */,
+				D10000000000000000000002 /* Frameworks */,
+				D10000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Sannidhi;
+			productName = Sannidhi;
+			productReference = A1000000000000000000000D /* Sannidhi.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = G10000000000000000000001 /* Build configuration list for PBXProject "iosApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C10000000000000000000001;
+			productRefGroup = C10000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000000000000000000001 /* Sannidhi */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D10000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000003 /* Assets.xcassets in Resources */,
+				B10000000000000000000004 /* strings-en.xml in Resources */,
+				B10000000000000000000005 /* strings-te.xml in Resources */,
+				B10000000000000000000006 /* strings-hi.xml in Resources */,
+				B10000000000000000000007 /* cormorant_garamond.ttf in Resources */,
+				B10000000000000000000008 /* inter_regular.ttf in Resources */,
+				B10000000000000000000009 /* inter_medium.ttf in Resources */,
+				B1000000000000000000000A /* noto_serif_telugu.ttf in Resources */,
+				B1000000000000000000000B /* noto_serif_devanagari.ttf in Resources */,
+				B10000000000000000000014 /* master.json in Resources */,
+				B10000000000000000000015 /* deities.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		D10000000000000000000004 /* Copy chrome strings */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy chrome strings";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\ncd \"$SRCROOT/..\"\ncp \"shared/src/androidMain/res/values/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-en.xml\"\ncp \"shared/src/androidMain/res/values-te/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-te.xml\"\ncp \"shared/src/androidMain/res/values-hi/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-hi.xml\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D10000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* SannidhiApp.swift in Sources */,
+				B10000000000000000000010 /* OnboardingView.swift in Sources */,
+				B10000000000000000000011 /* HomeView.swift in Sources */,
+				B10000000000000000000012 /* Chrome.swift in Sources */,
+				B10000000000000000000013 /* Catalog.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		H10000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		H10000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		H10000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iosApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smaranam.app;
+				PRODUCT_NAME = Sannidhi;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		H10000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iosApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smaranam.app;
+				PRODUCT_NAME = Sannidhi;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		G10000000000000000000001 /* Build configuration list for PBXProject "iosApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H10000000000000000000001 /* Debug */,
+				H10000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		G10000000000000000000002 /* Build configuration list for PBXNativeTarget "Sannidhi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H10000000000000000000003 /* Debug */,
+				H10000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F10000000000000000000001 /* Project object */;
+}

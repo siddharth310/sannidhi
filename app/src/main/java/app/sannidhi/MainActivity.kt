@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.WindowCompat
+import app.sannidhi.platform.AndroidPlatform
 import app.sannidhi.ui.navigation.SannidhiNavHost
 import app.sannidhi.ui.theme.SannidhiTheme
 import java.util.Locale
@@ -25,6 +26,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         WindowCompat.setDecorFitsSystemWindows(window, false)
+        AndroidPlatform.activity = this
         val app = application as SannidhiApplication
         setContent {
             val settings by app.container.settingsStore.settings.collectAsState(initial = null)

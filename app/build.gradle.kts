@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
 }
 
 android {
@@ -49,6 +48,11 @@ android {
         noCompress += "mp4"
     }
 
+    sourceSets.getByName("main") {
+        assets.exclude("**/* 2.*")
+        assets.exclude("**/* 3.*")
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -56,7 +60,18 @@ android {
     }
 }
 
+tasks.matching { it.name.startsWith("compress") && it.name.endsWith("Assets") }.configureEach {
+    doFirst {
+        val root = layout.buildDirectory.dir("intermediates/assets").get().asFile
+        if (!root.exists()) return@doFirst
+        root.walkTopDown()
+            .filter { it.isFile && (it.name.contains(" 2.") || it.name.contains(" 3.")) }
+            .forEach { it.delete() }
+    }
+}
+
 dependencies {
+    implementation(project(":shared"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
@@ -71,15 +86,8 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.appcompat)
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
     implementation(libs.kotlinx.coroutines.android)
-    ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui)
     implementation("com.caverock:androidsvg-aar:1.4")
