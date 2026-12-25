@@ -1,6 +1,8 @@
 package app.sannidhi.practice
 
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Person(
     val id: String,
     val name: String,
@@ -23,6 +25,7 @@ data class Person(
     val nearEdge: Boolean = false,
 )
 
+@Serializable
 data class FamilyDay(
     val id: String,
     val personId: String,
@@ -33,6 +36,7 @@ data class FamilyDay(
     val time: String = "",
 )
 
+@Serializable
 data class ChantGroup(
     val id: String,
     val sankalpamId: String,

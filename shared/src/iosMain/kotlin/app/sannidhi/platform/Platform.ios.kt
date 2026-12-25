@@ -19,6 +19,7 @@ import platform.AVFoundation.seekToTime
 import platform.CoreMedia.CMTimeGetSeconds
 import platform.CoreMedia.CMTimeMake
 import platform.Foundation.NSBundle
+import platform.Foundation.NSUUID
 import platform.Foundation.NSError
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSURL
@@ -34,10 +35,12 @@ import platform.UIKit.UIWindowScene
 import platform.darwin.NSObjectProtocol
 
 @OptIn(ExperimentalForeignApi::class)
-private class IosChant : ChantAudio {
+internal class IosChant : ChantAudio {
     private val player = AVPlayer()
-    private var speed = 1f
+    var rate: Float = 1f
+        private set
     private var looping = false
+    var onEnded: (() -> Unit)? = null
     private var endObserver: NSObjectProtocol? = null
     private var commandsReady = false
 
@@ -54,12 +57,12 @@ private class IosChant : ChantAudio {
         watchEnd(item)
         nowPlaying(title)
         enableRemoteCommands()
-        if (player.rate > 0f) player.rate = speed
+        if (player.rate > 0f) player.rate = rate
     }
 
     override fun play() {
         player.play()
-        player.rate = speed
+        player.rate = rate
     }
 
     override fun pause() {
@@ -67,7 +70,7 @@ private class IosChant : ChantAudio {
     }
 
     override fun setSpeed(speed: Float) {
-        this.speed = speed
+        this.rate = speed
         if (player.rate > 0f) player.rate = speed
     }
 
@@ -91,9 +94,10 @@ private class IosChant : ChantAudio {
             item,
             null,
         ) { _ ->
+            onEnded?.invoke()
             if (looping) {
                 player.seekToTime(CMTimeMake(value = 0, timescale = 1))
-                player.rate = speed
+                player.rate = rate
             }
         }
     }
@@ -119,9 +123,9 @@ private class IosChant : ChantAudio {
     }
 }
 
-private val chant = IosChant()
+internal val iosChant = IosChant()
 
-actual fun chantAudio(): ChantAudio = chant
+actual fun chantAudio(): ChantAudio = iosChant
 
 actual fun setKeepScreenOn(on: Boolean) {
     UIApplication.sharedApplication.idleTimerDisabled = on
@@ -142,6 +146,13 @@ actual fun shareText(text: String) {
     root.presentViewController(activity, animated = true, completion = null)
 }
 
+actual fun randomUuid(): String = NSUUID().UUIDString
+
+@OptIn(kotlin.experimental.ExperimentalNativeApi::class)
+actual val isDebugBuild: Boolean = kotlin.native.Platform.isDebugBinary
+
+actual val appVersionName: String = "0.3.0-dev"
+
 @OptIn(ExperimentalForeignApi::class)
 fun bundledAudio(file: String): String? {
     val relative = if (file.startsWith("content/")) file else "content/audio/$file"
@@ -153,8 +164,9 @@ fun bundledPath(relative: String): String? {
     val bundle = NSBundle.mainBundle
     val name = relative.substringAfterLast('/')
     val directory = relative.substringBeforeLast('/', "")
-    val base = name.substringBeforeLast('.')
-    val ext = name.substringAfterLast('.', "")
+    val dot = name.lastIndexOf('.')
+    val base = if (dot > 0) name.substring(0, dot) else name
+    val ext = if (dot > 0) name.substring(dot + 1) else null
     return if (directory.isEmpty()) bundle.pathForResource(base, ext)
     else bundle.pathForResource(base, ext, directory)
 }

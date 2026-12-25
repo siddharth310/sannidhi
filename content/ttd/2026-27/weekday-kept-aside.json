@@ -1,0 +1,58 @@
+{
+  "source_page": 83,
+  "unit": "hour",
+  "unit_verified": false,
+  "needs_verification": true,
+  "note": "Page 83 column headers print ఘంటలు. The unit stays unverified until a known clock time is checked.",
+  "weekdays": [
+    {
+      "weekday": "sun",
+      "name_te": "ఆది",
+      "rahu": { "start": "4½", "end": "6" },
+      "yamagandam": { "start": "12", "end": "1½" },
+      "gulika": { "start": "3", "end": "4½" }
+    },
+    {
+      "weekday": "mon",
+      "name_te": "సోమ",
+      "rahu": { "start": "7½", "end": "9" },
+      "yamagandam": { "start": "10½", "end": "12" },
+      "gulika": { "start": "1½", "end": "3" }
+    },
+    {
+      "weekday": "tue",
+      "name_te": "మంగళ",
+      "rahu": { "start": "3", "end": "4½" },
+      "yamagandam": { "start": "9", "end": "10½" },
+      "gulika": { "start": "12", "end": "1½" }
+    },
+    {
+      "weekday": "wed",
+      "name_te": "బుధ",
+      "rahu": { "start": "12", "end": "1½" },
+      "yamagandam": { "start": "7½", "end": "9" },
+      "gulika": { "start": "10½", "end": "12" }
+    },
+    {
+      "weekday": "thu",
+      "name_te": "గురు",
+      "rahu": { "start": "1½", "end": "3" },
+      "yamagandam": { "start": "6", "end": "7½" },
+      "gulika": { "start": "9", "end": "10½" }
+    },
+    {
+      "weekday": "fri",
+      "name_te": "శుక్ర",
+      "rahu": { "start": "10½", "end": "12" },
+      "yamagandam": { "start": "3", "end": "4½" },
+      "gulika": { "start": "7½", "end": "9" }
+    },
+    {
+      "weekday": "sat",
+      "name_te": "శని",
+      "rahu": { "start": "9", "end": "10½" },
+      "yamagandam": { "start": "1½", "end": "3" },
+      "gulika": { "start": "6", "end": "7½" }
+    }
+  ]
+}

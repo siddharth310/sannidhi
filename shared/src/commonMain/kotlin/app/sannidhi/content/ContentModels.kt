@@ -417,9 +417,20 @@ data class NatureLine(val id: String, val line_en: String = "")
 @Serializable
 data class MuhurtamPack(
     val status: String = "draft",
+    @SerialName("wednesday_abhijit_buyable") val wednesdayAbhijitBuyable: Boolean = false,
     val categories: List<MuhurtamChoice> = emptyList(),
     val natures: List<NatureLine> = emptyList(),
     val tara: List<TaraLine> = emptyList(),
+)
+
+@Serializable
+data class KeptAsideWeekday(
+    val weekday: String,
+    @SerialName("rahu_part") val rahuPart: Int,
+    @SerialName("yamagandam_part") val yamagandamPart: Int,
+    @SerialName("gulika_part") val gulikaPart: Int,
+    val durmuhurtam: Int,
+    val confirm: String = "",
 )
 
 @Serializable

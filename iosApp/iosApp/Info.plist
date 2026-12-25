@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -30,6 +32,10 @@
 		<string>noto_serif_telugu.ttf</string>
 		<string>noto_serif_devanagari.ttf</string>
 	</array>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Sannidhi can add a chosen good day to your calendar.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Sannidhi can add a chosen good day to your calendar.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

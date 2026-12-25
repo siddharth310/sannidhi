@@ -10,16 +10,16 @@ import app.sannidhi.settings.AppSettingsStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class AppContainer(context: Context) {
+class AppContainer(context: Context) : AppServices {
     private val appContext = context.applicationContext
     private val practiceBundle = AndroidPracticeBundle(appContext)
 
-    val settingsStore = AppSettingsStore(appContext)
-    val contentRepository: ContentRepository = ContentRepository(AndroidContentSource(appContext))
-    val practiceRepository: PracticeRepository = practiceBundle.practice
-    val household: HouseholdRepository = practiceBundle.household
+    override val settingsStore = AppSettingsStore(appContext)
+    override val contentRepository: ContentRepository = ContentRepository(AndroidContentSource(appContext))
+    override val practiceRepository: PracticeRepository = practiceBundle.practice
+    override val household: HouseholdRepository = practiceBundle.household
 
-    suspend fun clearPersonalData() {
+    override suspend fun clearPersonalData() {
         settingsStore.clear()
         withContext(Dispatchers.IO) {
             practiceBundle.clearAll()

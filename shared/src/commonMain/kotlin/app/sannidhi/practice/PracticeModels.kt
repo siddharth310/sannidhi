@@ -1,7 +1,9 @@
 package app.sannidhi.practice
 
+import kotlinx.serialization.Serializable
 
 /** A resolution to chant, alone for now. Groups use the same row later. */
+@Serializable
 data class Sankalpam(
     val id: String,
     val kind: String,
@@ -19,6 +21,7 @@ data class Sankalpam(
 )
 
 /** One saved count. A cut-off recitation is never written. */
+@Serializable
 data class PracticeEntry(
     val id: String,
     val sankalpamId: String,

@@ -23,7 +23,18 @@
 		B10000000000000000000009 /* inter_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* inter_medium.ttf */; };
 		B1000000000000000000000A /* noto_serif_telugu.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* noto_serif_telugu.ttf */; };
 		B1000000000000000000000B /* noto_serif_devanagari.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* noto_serif_devanagari.ttf */; };
+		B20000000000000000000001 /* WalkUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* WalkUITests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		P20000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000001;
+			remoteInfo = Sannidhi;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000001 /* SannidhiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SannidhiApp.swift; sourceTree = "<group>"; };
@@ -44,10 +55,19 @@
 		A1000000000000000000000A /* noto_serif_telugu.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_serif_telugu.ttf; path = ../../../shared/src/androidMain/res/font/noto_serif_telugu.ttf; sourceTree = "<group>"; };
 		A1000000000000000000000B /* noto_serif_devanagari.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_serif_devanagari.ttf; path = ../../../shared/src/androidMain/res/font/noto_serif_devanagari.ttf; sourceTree = "<group>"; };
 		A1000000000000000000000D /* Sannidhi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sannidhi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000001 /* WalkUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkUITests.swift; sourceTree = "<group>"; };
+		A2000000000000000000000D /* SannidhiUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SannidhiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		D10000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D20000000000000000000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -61,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				C10000000000000000000003 /* iosApp */,
+				C20000000000000000000001 /* SannidhiUITests */,
 				C10000000000000000000002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -69,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				A1000000000000000000000D /* Sannidhi.app */,
+				A2000000000000000000000D /* SannidhiUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -105,6 +127,14 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		C20000000000000000000001 /* SannidhiUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* WalkUITests.swift */,
+			);
+			path = SannidhiUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -112,6 +142,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = G10000000000000000000002 /* Build configuration list for PBXNativeTarget "Sannidhi" */;
 			buildPhases = (
+				D10000000000000000000005 /* Compile Kotlin */,
 				D10000000000000000000004 /* Copy chrome strings */,
 				D10000000000000000000001 /* Sources */,
 				D10000000000000000000002 /* Frameworks */,
@@ -125,6 +156,23 @@
 			productName = Sannidhi;
 			productReference = A1000000000000000000000D /* Sannidhi.app */;
 			productType = "com.apple.product-type.application";
+		};
+		E20000000000000000000001 /* SannidhiUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = G20000000000000000000001 /* Build configuration list for PBXNativeTarget "SannidhiUITests" */;
+			buildPhases = (
+				D20000000000000000000001 /* Sources */,
+				D20000000000000000000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				Q20000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = SannidhiUITests;
+			productName = SannidhiUITests;
+			productReference = A2000000000000000000000D /* SannidhiUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -149,6 +197,7 @@
 			projectRoot = "";
 			targets = (
 				E10000000000000000000001 /* Sannidhi */,
+				E20000000000000000000001 /* SannidhiUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -188,7 +237,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\ncd \"$SRCROOT/..\"\ncp \"shared/src/androidMain/res/values/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-en.xml\"\ncp \"shared/src/androidMain/res/values-te/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-te.xml\"\ncp \"shared/src/androidMain/res/values-hi/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-hi.xml\"\n";
+			shellScript = "set -e\ncd \"$SRCROOT/..\"\ncp \"shared/src/androidMain/res/values/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-en.xml\"\ncp \"shared/src/androidMain/res/values-te/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-te.xml\"\ncp \"shared/src/androidMain/res/values-hi/strings.xml\" \"$SRCROOT/iosApp/Resources/strings-hi.xml\"\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nmkdir -p \"$DEST\"\nrsync -a --exclude '* 2.*' --exclude '* 3.*' \"app/src/main/assets/\" \"$DEST/\"\n";
+		};
+		D10000000000000000000005 /* Compile Kotlin */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Compile Kotlin";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nif [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  exit 0\nfi\ncd \"$SRCROOT/..\"\nexport PATH=\"/usr/bin:/bin:/usr/sbin:/sbin:$PATH\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode --console=plain\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -198,14 +262,26 @@
 			buildActionMask = 2147483647;
 			files = (
 				B10000000000000000000001 /* SannidhiApp.swift in Sources */,
-				B10000000000000000000010 /* OnboardingView.swift in Sources */,
-				B10000000000000000000011 /* HomeView.swift in Sources */,
-				B10000000000000000000012 /* Chrome.swift in Sources */,
-				B10000000000000000000013 /* Catalog.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D20000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B20000000000000000000001 /* WalkUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		Q20000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000000000000000000001 /* Sannidhi */;
+			targetProxy = P20000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		H10000000000000000000001 /* Debug */ = {
@@ -249,12 +325,21 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = iosApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.3.0;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					"shared",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.smaranam.app;
 				PRODUCT_NAME = Sannidhi;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -277,18 +362,67 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = iosApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.3.0;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					"shared",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.smaranam.app;
 				PRODUCT_NAME = Sannidhi;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		H20000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smaranam.app.uitests;
+				PRODUCT_NAME = SannidhiUITests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Sannidhi;
+			};
+			name = Debug;
+		};
+		H20000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smaranam.app.uitests;
+				PRODUCT_NAME = SannidhiUITests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Sannidhi;
 			};
 			name = Release;
 		};
@@ -309,6 +443,15 @@
 			buildConfigurations = (
 				H10000000000000000000003 /* Debug */,
 				H10000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		G20000000000000000000001 /* Build configuration list for PBXNativeTarget "SannidhiUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H20000000000000000000001 /* Debug */,
+				H20000000000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

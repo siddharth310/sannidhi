@@ -1,5 +1,7 @@
 package app.sannidhi.ui.calendar
 
+import app.sannidhi.time.*
+
 import app.sannidhi.content.CalendarDay
 import app.sannidhi.content.Lang
 import app.sannidhi.content.VarjyamOffset
@@ -8,11 +10,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
 
 class CalendarRecheckTest {
     @Test

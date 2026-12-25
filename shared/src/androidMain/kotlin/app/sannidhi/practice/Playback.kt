@@ -1,5 +1,9 @@
 package app.sannidhi.practice
 
+import app.sannidhi.platform.randomUuid
+
+import app.sannidhi.time.*
+
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -24,20 +28,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import app.sannidhi.platform.NowPlaying
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.util.UUID
 
 /**
  * One player for Sankalpam. Counting happens here so it continues with the screen locked.
  * A recitation that does not reach its end is never added.
  */
-data class NowPlaying(val sankalpamId: String, val title: String, val playing: Boolean)
-
-/** The app sets this in Application.onCreate so the player can read practice data. */
-object PracticeAccess {
-    var repository: (() -> PracticeRepository?)? = null
-}
 
 fun launcherIntent(context: Context): Intent =
     Intent().setClassName(context, "app.sannidhi.MainActivity")
@@ -206,7 +203,7 @@ object Playback {
         val now = android.os.SystemClock.elapsedRealtime()
         if (now - lastFinishAt < 400) return
         lastFinishAt = now
-        val id = sessionId ?: UUID.randomUUID().toString().also { sessionId = it }
+        val id = sessionId ?: randomUuid().also { sessionId = it }
         sessionCount += 1
         val count = sessionCount
         val sankalpam = sankalpamId

@@ -1,0 +1,196 @@
+{
+  "source_page": 52,
+  "needs_verification": true,
+  "note": "Read from the upright page 52 table. Nakshatra names are stored as the book's abbreviations.",
+  "rules": [
+    {
+      "id": "nishekam",
+      "purpose_te": "నిషేకము",
+      "tithis": [2, 3, 5, 7, 10],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "ఉ.ఫ", "హస్త", "స్వా", "అనూ", "ఉ.షా", "శ్ర", "శత", "ఉ.భా"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "garbhadhanam",
+      "purpose_te": "గర్భాధానము",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["రో", "మృ", "పున", "పుష్య", "ఉ.ఫ", "హ", "చి", "స్వా", "అనూ", "ఉ.షా", "శత", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "pumsavanam",
+      "purpose_te": "పుంసవనము",
+      "tithis": [2, 3, 5, 7],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పున", "పుష్య", "ఉ.ఫ", "హ", "చి", "స్వా", "అనూ", "మూ", "ఉ.షా"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "simantam",
+      "purpose_te": "సీమంతము",
+      "tithis": [7, 10, 13],
+      "weekdays": ["fri"],
+      "nakshatras": ["శ్ర", "ధ", "శత", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "jatakarma-namakaranam",
+      "purpose_te": "జాతకర్మనామకరణ",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పున", "పు", "ఉ.ఫ", "హ", "స్వా", "అనూ", "ఉ.షా", "శ్ర", "ధ", "శత", "ఉ.భా"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "dolarohanam",
+      "purpose_te": "డోలారోహణం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పున", "పుష్య", "ఉ.ఫ", "హ", "చి", "అనూ", "ఉ.షా", "శ్ర", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "annaprasanam",
+      "purpose_te": "అన్నప్రాశనం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పున", "పు", "ఉ.ఫ", "హ", "చి", "స్వా", "అనూ", "ఉ.షా", "శ్రవ", "ధ", "శత", "ఉ.భా", "రేవతి"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "karnavedha",
+      "purpose_te": "కర్ణవేధ",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "మృ", "పున", "పుష్య", "ఉ.ఫ", "హస్త", "చి", "అనూ", "ఉ.షా", "శ్ర", "ధ", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "kesakhandanam",
+      "purpose_te": "కేశఖండనము",
+      "tithis": [2, 3, 5, 7, 10],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "మృ", "పున", "పుష్య", "హ", "చి", "స్వా", "శ్ర", "ధ", "శత", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "aksharabhyasam",
+      "purpose_te": "అక్షరాభ్యాసము",
+      "tithis": [2, 3, 5, 7, 10],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "పున", "పుష్య", "హ", "చి", "స్వా", "అనూ", "శ్ర", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "vidyabhyasam",
+      "purpose_te": "విద్యాభ్యాసము",
+      "tithis": [2, 3, 5, 7, 10],
+      "weekdays": ["sun", "mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "మృ", "పున", "పుష్య", "ఆర్ద్ర", "ఆశ్లే", "హ", "చి", "స్వా", "అనూ", "మూల", "శ్ర"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "upanayanam",
+      "purpose_te": "ఉపనయనము",
+      "tithis": [2, 3, 5, 7, 10],
+      "weekdays": ["wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పున", "పుష్య", "ఉ.ఫ", "హ", "చి", "స్వా", "అనూ", "ఉ.షా", "శ్ర", "ధ", "శత", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "vivaham",
+      "purpose_te": "వివాహం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["wed", "thu", "fri"],
+      "nakshatras": ["రో", "మృ", "మఘ", "ఉ.ఫ", "హ", "స్వా", "అనూ", "మూ", "ఉ.షా", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "nutana-vastra-dharanam",
+      "purpose_te": "నూతనవస్త్రధారణం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పున", "పుష్య", "ఉ.ఫ", "హ", "చి", "స్వా", "అనూ", "మూ", "ఉ.షా", "శ్ర", "ధ", "శత", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "sankusthapanam",
+      "purpose_te": "శంకుస్థాపనం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పుష్య", "ఉ.ఫ", "హ", "చిత్త", "స్వా", "అనూ", "ఉ.షా", "శ్ర", "ధ", "శత", "ఉ.భా"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "grihapravesam",
+      "purpose_te": "గృహప్రవేశం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["wed", "thu", "fri"],
+      "nakshatras": ["రో", "మృ", "ఉ.ఫ", "చి", "అనూ", "ఉ.షా", "ధ", "శత", "ఉ.భా", "రే"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "kuparambham",
+      "purpose_te": "కూపారంభం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "thu", "fri"],
+      "nakshatras": ["రో", "పుష్య", "మృ", "ఉ.ఫ", "హ", "అనూ", "ఉ.షా", "శత", "ఉ.భా"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "prayanam",
+      "purpose_te": "ప్రయాణం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "మృ", "పున", "పుష్య", "హ", "అనూ", "శ్ర", "ధ", "రే", "మూల"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "bijavapanam",
+      "purpose_te": "బీజావాపనం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పుష్య", "ఉ.ఫ", "హ", "స్వా", "అనూ", "ఉ.షా", "శత", "ధ", "ఉ.భా", "రేవతి"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "kshauram",
+      "purpose_te": "క్షౌరం",
+      "tithis": [2, 3, 5, 7, 10],
+      "weekdays": ["mon", "wed"],
+      "nakshatras": ["అశ్వి", "మృ", "పున", "పు", "హ", "చి", "స్వా", "శ్ర", "ధ", "శత"],
+      "source_page": 52,
+      "needs_verification": true
+    },
+    {
+      "id": "vanijyam",
+      "purpose_te": "వాణిజ్యం",
+      "tithis": [2, 3, 5, 7, 10, 13],
+      "weekdays": ["mon", "wed", "thu", "fri"],
+      "nakshatras": ["అశ్వి", "రో", "మృ", "పుష్య", "హ", "చి", "అనూ", "రేవ", "ఉ.ఫ", "ఉ.షా", "ఉ.భా"],
+      "source_page": 52,
+      "needs_verification": true
+    }
+  ]
+}

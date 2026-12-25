@@ -45,12 +45,26 @@ def write_household(out_dir, write_json):
         {"n": int(row["n"]), "name_en": row["name_en"], "meaning_en": row["meaning_en"]}
         for row in _rows(os.path.join(src, "muhurtam", "tara.csv"))
     ]
+    flags = {row["key"]: row["value"] for row in _rows(os.path.join(src, "muhurtam", "flags.csv"))}
+    wednesday = str(flags.get("wednesday_abhijit_buyable", "false")).strip().lower() == "true"
     write_json(os.path.join(out_dir, "muhurtam.json"), {
         "status": "draft",
+        "wednesday_abhijit_buyable": wednesday,
         "categories": grouped,
         "natures": natures,
         "tara": tara,
     })
+    kept = []
+    for row in _rows(os.path.join(src, "calendar", "kept-aside-weekday.csv")):
+        kept.append({
+            "weekday": row["weekday"],
+            "rahu_part": int(row["rahu_part"]),
+            "yamagandam_part": int(row["yamagandam_part"]),
+            "gulika_part": int(row["gulika_part"]),
+            "durmuhurtam": int(row["durmuhurtam"]),
+            "confirm": row.get("confirm", ""),
+        })
+    write_json(os.path.join(out_dir, "calendar", "kept-aside-weekday.json"), kept)
     wishes = _rows(os.path.join(src, "family", "wishes.csv"))
     dishes = _rows(os.path.join(src, "family", "dishes.csv"))
     acts = _rows(os.path.join(src, "family", "acts.csv"))

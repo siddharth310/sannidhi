@@ -1,0 +1,2683 @@
+{
+  "source": "content/ttd/2026-27/source/SRI_PARABHAVANAMA_SAMVATSARA_PANCHANGAM_2026-2027.pdf",
+  "from": "2026-12-01",
+  "to": "2027-04-07",
+  "days": [
+    {
+      "date": "2026-12-01",
+      "weekday": "tue",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "తె. 4-04"
+      },
+      "nakshatra": {
+        "name": "మఘ",
+        "end": "ప.2-38",
+        "next": "పుబ్బ"
+      },
+      "yoga": "వైధృతి పా.6-07",
+      "karana": "బాలువ పా.4-53; కౌలువ తె. 4-04",
+      "varjyam": {
+        "start": "రా.10-21",
+        "end": "11-54"
+      },
+      "source_page": 134,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-02",
+      "weekday": "wed",
+      "tithi": {
+        "name": "నవమి",
+        "end": "రా. 2-48"
+      },
+      "nakshatra": {
+        "name": "పుబ్బ",
+        "end": "ప.1-47",
+        "next": "ఉత్తర"
+      },
+      "yoga": "విష్కంభం ప.3-42",
+      "karana": "తైతుల ప.3-26; గరజి రా. 2-48",
+      "varjyam": {
+        "start": "రా.8-51",
+        "end": "10-25"
+      },
+      "source_page": 134,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-03",
+      "weekday": "thu",
+      "tithi": {
+        "name": "దశమి",
+        "end": "రా.1-59"
+      },
+      "nakshatra": {
+        "name": "ఉత్తర",
+        "end": "ప.1-20",
+        "next": "హస్త"
+      },
+      "yoga": "ప్రీతి ప.1-37",
+      "karana": "వణజి ప.2-24; విష్టి రా.1-59",
+      "varjyam": {
+        "start": "రా.9-44",
+        "end": "11-20"
+      },
+      "source_page": 134,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-04",
+      "weekday": "fri",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "రా.1-36"
+      },
+      "nakshatra": {
+        "name": "హస్త",
+        "end": "ప.1-19",
+        "next": "చిత్ర"
+      },
+      "yoga": "ఆయుష్మాన్ ప.11-53",
+      "karana": "బవ ప.1-48; బాలువ రా.1-36",
+      "varjyam": {
+        "start": "రా.9-29",
+        "end": "11-07"
+      },
+      "source_page": 134,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-05",
+      "weekday": "sat",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "రా.1-45"
+      },
+      "nakshatra": {
+        "name": "చిత్ర",
+        "end": "ప.1-48",
+        "next": "స్వాతి"
+      },
+      "yoga": "సౌభాగ్యం ఉ.10-32",
+      "karana": "కౌలువ ప.1-41; తైతుల రా.1-45",
+      "varjyam": {
+        "start": "రా.7-38",
+        "end": "9-17"
+      },
+      "source_page": 134,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-06",
+      "weekday": "sun",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "రా.2-23"
+      },
+      "nakshatra": {
+        "name": "స్వాతి",
+        "end": "ప.2-46",
+        "next": "విశాఖ"
+      },
+      "yoga": "శోభనం ఉ.9-34",
+      "karana": "గరజి ప.2-04; వణజి రా.2-23",
+      "varjyam": {
+        "start": "రా.8-42",
+        "end": "10-24"
+      },
+      "source_page": 135,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-07",
+      "weekday": "mon",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "తె.3-32"
+      },
+      "nakshatra": {
+        "name": "విశాఖ",
+        "end": "సా.4-14",
+        "next": "అనురాధ"
+      },
+      "yoga": "అతి ఉ.9-03",
+      "karana": "విష్టి ప.2-58; శకుని తె.3-32",
+      "varjyam": {
+        "start": "రా.8-33",
+        "end": "10-17"
+      },
+      "source_page": 135,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": "tue",
+      "tithi": {
+        "name": "అమావాస్య",
+        "end": "తె.5-07"
+      },
+      "nakshatra": {
+        "name": "అనురాధ",
+        "end": "సా.6-08",
+        "next": "పూర్వ జ్యేష్ఠ"
+      },
+      "yoga": "సుకర్మ ఉ.8-50",
+      "karana": "చతుష్పాత్ పా.4-20; నాగవం తె.5-07",
+      "varjyam": {
+        "start": "రా.12-15",
+        "end": "2-00"
+      },
+      "source_page": 135,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": "wed",
+      "tithi": {
+        "name": "శుద్ధ పాడ్యమి",
+        "end": "ఉ.7-00"
+      },
+      "nakshatra": {
+        "name": "పూర్వ జ్యేష్ఠ",
+        "end": "రా.8-24",
+        "next": "మూల"
+      },
+      "yoga": "ధృతి ఉ.8-59",
+      "karana": "కింస్తుఘ్నం పా.6-04",
+      "varjyam": {
+        "start": "తె.5-14",
+        "end": null
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-10",
+      "weekday": "thu",
+      "tithi": {
+        "name": "పాడ్యమి",
+        "end": "ఉ.7-00"
+      },
+      "nakshatra": {
+        "name": "మూల",
+        "end": "ఉ.10-55",
+        "next": "పూర్వాషాఢ"
+      },
+      "yoga": "శూలం ఉ.9-21",
+      "karana": "బవ ఉ.7-00; బాలువ ప.8-06",
+      "varjyam": {
+        "start": "రా.9-09",
+        "end": "10-55"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-11",
+      "weekday": "fri",
+      "tithi": {
+        "name": "విదియ",
+        "end": "ఉ.9-11"
+      },
+      "nakshatra": {
+        "name": "పూర్వాషాఢ",
+        "end": "రా.1-32",
+        "next": "ఉత్తరాషాఢ"
+      },
+      "yoga": "గండం ఉ.9-53",
+      "karana": "కౌలువ ఉ.9-11; తైతుల రా.10-15",
+      "varjyam": {
+        "start": "ఉ.9-33",
+        "end": "11-20"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-12",
+      "weekday": "sat",
+      "tithi": {
+        "name": "తదియ",
+        "end": "ఉ.11-20"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాషాఢ",
+        "end": "తె.4-03",
+        "next": "శ్రవణం"
+      },
+      "yoga": "వృద్ధి ఉ.10-25",
+      "karana": "గరజి ఉ.11-20; వణజి రా.12-20",
+      "varjyam": {
+        "start": "ఉ.10-22",
+        "end": "12-08"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-13",
+      "weekday": "sun",
+      "tithi": {
+        "name": "చవితి",
+        "end": "ప.1-21"
+      },
+      "nakshatra": {
+        "name": "శ్రవణం",
+        "end": "తె.6-28",
+        "next": "ధనిష్ఠ"
+      },
+      "yoga": "ధృవం ఉ.10-51",
+      "karana": "భద్ర ప.1-21; బవ రా.2-13",
+      "varjyam": {
+        "start": "ఉ.8-28",
+        "end": "10-13"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-14",
+      "weekday": "mon",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "ప.3-06"
+      },
+      "nakshatra": {
+        "name": "ధనిష్ఠ",
+        "end": null,
+        "next": null
+      },
+      "yoga": "వ్యాఘాతం ఉ.11-05",
+      "karana": "బాలువ ప.3-06; కౌలువ తె.3-45",
+      "varjyam": {
+        "start": "ఉ.10-47",
+        "end": "12-30"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-15",
+      "weekday": "tue",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "సా.4-25"
+      },
+      "nakshatra": {
+        "name": "ధనిష్ఠ",
+        "end": "ఉ.8-24",
+        "next": "శతభిషం"
+      },
+      "yoga": "హర్షణం ఉ.11-00",
+      "karana": "తైతుల సా.4-25; గరజి తె.4-51",
+      "varjyam": {
+        "start": "సా.4-03",
+        "end": "5-45"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": "wed",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "సా.5-17"
+      },
+      "nakshatra": {
+        "name": "శతభిషం",
+        "end": "ఉ.9-55",
+        "next": "పూర్వాభాద్ర"
+      },
+      "yoga": "వజ్రం ఉ.10-35",
+      "karana": "వణజి సా.5-17; భద్ర తె.3-27",
+      "varjyam": {
+        "start": "సా.4-35",
+        "end": "6-15"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-17",
+      "weekday": "thu",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "సా.5-37"
+      },
+      "nakshatra": {
+        "name": "పూర్వాభాద్ర",
+        "end": "ఉ.10-57",
+        "next": "ఉత్తరాభాద్ర"
+      },
+      "yoga": "సిద్ధి ఉ.9-49",
+      "karana": "బవ ప.2-40; బాలువ సా.5-37",
+      "varjyam": {
+        "start": "రా.8-46",
+        "end": "10-24"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": "fri",
+      "tithi": {
+        "name": "నవమి",
+        "end": "సా.5-26"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాభాద్ర",
+        "end": "ఉ.11-29",
+        "next": "రేవతి"
+      },
+      "yoga": "వ్యతీపాత్ ఉ.8-37",
+      "karana": "కౌలువ ప.2-00; తైతుల సా.5-26",
+      "varjyam": {
+        "start": "ఉ.11-30",
+        "end": "1-06"
+      },
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-19",
+      "weekday": "sat",
+      "tithi": {
+        "name": "దశమి",
+        "end": "సా.4-48"
+      },
+      "nakshatra": {
+        "name": "రేవతి",
+        "end": "ఉ.11-32",
+        "next": "అశ్విని"
+      },
+      "yoga": "వరీయాన్ ఉ.7-03",
+      "karana": "గరజి ప.12-33; వణజి సా.4-48",
+      "varjyam": null,
+      "source_page": 136,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-20",
+      "weekday": "sun",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "ప.3-48"
+      },
+      "nakshatra": {
+        "name": "అశ్విని",
+        "end": "ఉ.11-09",
+        "next": "భరణి"
+      },
+      "yoga": "శివం ప.2-38",
+      "karana": "భద్ర ప.3-48; బవ తె.3-00",
+      "varjyam": {
+        "start": "ఉ.7-13",
+        "end": "8-48"
+      },
+      "source_page": 137,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "mon",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "ప.2-12"
+      },
+      "nakshatra": {
+        "name": "భరణి",
+        "end": "ఉ.10-22",
+        "next": "కృత్తిక"
+      },
+      "yoga": "సిద్ధం ప.12-06",
+      "karana": "బాలువ ప.2-12; కౌలువ రా.1-18",
+      "varjyam": {
+        "start": "రా.9-49",
+        "end": "11-21"
+      },
+      "source_page": 137,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": "tue",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "ప.12-24"
+      },
+      "nakshatra": {
+        "name": "కృత్తిక",
+        "end": "ఉ.9-16",
+        "next": "రోహిణి"
+      },
+      "yoga": "సాధ్యం ప.9-20",
+      "karana": "తైతుల ప.12-24; గరజి రా.11-23",
+      "varjyam": {
+        "start": "రా.12-22",
+        "end": "1-52"
+      },
+      "source_page": 137,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "wed",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "ఉ.10-21"
+      },
+      "nakshatra": {
+        "name": "రోహిణి",
+        "end": "ఉ.7-55",
+        "next": "ఆర్ద్ర"
+      },
+      "yoga": "శుభం తె.6-22",
+      "karana": "వణజి ఉ.10-21; భద్ర రా.9-14",
+      "varjyam": {
+        "start": "ప.1-08",
+        "end": "2-38"
+      },
+      "source_page": 137,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": "thu",
+      "tithi": {
+        "name": "పూర్ణిమ",
+        "end": "ఉ.8-07"
+      },
+      "nakshatra": {
+        "name": "ఆర్ద్ర",
+        "end": "తె.4-43",
+        "next": "పునర్వసు"
+      },
+      "yoga": "శుక్లం ప.3-17",
+      "karana": "బవ ఉ.8-07; బాలువ తె.5-46",
+      "varjyam": {
+        "start": "ప.2-10",
+        "end": "3-40"
+      },
+      "source_page": 137,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "fri",
+      "tithi": {
+        "name": "బహుళ విదియ",
+        "end": "తె.3-25"
+      },
+      "nakshatra": {
+        "name": "పునర్వసు",
+        "end": "తె.3-03",
+        "next": "పుష్యమి"
+      },
+      "yoga": "బ్రాహ్మం ప.12-08",
+      "karana": "తైతుల సా.4-36; గరజి తె.3-25",
+      "varjyam": {
+        "start": "ప.3-53",
+        "end": "5-22"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "sat",
+      "tithi": {
+        "name": "తదియ",
+        "end": "రా.1-09"
+      },
+      "nakshatra": {
+        "name": "పుష్యమి",
+        "end": "రా.1-28",
+        "next": "ఆశ్లేష"
+      },
+      "yoga": "ఐంద్రం ఉ.8-57",
+      "karana": "విష్టి రా.1-09; బవ తె.3-30",
+      "varjyam": {
+        "start": "ఉ.10-32",
+        "end": "12-01"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "sun",
+      "tithi": {
+        "name": "చవితి",
+        "end": "రా.11-02"
+      },
+      "nakshatra": {
+        "name": "ఆశ్లేష",
+        "end": "రా.12-02",
+        "next": "మఘ"
+      },
+      "yoga": "విష్కంభం తె.3-01",
+      "karana": "బాలువ రా.11-02; కౌలువ ఉ.10-05",
+      "varjyam": {
+        "start": "ప.1-30",
+        "end": "3-00"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "mon",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "రా.9-09"
+      },
+      "nakshatra": {
+        "name": "మఘ",
+        "end": "రా.10-50",
+        "next": "పుబ్బ"
+      },
+      "yoga": "ప్రీతి రా.12-17",
+      "karana": "తైతుల రా.9-09; గరజి ఉ.8-20",
+      "varjyam": {
+        "start": "ఉ.11-27",
+        "end": "12-58"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-29",
+      "weekday": "tue",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "రా.7-34"
+      },
+      "nakshatra": {
+        "name": "పుబ్బ",
+        "end": "రా.9-56",
+        "next": "ఉత్తర"
+      },
+      "yoga": "ఆయుష్మాన్ రా.9-49",
+      "karana": "వణజి రా.7-34",
+      "varjyam": {
+        "start": "తె.4-58",
+        "end": "6-32"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": "wed",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "సా.6-20"
+      },
+      "nakshatra": {
+        "name": "ఉత్తర",
+        "end": "రా.9-23",
+        "next": "హస్త"
+      },
+      "yoga": "సౌభాగ్యం రా.7-36",
+      "karana": "విష్టి ఉ.6-56; బవ సా.6-20",
+      "varjyam": {
+        "start": "తె.5-45",
+        "end": null
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2026-12-31",
+      "weekday": "thu",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "సా.5-32"
+      },
+      "nakshatra": {
+        "name": "హస్త",
+        "end": "రా.9-16",
+        "next": "చిత్ర"
+      },
+      "yoga": "శోభనం సా.5-45",
+      "karana": "కౌలువ సా.5-32; తైతుల తె.5-22",
+      "varjyam": {
+        "start": "తె.5-23",
+        "end": "5-04"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-01",
+      "weekday": "fri",
+      "tithi": {
+        "name": "నవమి",
+        "end": "సా.5-12"
+      },
+      "nakshatra": {
+        "name": "చిత్ర",
+        "end": "రా.9-37",
+        "next": "స్వాతి"
+      },
+      "yoga": "అతి సా.4-14",
+      "karana": "గరజి సా.5-12; వణజి తె.5-18",
+      "varjyam": {
+        "start": "ఉ.7-00",
+        "end": null
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-02",
+      "weekday": "sat",
+      "tithi": {
+        "name": "దశమి",
+        "end": "సా.5-25"
+      },
+      "nakshatra": {
+        "name": "స్వాతి",
+        "end": "రా.10-29",
+        "next": "విశాఖ"
+      },
+      "yoga": "సుకర్మ ప.3-10",
+      "karana": "భద్ర సా.5-25; బవ తె.5-47",
+      "varjyam": {
+        "start": "తె.4-23",
+        "end": "6-05"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-03",
+      "weekday": "sun",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "సా.6-08"
+      },
+      "nakshatra": {
+        "name": "విశాఖ",
+        "end": "రా.11-49",
+        "next": "అనురాధ"
+      },
+      "yoga": "ధృతి ప.2-28",
+      "karana": "బాలువ సా.6-08; కౌలువ తె.6-44",
+      "varjyam": {
+        "start": "తె.4-07",
+        "end": "5-50"
+      },
+      "source_page": 138,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": "mon",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "రా.7-20"
+      },
+      "nakshatra": {
+        "name": "అనురాధ",
+        "end": "రా.1-38",
+        "next": "జ్యేష్ఠ"
+      },
+      "yoga": "శూలం ప.2-09",
+      "karana": "తైతుల రా.7-20; గరజి ఉ.8-10",
+      "varjyam": null,
+      "source_page": 139,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-05",
+      "weekday": "tue",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "రా.8-59"
+      },
+      "nakshatra": {
+        "name": "జ్యేష్ఠ",
+        "end": "తె.3-48",
+        "next": "మూల"
+      },
+      "yoga": "గండం ప.2-10",
+      "karana": "వణజి రా.8-59; విష్టి ఉ.9-57",
+      "varjyam": {
+        "start": "ఉ.7-44",
+        "end": "9-29"
+      },
+      "source_page": 139,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": "wed",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "రా.10-55"
+      },
+      "nakshatra": {
+        "name": "మూల",
+        "end": "తె.6-16",
+        "next": "పూర్వాషాఢ"
+      },
+      "yoga": "వృద్ధి ప.2-27",
+      "karana": "శకుని రా.10-55; చతుష్పాత్ రా.11-58",
+      "varjyam": {
+        "start": "ప.12-38",
+        "end": "2-24"
+      },
+      "source_page": 139,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": "thu",
+      "tithi": {
+        "name": "అమావాస్య",
+        "end": "రా.1-03"
+      },
+      "nakshatra": {
+        "name": "పూర్వాషాఢ",
+        "end": "ఉ.10-00",
+        "next": null
+      },
+      "yoga": null,
+      "karana": "నాగవం రా.1-03",
+      "varjyam": {
+        "start": "సా.4-55",
+        "end": "6-41"
+      },
+      "source_page": 139,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": "fri",
+      "tithi": {
+        "name": "శుద్ధ పాడ్యమి",
+        "end": "తె.3-13"
+      },
+      "nakshatra": {
+        "name": "పూర్వాషాఢ",
+        "end": "ఉ.8-52",
+        "next": "ఉత్తరాషాఢ"
+      },
+      "yoga": "వ్యాఘాతం ప.3-26",
+      "karana": "కింస్తుఘ్నం ప.2-08; బవ తె.3-13",
+      "varjyam": {
+        "start": "సా.5-44",
+        "end": "7-30"
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": "sat",
+      "tithi": {
+        "name": "విదియ",
+        "end": "తె.5-13"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాషాఢ",
+        "end": "ఉ.11-27",
+        "next": "పూర్వ శ్రవణం"
+      },
+      "yoga": "హర్షణం సా.3-55",
+      "karana": "బాలువ సా.4-13; కౌలువ తె.5-13",
+      "varjyam": {
+        "start": "ప.3-51",
+        "end": "5-36"
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-10",
+      "weekday": "sun",
+      "tithi": {
+        "name": "తదియ",
+        "end": "ఉ.8-00"
+      },
+      "nakshatra": {
+        "name": "పూర్వ శ్రవణం",
+        "end": "ప.1-49",
+        "next": "ధనిష్ఠ"
+      },
+      "yoga": "వజ్రం సా.4-12",
+      "karana": "తైతుల సా.6-18",
+      "varjyam": {
+        "start": "సా.6-09",
+        "end": "7-53"
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-11",
+      "weekday": "mon",
+      "tithi": {
+        "name": "చవితి",
+        "end": "ఉ.7-01"
+      },
+      "nakshatra": {
+        "name": "ధనిష్ఠ",
+        "end": "ప.3-52",
+        "next": "పూర్వాభాద్ర"
+      },
+      "yoga": "సిద్ధి సా.4-14",
+      "karana": "గరజి ఉ.7-01; వణజి రా.7-52",
+      "varjyam": {
+        "start": "రా.11-33",
+        "end": "1-15"
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-12",
+      "weekday": "tue",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "ఉ.9-06"
+      },
+      "nakshatra": {
+        "name": "పూర్వాభాద్ర",
+        "end": "సా.6-37",
+        "next": "ఉత్తరాభాద్ర"
+      },
+      "yoga": "వరీయాన్ ప.3-16",
+      "karana": "బాలువ ఉ.9-06; కౌలువ రా.9-15",
+      "varjyam": null,
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-13",
+      "weekday": "wed",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "ఉ.9-25"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాభాద్ర",
+        "end": "రా.7-17",
+        "next": "రేవతి"
+      },
+      "yoga": "పరిఘ ప.2-12",
+      "karana": "తైతుల ఉ.9-25; గరజి రా.9-18",
+      "varjyam": null,
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-14",
+      "weekday": "thu",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "ఉ.9-11"
+      },
+      "nakshatra": {
+        "name": "రేవతి",
+        "end": "రా.12-44",
+        "next": "అశ్విని"
+      },
+      "yoga": "శివం ఉ.12-44",
+      "karana": "భద్ర ఉ.9-11; బవ రా.8-51",
+      "varjyam": {
+        "start": "ఉ.7-21",
+        "end": "8-58"
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-15",
+      "weekday": "fri",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "ఉ.8-30"
+      },
+      "nakshatra": {
+        "name": "అశ్విని",
+        "end": "రా.7-10",
+        "next": "భరణి"
+      },
+      "yoga": "సిద్ధం ఉ.10-56",
+      "karana": "బవ ఉ.8-30; బాలువ రా.7-55",
+      "varjyam": {
+        "start": "ప.3-12",
+        "end": "4-47"
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-16",
+      "weekday": "sat",
+      "tithi": {
+        "name": "నవమి",
+        "end": "ఉ.7-20"
+      },
+      "nakshatra": {
+        "name": "భరణి",
+        "end": "తె.5-44",
+        "next": null
+      },
+      "yoga": "ధృతి పా.6-28; సాధ్యం ఉ.8-45; శుభం రా.6-13",
+      "karana": "కౌలువ ఉ.7-20; తైతుల సా.6-37; గరజి",
+      "varjyam": {
+        "start": "తె.5-44",
+        "end": "తె.5-57"
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-17",
+      "weekday": "sun",
+      "tithi": {
+        "name": null,
+        "end": null
+      },
+      "nakshatra": {
+        "name": null,
+        "end": null,
+        "next": null
+      },
+      "yoga": null,
+      "karana": null,
+      "varjyam": {
+        "start": null,
+        "end": null
+      },
+      "source_page": null,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-18",
+      "weekday": "mon",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "తె.3-54"
+      },
+      "nakshatra": {
+        "name": "కృత్తిక",
+        "end": "సా.5-27",
+        "next": "రోహిణి"
+      },
+      "yoga": "శుక్లం తె.3-29",
+      "karana": "వణజి సా.4-54; విష్టి తె.3-54",
+      "varjyam": {
+        "start": "ఉ.7-29",
+        "end": null
+      },
+      "source_page": 140,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-19",
+      "weekday": "tue",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "రా.1-49"
+      },
+      "nakshatra": {
+        "name": "రోహిణి",
+        "end": "సా.4-09",
+        "next": "మృగశిర"
+      },
+      "yoga": "బ్రాహ్మం రా.12-35",
+      "karana": "బవ రా.2-52; బాలువ రా.1-49",
+      "varjyam": {
+        "start": "ఉ.8-35",
+        "end": "ఉ.10-06"
+      },
+      "source_page": 141,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-20",
+      "weekday": "wed",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "రా.11-34"
+      },
+      "nakshatra": {
+        "name": "మృగశిర",
+        "end": "ప.2-39",
+        "next": "ఆర్ద్ర"
+      },
+      "yoga": "ఐంద్రం రా.9-32",
+      "karana": "కౌలువ రా.12-41; తైతుల రా.11-34",
+      "varjyam": {
+        "start": null,
+        "end": null
+      },
+      "source_page": 141,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-21",
+      "weekday": "thu",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "రా.9-15"
+      },
+      "nakshatra": {
+        "name": "ఆర్ద్ర",
+        "end": "ప.1-02",
+        "next": "పునర్వసు"
+      },
+      "yoga": "వైధృతి సా.6-24",
+      "karana": "గరజి ఉ.10-24; వణజి రా.9-15",
+      "varjyam": {
+        "start": "రా.12-11",
+        "end": "రా.1-40"
+      },
+      "source_page": 141,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-22",
+      "weekday": "fri",
+      "tithi": {
+        "name": "పూర్ణిమ",
+        "end": "రా.6-53"
+      },
+      "nakshatra": {
+        "name": "పునర్వసు",
+        "end": "ఉ.11-21",
+        "next": "పుష్యమి"
+      },
+      "yoga": "విష్కంభం ప.3-15",
+      "karana": "భద్ర ఉ.8-04; బవ రా.6-53",
+      "varjyam": {
+        "start": "సా.6-48",
+        "end": "రా.8-17"
+      },
+      "source_page": 141,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-23",
+      "weekday": "sat",
+      "tithi": {
+        "name": "బహుళ పాడ్యమి",
+        "end": "సా.4-37"
+      },
+      "nakshatra": {
+        "name": "పుష్యమి",
+        "end": "ఉ.9-43",
+        "next": "ఆశ్లేష"
+      },
+      "yoga": "ప్రీతి రా.12-09",
+      "karana": "తైతుల సా.4-37; గరజి రా.3-34",
+      "varjyam": {
+        "start": "ఉ.9-43",
+        "end": "ఉ.11-13"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-24",
+      "weekday": "sun",
+      "tithi": {
+        "name": "విదియ",
+        "end": "ప.2-31"
+      },
+      "nakshatra": {
+        "name": "ఆశ్లేష",
+        "end": "ఉ.8-13",
+        "next": "మఘ"
+      },
+      "yoga": "ఆయుష్మాన్ ఉ.9-09",
+      "karana": "బాలువ ప.2-31; కౌలువ తె.6-22",
+      "varjyam": {
+        "start": "రా.7-34",
+        "end": "రా.9-05"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-25",
+      "weekday": "mon",
+      "tithi": {
+        "name": "తదియ",
+        "end": "ప.12-37"
+      },
+      "nakshatra": {
+        "name": "మఘ",
+        "end": "ఉ.6-56",
+        "next": "పుబ్బ"
+      },
+      "yoga": "శోభనం రా.3-49",
+      "karana": "భద్ర ప.12-37; బవ",
+      "varjyam": {
+        "start": "ప.2-37",
+        "end": "ప.4-09"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-26",
+      "weekday": "tue",
+      "tithi": {
+        "name": "చవితి",
+        "end": "ఉ.11-01"
+      },
+      "nakshatra": {
+        "name": "ఉత్తర",
+        "end": "తె.5-23",
+        "next": "హస్త"
+      },
+      "yoga": "అతి రా.1-31",
+      "karana": "బాలువ ఉ.11-01; కౌలువ రా.10-25",
+      "varjyam": {
+        "start": null,
+        "end": null
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-27",
+      "weekday": "wed",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "ఉ.9-49"
+      },
+      "nakshatra": {
+        "name": "హస్త",
+        "end": "తె.5-10",
+        "next": "చిత్ర"
+      },
+      "yoga": "సుకర్మ రా.11-34",
+      "karana": "గరజి ఉ.9-49; వణజి రా.9-26",
+      "varjyam": {
+        "start": "సా.1-42",
+        "end": "సా.3-17"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-28",
+      "weekday": "thu",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "ఉ.9-02"
+      },
+      "nakshatra": {
+        "name": "చిత్ర",
+        "end": "తె.5-24",
+        "next": "స్వాతి"
+      },
+      "yoga": "ధృతి రా.9-57",
+      "karana": "వణజి ఉ.9-02; భద్ర రా.8-54",
+      "varjyam": {
+        "start": "సా.1-14",
+        "end": "సా.2-51"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-29",
+      "weekday": "fri",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "ఉ.8-45"
+      },
+      "nakshatra": {
+        "name": "స్వాతి",
+        "end": "తె.6-07",
+        "next": "విశాఖ"
+      },
+      "yoga": "శూలం రా.8-42",
+      "karana": "బవ ఉ.8-45; బాలువ రా.8-51",
+      "varjyam": {
+        "start": "ఉ.11-10",
+        "end": "ప.12-48"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-30",
+      "weekday": "sat",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "ఉ.8-57"
+      },
+      "nakshatra": {
+        "name": "విశాఖ",
+        "end": "ఉ.7-53",
+        "next": null
+      },
+      "yoga": "గండం రా.7-53",
+      "karana": "తైతుల ఉ.8-57; గరజి రా.9-20",
+      "varjyam": {
+        "start": "ప.11-58",
+        "end": "ప.1-39"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-01-31",
+      "weekday": "sun",
+      "tithi": {
+        "name": "నవమి",
+        "end": "ఉ.9-43"
+      },
+      "nakshatra": {
+        "name": "విశాఖ",
+        "end": "ఉ.7-14",
+        "next": "జ్యేష్ఠ"
+      },
+      "yoga": "వృద్ధి రా.7-25",
+      "karana": "గరజి ఉ.9-43; వణజి రా.10-20",
+      "varjyam": {
+        "start": "సా.11-31",
+        "end": "రా.1-14"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-01",
+      "weekday": "mon",
+      "tithi": {
+        "name": "దశమి",
+        "end": "ఉ.10-57"
+      },
+      "nakshatra": {
+        "name": "జ్యేష్ఠ",
+        "end": "ఉ.8-57",
+        "next": "మూల"
+      },
+      "yoga": "ధృవం రా.7-19",
+      "karana": "బవ ఉ.10-57; బాలువ రా.11-47",
+      "varjyam": {
+        "start": "ప.3-03",
+        "end": "సా.4-47"
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-02",
+      "weekday": "tue",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "ప.12-37"
+      },
+      "nakshatra": {
+        "name": "మూల",
+        "end": "ఉ.11-05",
+        "next": null
+      },
+      "yoga": "వ్యాఘాతం రా.7-32",
+      "karana": "కౌలువ ప.12-37; తైతుల రా.1-37",
+      "varjyam": {
+        "start": "రా.7-53",
+        "end": null
+      },
+      "source_page": 142,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-03",
+      "weekday": "wed",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "ప.2-36"
+      },
+      "nakshatra": {
+        "name": "మూల",
+        "end": "ప.1-31",
+        "next": "పూర్వాషాఢ"
+      },
+      "yoga": "హర్షణం రా.7-57",
+      "karana": "తైతుల ప.2-36; గరజి రా.3-39",
+      "varjyam": {
+        "start": "రా.12-08",
+        "end": "రా.1-55"
+      },
+      "source_page": 143,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-04",
+      "weekday": "thu",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "పా.4-43"
+      },
+      "nakshatra": {
+        "name": "పూర్వాషాఢ",
+        "end": "పా.4-06",
+        "next": "ఉత్తరాషాఢ"
+      },
+      "yoga": "వజ్రం రా.8-28",
+      "karana": "వణజి పా.4-43; భద్ర రా.5-47",
+      "varjyam": {
+        "start": "రా.12-57",
+        "end": "రా.2-43"
+      },
+      "source_page": 143,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-05",
+      "weekday": "fri",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "రా.6-52"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాషాఢ",
+        "end": "పా.6-41",
+        "next": "శ్రవణం"
+      },
+      "yoga": "సిద్ధి రా.8-58",
+      "karana": "శకుని రా.6-52",
+      "varjyam": {
+        "start": "రా.11-05",
+        "end": "రా.12-50"
+      },
+      "source_page": 143,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-06",
+      "weekday": "sat",
+      "tithi": {
+        "name": "అమావాస్య",
+        "end": "రా.8-49"
+      },
+      "nakshatra": {
+        "name": "శ్రవణం",
+        "end": "రా.9-06",
+        "next": "ధనిష్ఠ"
+      },
+      "yoga": "వ్యతీపాత రా.9-20",
+      "karana": "వణజి ఉ.7-51; నాగవం రా.8-49",
+      "varjyam": {
+        "start": "రా.1-27",
+        "end": "రా.3-12"
+      },
+      "source_page": 143,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-07",
+      "weekday": "sun",
+      "tithi": {
+        "name": "శుద్ధ పాడ్యమి",
+        "end": "రా.10-29"
+      },
+      "nakshatra": {
+        "name": "ధనిష్ఠ",
+        "end": "రా.11-14",
+        "next": "శతభిషం"
+      },
+      "yoga": "వరియాన్ రా.9-29",
+      "karana": "కింస్తుఘ్నం ఉ.9-39; బవ రా.10-29",
+      "varjyam": {
+        "start": null,
+        "end": null
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-08",
+      "weekday": "mon",
+      "tithi": {
+        "name": "విదియ",
+        "end": "రా.11-42"
+      },
+      "nakshatra": {
+        "name": "శతభిషం",
+        "end": "రా.12-57",
+        "next": "పూర్వాభాద్ర"
+      },
+      "yoga": "పరిఘ రా.9-18",
+      "karana": "బాలువ ఉ.11-06; కౌలువ రా.11-42",
+      "varjyam": {
+        "start": "ఉ.6-57",
+        "end": "ఉ.8-40"
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-09",
+      "weekday": "tue",
+      "tithi": {
+        "name": "తదియ",
+        "end": "రా.12-26"
+      },
+      "nakshatra": {
+        "name": "పూర్వాభాద్ర",
+        "end": "రా.2-13",
+        "next": "ఉత్తరాభాద్ర"
+      },
+      "yoga": "శివం రా.8-45",
+      "karana": "తైతుల రా.12-04; గరజి రా.12-26",
+      "varjyam": {
+        "start": "ఉ.7-41",
+        "end": "ఉ.9-22"
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-10",
+      "weekday": "wed",
+      "tithi": {
+        "name": "చవితి",
+        "end": "రా.12-41"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాభాద్ర",
+        "end": "రా.2-59",
+        "next": "రేవతి"
+      },
+      "yoga": "సిద్ధం రా.7-50",
+      "karana": "వణజి రా.12-33; విష్టి రా.12-41",
+      "varjyam": {
+        "start": "ప.12-06",
+        "end": "ప.1-46"
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-11",
+      "weekday": "thu",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "రా.12-24"
+      },
+      "nakshatra": {
+        "name": "రేవతి",
+        "end": "రా.3-15",
+        "next": "అశ్విని"
+      },
+      "yoga": "సాధ్యం రా.6-30",
+      "karana": "బవ రా.12-33; బాలువ రా.12-24",
+      "varjyam": {
+        "start": "ప.3-07",
+        "end": "సా.4-44"
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-12",
+      "weekday": "fri",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "రా.11-38"
+      },
+      "nakshatra": {
+        "name": "అశ్విని",
+        "end": "రా.3-04",
+        "next": "భరణి"
+      },
+      "yoga": "శుభం రా.4-50",
+      "karana": "తైతుల రా.12-01; గరజి రా.11-38",
+      "varjyam": {
+        "start": "రా.11-05",
+        "end": "రా.12-41"
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-13",
+      "weekday": "sat",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "రా.10-27"
+      },
+      "nakshatra": {
+        "name": "భరణి",
+        "end": "రా.2-28",
+        "next": "కృత్తిక"
+      },
+      "yoga": "శుక్లం రా.2-46",
+      "karana": "గరజి ఉ.11-03; వణజి రా.10-27",
+      "varjyam": {
+        "start": "ప.12-25",
+        "end": "ప.1-59"
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-14",
+      "weekday": "sun",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "రా.8-53"
+      },
+      "nakshatra": {
+        "name": "కృత్తిక",
+        "end": "రా.1-30",
+        "next": "రోహిణి"
+      },
+      "yoga": "బ్రాహ్మం రా.12-25",
+      "karana": "వణజి ఉ.9-39; భద్ర రా.8-53",
+      "varjyam": {
+        "start": "ప.1-58",
+        "end": "ప.3-30"
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-15",
+      "weekday": "mon",
+      "tithi": {
+        "name": "నవమి",
+        "end": "రా.6-59"
+      },
+      "nakshatra": {
+        "name": "రోహిణి",
+        "end": "రా.12-14",
+        "next": "మృగశిర"
+      },
+      "yoga": "ఐంద్రం ఉ.9-47; వైధృతి రా.6-25",
+      "karana": "తైతుల రా.6-25; గరజి ఉ.7-56",
+      "varjyam": {
+        "start": "సా.4-39",
+        "end": null
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-16",
+      "weekday": "tue",
+      "tithi": {
+        "name": "దశమి",
+        "end": "పా.4-53"
+      },
+      "nakshatra": {
+        "name": "మృగశిర",
+        "end": "రా.10-47",
+        "next": "ఆర్ద్ర"
+      },
+      "yoga": "విష్కంభం తె.3-53",
+      "karana": "గరజి; వణజి తె.3-45",
+      "varjyam": {
+        "start": "తె.6-37",
+        "end": null
+      },
+      "source_page": 144,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-17",
+      "weekday": "wed",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "ప.2-36"
+      },
+      "nakshatra": {
+        "name": "ఆర్ద్ర",
+        "end": "రా.9-10",
+        "next": "పునర్వసు"
+      },
+      "yoga": "ప్రీతి రా.12-47",
+      "karana": "భద్ర ప.2-36; బవ రా.1-26",
+      "varjyam": {
+        "start": "ఉ.శే.వ.8-07",
+        "end": null
+      },
+      "source_page": 145,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-18",
+      "weekday": "thu",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "ప.12-15"
+      },
+      "nakshatra": {
+        "name": "పునర్వసు",
+        "end": "రా.7-31",
+        "next": "పుష్యమి"
+      },
+      "yoga": "ఆయుష్మాన్ రా.9-39",
+      "karana": "కౌలువ ప.12-15; తైతుల రా.11-04",
+      "varjyam": {
+        "start": "ఉ.8-20",
+        "end": "ఉ.9-50"
+      },
+      "source_page": 145,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-19",
+      "weekday": "fri",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "ఉ.9-51"
+      },
+      "nakshatra": {
+        "name": "పుష్యమి",
+        "end": "ప.5-52",
+        "next": null
+      },
+      "yoga": "సౌభాగ్యం ప.6-32",
+      "karana": "తైతుల ఉ.9-51; గరజి రా.8-42",
+      "varjyam": {
+        "start": "ఉ.8-57",
+        "end": "ఉ.9-43"
+      },
+      "source_page": 145,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-20",
+      "weekday": "sat",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "ఉ.7-33"
+      },
+      "nakshatra": {
+        "name": null,
+        "end": "తె.5-30",
+        "next": "ఆశ్లేష"
+      },
+      "yoga": "శోభనం సా.3-31",
+      "karana": "వణజి ఉ.7-33; విష్టి పా.6-32; బవ తె.5-30",
+      "varjyam": {
+        "start": "ఉ.శే.వ.7-21",
+        "end": null
+      },
+      "source_page": 145,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-21",
+      "weekday": "sun",
+      "tithi": {
+        "name": "పాడ్యమి",
+        "end": "తె.3-36"
+      },
+      "nakshatra": {
+        "name": "మఘ",
+        "end": "ప.3-00",
+        "next": "పుబ్బ"
+      },
+      "yoga": "అతి ప.12-38",
+      "karana": "బాలువ పా.4-33; కౌలువ తె.3-36",
+      "varjyam": {
+        "start": "రా.10-39",
+        "end": "12-10"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-22",
+      "weekday": "mon",
+      "tithi": {
+        "name": "విదియ",
+        "end": "రా.2-03"
+      },
+      "nakshatra": {
+        "name": "పుబ్బ",
+        "end": "ప.1-56",
+        "next": "ఉత్తర"
+      },
+      "yoga": "సుకర్మ ఉ.9-58",
+      "karana": "తైతుల ప.2-49; గరజి రా.2-03",
+      "varjyam": {
+        "start": "రా.8-55",
+        "end": "10-28"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-23",
+      "weekday": "tue",
+      "tithi": {
+        "name": "తదియ",
+        "end": "రా.12-52"
+      },
+      "nakshatra": {
+        "name": "ఉత్తర",
+        "end": "ప.1-12",
+        "next": "హస్త"
+      },
+      "yoga": "ధృతి ఉ.7-33; శూలం తె.5-33",
+      "karana": "వణజి ప.1-28; విష్టి రా.12-52",
+      "varjyam": {
+        "start": "రా.9-28",
+        "end": "11-03"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-24",
+      "weekday": "wed",
+      "tithi": {
+        "name": "చవితి",
+        "end": "రా.12-05"
+      },
+      "nakshatra": {
+        "name": "హస్త",
+        "end": "ప.12-51",
+        "next": "చిత్ర"
+      },
+      "yoga": "గండం తె.3-51",
+      "karana": "బవ ప.12-29; బాలువ రా.12-05",
+      "varjyam": {
+        "start": "రా.8-54",
+        "end": "10-30"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-25",
+      "weekday": "thu",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "రా.11-49"
+      },
+      "nakshatra": {
+        "name": "చిత్ర",
+        "end": "ప.12-59",
+        "next": "స్వాతి"
+      },
+      "yoga": "వృద్ధి రా.2-31",
+      "karana": "కౌలువ ప.11-57; తైతుల రా.11-49",
+      "varjyam": {
+        "start": "పా.6-43",
+        "end": "8-22"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-26",
+      "weekday": "fri",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "రా.12-03"
+      },
+      "nakshatra": {
+        "name": "స్వాతి",
+        "end": "ప.1-35",
+        "next": "విశాఖ"
+      },
+      "yoga": "ధ్రువం రా.1-34",
+      "karana": "గరజి ప.11-56; వణజి రా.12-03",
+      "varjyam": {
+        "start": "రా.7-26",
+        "end": "9-07"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-27",
+      "weekday": "sat",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "రా.12-47"
+      },
+      "nakshatra": {
+        "name": "విశాఖ",
+        "end": "ప.2-42",
+        "next": "అనూరాధ"
+      },
+      "yoga": "వ్యాఘాతం రా.1-01",
+      "karana": "విష్టి ప.12-25; బవ రా.12-47",
+      "varjyam": {
+        "start": "పా.6-58",
+        "end": "8-40"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-02-28",
+      "weekday": "sun",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "రా.2-00"
+      },
+      "nakshatra": {
+        "name": "అనూరాధ",
+        "end": "సా.4-17",
+        "next": "జ్యేష్ఠ"
+      },
+      "yoga": "హర్షణం రా.12-50",
+      "karana": "బాలువ ప.1-23; కౌలువ రా.2-00",
+      "varjyam": {
+        "start": "రా.10-22",
+        "end": "12-06"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-01",
+      "weekday": "mon",
+      "tithi": {
+        "name": "నవమి",
+        "end": "తె.3-38"
+      },
+      "nakshatra": {
+        "name": "జ్యేష్ఠ",
+        "end": "సా.6-19",
+        "next": "మూల"
+      },
+      "yoga": "వజ్రం రా.12-59",
+      "karana": "తైతుల ప.2-49; గరజి తె.3-38",
+      "varjyam": {
+        "start": "తె.3-06",
+        "end": "4-51"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-02",
+      "weekday": "tue",
+      "tithi": {
+        "name": "దశమి",
+        "end": "తె.5-34"
+      },
+      "nakshatra": {
+        "name": "మూల",
+        "end": "రా.8-39",
+        "next": "పూర్వాషాఢ"
+      },
+      "yoga": "సిద్ధి రా.1-21",
+      "karana": "వణజి పా.4-36; విష్టి తె.5-34",
+      "varjyam": {
+        "start": "రా.6-54",
+        "end": "8-39"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-03",
+      "weekday": "wed",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": null
+      },
+      "nakshatra": {
+        "name": "పూర్వాషాఢ",
+        "end": "రా.11-11",
+        "next": "ఉత్తరాషాఢ"
+      },
+      "yoga": "వ్యతీపాత రా.1-51",
+      "karana": "బవ పా.6-38",
+      "varjyam": {
+        "start": "ఉ.7-15",
+        "end": "9-02"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-04",
+      "weekday": "thu",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "ఉ.7-42"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాషాఢ",
+        "end": "రా.1-48",
+        "next": "శ్రవణం"
+      },
+      "yoga": "పరిఘ రా.2-25",
+      "karana": "బాలువ ఉ.7-42; కౌలువ రా.8-46",
+      "varjyam": {
+        "start": "ఉ.8-03",
+        "end": "9-50"
+      },
+      "source_page": 146,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-05",
+      "weekday": "fri",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "ఉ.9-48"
+      },
+      "nakshatra": {
+        "name": "శ్రవణం",
+        "end": "తె.4-15",
+        "next": "ధనిష్ఠ"
+      },
+      "yoga": "పరిఘ రా.2-50",
+      "karana": "తైతుల ఉ.9-48; గరజి రా.10-45",
+      "varjyam": {
+        "start": "ఉ.శే.వ.7-58",
+        "end": null
+      },
+      "source_page": 147,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-06",
+      "weekday": "sat",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "ఉ.11-42"
+      },
+      "nakshatra": {
+        "name": "ధనిష్ఠ",
+        "end": null,
+        "next": null
+      },
+      "yoga": "శివం తె.3-06",
+      "karana": "వణి ఉ.11-42; భద్ర రా.12-29",
+      "varjyam": {
+        "start": "ఉ.8-37",
+        "end": "10-22"
+      },
+      "source_page": 147,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-07",
+      "weekday": "sun",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "ప.1-17"
+      },
+      "nakshatra": {
+        "name": null,
+        "end": "ఉ.6-33",
+        "next": "శతభిషం"
+      },
+      "yoga": "సిద్ధం తె.3-02",
+      "karana": "శకుని ప.1-17; చతుష్పాత్ రా.1-52",
+      "varjyam": {
+        "start": "ప.2-18",
+        "end": "4-01"
+      },
+      "source_page": 147,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-08",
+      "weekday": "mon",
+      "tithi": {
+        "name": "అమావాస్య",
+        "end": "ప.2-28"
+      },
+      "nakshatra": {
+        "name": "శతభిషం",
+        "end": "ఉ.8-23",
+        "next": "పూర్వాభాద్ర"
+      },
+      "yoga": "సాధ్యం రా.2-38",
+      "karana": "నాగవం ప.2-28; కింస్తుఘ్నం రా.2-43",
+      "varjyam": {
+        "start": "ప.3-09",
+        "end": "4-50"
+      },
+      "source_page": 147,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-09",
+      "weekday": "tue",
+      "tithi": {
+        "name": "పాడ్యమి",
+        "end": "ప.3-09"
+      },
+      "nakshatra": {
+        "name": "పూర్వాభాద్ర",
+        "end": "ఉ.9-44",
+        "next": "ఉత్తరాభాద్ర"
+      },
+      "yoga": "శుభం రా.1-51",
+      "karana": "బవ ప.3-09; బాలువ తె.3-08",
+      "varjyam": {
+        "start": "రా.7-41",
+        "end": "9-21"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-10",
+      "weekday": "wed",
+      "tithi": {
+        "name": "విదియ",
+        "end": "ప.3-18"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాభాద్ర",
+        "end": "ఉ.10-35",
+        "next": "రేవతి"
+      },
+      "yoga": "శుక్లం రా.12-40",
+      "karana": "కౌలువ ప.3-18; తైతుల తె.3-09",
+      "varjyam": {
+        "start": "రా.10-47",
+        "end": "12-25"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-11",
+      "weekday": "thu",
+      "tithi": {
+        "name": "తదియ",
+        "end": "ప.2-58"
+      },
+      "nakshatra": {
+        "name": "రేవతి",
+        "end": "ఉ.10-59",
+        "next": "అశ్విని"
+      },
+      "yoga": "బ్రాహ్మం రా.11-05",
+      "karana": "గరజి ప.2-58; వణజి రా.2-33",
+      "varjyam": {
+        "start": null,
+        "end": null
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-12",
+      "weekday": "fri",
+      "tithi": {
+        "name": "చవితి",
+        "end": "ప.2-07"
+      },
+      "nakshatra": {
+        "name": "అశ్విని",
+        "end": "ఉ.10-50",
+        "next": "భరణి"
+      },
+      "yoga": "ఐంద్రం రా.9-08",
+      "karana": "భద్ర ప.2-07; బవ రా.1-31",
+      "varjyam": {
+        "start": "ఉ.6-51",
+        "end": "8-27"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-13",
+      "weekday": "sat",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "ప.12-55"
+      },
+      "nakshatra": {
+        "name": "భరణి",
+        "end": "ఉ.10-21",
+        "next": "కృత్తిక"
+      },
+      "yoga": "వైధృతి సా.6-54",
+      "karana": "బాలువ ప.12-55; కౌలువ రా.12-07",
+      "varjyam": {
+        "start": "రా.9-55",
+        "end": "11-27"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-14",
+      "weekday": "sun",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "ఉ.11-19"
+      },
+      "nakshatra": {
+        "name": "కృత్తిక",
+        "end": "ఉ.9-27",
+        "next": "రోహిణి"
+      },
+      "yoga": "విష్కంభం సా.4-27",
+      "karana": "తైతుల ఉ.11-19; గరజి రా.10-33",
+      "varjyam": {
+        "start": "రా.12-55",
+        "end": "2-28"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-15",
+      "weekday": "mon",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "ఉ.9-47"
+      },
+      "nakshatra": {
+        "name": "రోహిణి",
+        "end": "ఉ.8-39",
+        "next": "మృగశిర"
+      },
+      "yoga": "ప్రీతి ప.1-54",
+      "karana": "వణజి ఉ.9-47; విష్టి రా.8-30",
+      "varjyam": {
+        "start": "ప.1-49",
+        "end": "3-18"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-16",
+      "weekday": "tue",
+      "tithi": {
+        "name": "అష్టమి; నవమి",
+        "end": "ఉ.7-13; తె.4-53"
+      },
+      "nakshatra": {
+        "name": "మృగశిర",
+        "end": "ఉ.6-49",
+        "next": "ఆర్ద్ర"
+      },
+      "yoga": "ఆయుష్మాన్ ఉ.10-39",
+      "karana": "బవ; బాలువ ప.6-05; కౌలువ",
+      "varjyam": {
+        "start": "ప.2-39",
+        "end": "4-09"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-17",
+      "weekday": "wed",
+      "tithi": {
+        "name": "దశమి",
+        "end": "రా.2-29"
+      },
+      "nakshatra": {
+        "name": "పునర్వసు",
+        "end": "తె.3-34",
+        "next": "పుష్యమి"
+      },
+      "yoga": "సౌభాగ్యం ఉ.7-37; శోభనం తె.4-29",
+      "karana": "తైతుల ప.3-43; గరజి రా.2-29",
+      "varjyam": {
+        "start": "పా.4-23",
+        "end": "5-52"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-18",
+      "weekday": "thu",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "రా.12-06"
+      },
+      "nakshatra": {
+        "name": "పుష్యమి",
+        "end": "రా.1-54",
+        "next": "ఆశ్లేష"
+      },
+      "yoga": "అతి రా.1-23",
+      "karana": "వణజి ప.1-18; విష్టి రా.12-06",
+      "varjyam": {
+        "start": "ఉ.11-00",
+        "end": "12-30"
+      },
+      "source_page": 148,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-19",
+      "weekday": "fri",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "రా.9-49"
+      },
+      "nakshatra": {
+        "name": "ఆశ్లేష",
+        "end": "రా.12-21",
+        "next": "మఘ"
+      },
+      "yoga": "సుకర్మ రా.10-21",
+      "karana": "బవ ఉ.10-57; బాలువ రా.9-49",
+      "varjyam": {
+        "start": "ప.1-52",
+        "end": "3-22"
+      },
+      "source_page": 149,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-20",
+      "weekday": "sat",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "రా.7-40"
+      },
+      "nakshatra": {
+        "name": "మఘ",
+        "end": "రా.10-58",
+        "next": "పుబ్బ"
+      },
+      "yoga": "ధృతి రా.7-27",
+      "karana": "కౌలువ ఉ.8-44; తైతుల రా.7-40",
+      "varjyam": {
+        "start": "ప.11-39",
+        "end": "1-10"
+      },
+      "source_page": 149,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-21",
+      "weekday": "sun",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "సా.5-46"
+      },
+      "nakshatra": {
+        "name": "పుబ్బ",
+        "end": "రా.9-50",
+        "next": "ఉత్తర"
+      },
+      "yoga": "శూలం సా.4-45",
+      "karana": "గరజి ఉ.6-43; వణజి పా.5-46; భద్ర తె.4-59",
+      "varjyam": {
+        "start": "ఉ.6-35",
+        "end": "8-06"
+      },
+      "source_page": 149,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-22",
+      "weekday": "mon",
+      "tithi": {
+        "name": "పూర్ణిమ",
+        "end": "సా.4-11"
+      },
+      "nakshatra": {
+        "name": "ఉత్తర",
+        "end": "రా.9-01",
+        "next": "హస్త"
+      },
+      "yoga": "గండం ప.2-17",
+      "karana": "విష్టి సా.4-11; బాలువ తె.3-35",
+      "varjyam": {
+        "start": "ఉ.శే.వ.6-20",
+        "end": null
+      },
+      "source_page": 149,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-23",
+      "weekday": "tue",
+      "tithi": {
+        "name": "పాడ్యమి",
+        "end": "ప.2-57"
+      },
+      "nakshatra": {
+        "name": "హస్త",
+        "end": "రా.8-35",
+        "next": "చిత్ర"
+      },
+      "yoga": "వృద్ధి ప.12-06",
+      "karana": "కౌలువ ప.2-57; తైతుల రా.2-34",
+      "varjyam": {
+        "start": null,
+        "end": null
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-24",
+      "weekday": "wed",
+      "tithi": {
+        "name": "విదియ",
+        "end": "ప.2-10"
+      },
+      "nakshatra": {
+        "name": "చిత్ర",
+        "end": "రా.8-35",
+        "next": "స్వాతి"
+      },
+      "yoga": "ధ్రువం ఉ.10-17",
+      "karana": "గరజి ప.2-10; వణజి రా.2-02",
+      "varjyam": {
+        "start": "ఉ.శే.వ.6-11",
+        "end": null
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-25",
+      "weekday": "thu",
+      "tithi": {
+        "name": "తదియ",
+        "end": "ప.1-52"
+      },
+      "nakshatra": {
+        "name": "స్వాతి",
+        "end": "రా.9-05",
+        "next": "విశాఖ"
+      },
+      "yoga": "వ్యాఘాతం ఉ.8-49",
+      "karana": "భద్ర ప.1-52; బవ రా.1-57",
+      "varjyam": {
+        "start": "రా.2-55",
+        "end": "4-35"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-26",
+      "weekday": "fri",
+      "tithi": {
+        "name": "చవితి",
+        "end": "ప.2-05"
+      },
+      "nakshatra": {
+        "name": "విశాఖ",
+        "end": "రా.10-04",
+        "next": "అనూరాధ"
+      },
+      "yoga": "హర్షణం ఉ.7-47",
+      "karana": "బాలువ ప.2-05; కౌలువ రా.2-27",
+      "varjyam": {
+        "start": "రా.2-18",
+        "end": "4-00"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-27",
+      "weekday": "sat",
+      "tithi": {
+        "name": "పంచమి",
+        "end": "ప.2-49"
+      },
+      "nakshatra": {
+        "name": "అనూరాధ",
+        "end": "రా.11-32",
+        "next": "జ్యేష్ఠ"
+      },
+      "yoga": "వజ్రం ఉ.7-08",
+      "karana": "తైతుల ప.2-49; గరజి తె.3-26",
+      "varjyam": {
+        "start": "తె.5-35",
+        "end": null
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-28",
+      "weekday": "sun",
+      "tithi": {
+        "name": "షష్ఠి",
+        "end": "సా.4-02"
+      },
+      "nakshatra": {
+        "name": "జ్యేష్ఠ",
+        "end": "రా.1-27",
+        "next": "మూల"
+      },
+      "yoga": "సిద్ధి ఉ.6-54",
+      "karana": "వణజి సా.4-02; భద్ర తె.4-51",
+      "varjyam": {
+        "start": "ఉ.శే.వ.7-19",
+        "end": null
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-29",
+      "weekday": "mon",
+      "tithi": {
+        "name": "సప్తమి",
+        "end": "సా.5-39"
+      },
+      "nakshatra": {
+        "name": "మూల",
+        "end": "తె.3-43",
+        "next": "పూర్వాషాఢ"
+      },
+      "yoga": "వ్యతీపాత ఉ.6-59",
+      "karana": "బవ సా.5-39",
+      "varjyam": {
+        "start": "ఉ.10-12",
+        "end": "11-57"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-30",
+      "weekday": "tue",
+      "tithi": {
+        "name": "అష్టమి",
+        "end": "రా.7-33"
+      },
+      "nakshatra": {
+        "name": "పూర్వాషాఢ",
+        "end": "తె.6-14",
+        "next": "ఉత్తరాషాఢ"
+      },
+      "yoga": "వరియాన్ ఉ.7-21",
+      "karana": "బాలువ ఉ.6-36; కౌలువ రా.7-33",
+      "varjyam": {
+        "start": "ప.2-19",
+        "end": "4-05"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-03-31",
+      "weekday": "wed",
+      "tithi": {
+        "name": "నవమి",
+        "end": "రా.9-38"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాషాఢ",
+        "end": null,
+        "next": null
+      },
+      "yoga": "పరిఘ ఉ.7-55",
+      "karana": "తైతుల ఉ.8-35; గరజి రా.9-38",
+      "varjyam": {
+        "start": "ప.3-06",
+        "end": "4-52"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-04-01",
+      "weekday": "thu",
+      "tithi": {
+        "name": "దశమి",
+        "end": "రా.11-40"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాషాఢ",
+        "end": "ఉ.8-50",
+        "next": "శ్రవణం"
+      },
+      "yoga": "శివం ఉ.8-30",
+      "karana": "వణజి ఉ.10-39; విష్టి రా.11-40",
+      "varjyam": {
+        "start": "ప.1-15",
+        "end": "3-02"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-04-02",
+      "weekday": "fri",
+      "tithi": {
+        "name": "ఏకాదశి",
+        "end": "రా.1-33"
+      },
+      "nakshatra": {
+        "name": "శ్రవణం",
+        "end": "ఉ.11-22",
+        "next": "ధనిష్ఠ"
+      },
+      "yoga": "సిద్ధం ఉ.9-03",
+      "karana": "భద్ర ప.12-37; బాలువ రా.1-33",
+      "varjyam": {
+        "start": "ప.3-45",
+        "end": "5-30"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-04-03",
+      "weekday": "sat",
+      "tithi": {
+        "name": "ద్వాదశి",
+        "end": "తె.3-05"
+      },
+      "nakshatra": {
+        "name": "ధనిష్ఠ",
+        "end": "ప.1-39",
+        "next": "శతభిషం"
+      },
+      "yoga": "సాధ్యం ఉ.9-25",
+      "karana": "కౌలువ ప.2-18; తైతుల తె.3-05",
+      "varjyam": {
+        "start": "రా.9-25",
+        "end": "11-09"
+      },
+      "source_page": 150,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-04-04",
+      "weekday": "sun",
+      "tithi": {
+        "name": "త్రయోదశి",
+        "end": "తె.4-14"
+      },
+      "nakshatra": {
+        "name": "శతభిషం",
+        "end": "ప.3-34",
+        "next": "పూర్వాభాద్ర"
+      },
+      "yoga": "శుభం ఉ.9-30",
+      "karana": "గరజి ప.3-29; వణజి తె.4-14",
+      "varjyam": {
+        "start": "రా.10-22",
+        "end": "12-04"
+      },
+      "source_page": 151,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-04-05",
+      "weekday": "mon",
+      "tithi": {
+        "name": "చతుర్దశి",
+        "end": "తె.4-52"
+      },
+      "nakshatra": {
+        "name": "పూర్వాభాద్ర",
+        "end": "సా.5-03",
+        "next": "ఉత్తరాభాద్ర"
+      },
+      "yoga": "శుక్లం ఉ.9-15",
+      "karana": "విష్టి పా.4-33; శకుని తె.4-52",
+      "varjyam": {
+        "start": "తె.3-02",
+        "end": "4-42"
+      },
+      "source_page": 151,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-04-06",
+      "weekday": "tue",
+      "tithi": {
+        "name": "అమావాస్య",
+        "end": "తె.4-59"
+      },
+      "nakshatra": {
+        "name": "ఉత్తరాభాద్ర",
+        "end": "సా.6-01",
+        "next": "రేవతి"
+      },
+      "yoga": "బ్రాహ్మం ఉ.8-36",
+      "karana": "చతుష్పాత్ పా.4-55; నాగవం",
+      "varjyam": {
+        "start": null,
+        "end": null
+      },
+      "source_page": 151,
+      "needs_verification": true
+    },
+    {
+      "date": "2027-04-07",
+      "weekday": "wed",
+      "tithi": {
+        "name": "పాడ్యమి",
+        "end": "తె.4-37"
+      },
+      "nakshatra": {
+        "name": "రేవతి",
+        "end": "సా.6-31",
+        "next": null
+      },
+      "yoga": "ఐంద్రం ఉ.7-34",
+      "karana": "కింస్తుఘ్నం పా.4-47; బవ తె.4-37",
+      "varjyam": {
+        "start": "ఉ.6-15",
+        "end": "7-53"
+      },
+      "source_page": 151,
+      "needs_verification": true
+    }
+  ]
+}

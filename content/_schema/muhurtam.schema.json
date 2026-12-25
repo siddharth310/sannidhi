@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "muhurtam.json",
+  "type": "object",
+  "required": ["status", "categories", "wednesday_abhijit_buyable"],
+  "properties": {
+    "status": { "type": "string" },
+    "wednesday_abhijit_buyable": { "type": "boolean" },
+    "categories": { "type": "array" },
+    "natures": { "type": "array" },
+    "tara": { "type": "array" }
+  },
+  "additionalProperties": false
+}
